@@ -4,66 +4,99 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+use App\Models\BukaKasir;
+use Carbon\Carbon;
 
 class AuthController extends Controller
 {
+    private const DEFAULT_ACCOUNTS = [
+        'Owner' => 'Owner MUR Coffee',
+        'Manager' => 'Manager MUR Coffee',
+        'Shift Pagi' => 'Shift Pagi (08.00 - 16.00 WIB)',
+        'Shift Malam' => 'Shift Malam (16.00 - 23.00 WIB)',
+    ];
+
     /**
-     * Memproses autentikasi menggunakan kode PIN 6-Digit
+     * Memproses autentikasi berdasarkan akun terpilih, PIN 6-Digit,
+     * dan wajib input Kas Awal untuk akun kasir (Shift Pagi / Shift Malam) jika shift hari ini belum dibuka.
      */
     public function login(Request $request)
     {
-        // 1. Bersihkan input PIN dari spasi yang tidak disengaja (antisipasi whitespace)
         $request->merge([
-            'pin' => trim($request->pin)
+            'pin' => trim((string) $request->pin),
         ]);
 
-        // 2. Validasi input PIN wajib berupa string berukuran tepat 6 karakter
         $request->validate([
+            'account' => 'required|string|in:Owner,Manager,Shift Pagi,Shift Malam',
             'pin' => 'required|string|size:6',
+            'kas_awal' => 'nullable|integer|min:0',
+            'catatan' => 'nullable|string|max:500',
         ]);
 
-        // 3. Cari user berdasarkan PIN biasa (Plain Text)
-        $user = User::where('pin', $request->pin)->first();
+        $accountRole = $request->account;
+        $inputPin = $request->pin;
 
-        // 4. OPSI CADANGAN: Jika PIN di database di-hash/enkripsi (Bcrypt)
-        // Hapus tanda komentar (uncomment) blok di bawah ini jika login plain text di atas gagal
-        /*
-        $user = null;
-        $allUsers = User::all();
-        foreach ($allUsers as $u) {
-            if (Hash::check($request->pin, $u->pin)) {
-                $user = $u;
-                break;
+        $user = User::where('role', $accountRole)->first();
+        if (!$user) {
+            $user = User::create([
+                'name' => self::DEFAULT_ACCOUNTS[$accountRole] ?? $accountRole,
+                'role' => $accountRole,
+                'pin' => '112233',
+            ]);
+        }
+
+        $pinMatches = ($user->pin === $inputPin) || (str_starts_with((string) $user->pin, '$2y$') && Hash::check($inputPin, $user->pin));
+
+        if (!$pinMatches) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'PIN salah untuk akun ' . $accountRole . '. Silakan coba lagi.',
+            ], 401);
+        }
+
+        // Akun kasir (Shift Pagi / Shift Malam) WAJIB input kas awal sebelum login selesai
+        if (in_array($user->role, ['Shift Pagi', 'Shift Malam'], true)) {
+            $today = Carbon::today()->toDateString();
+            $sudahBuka = BukaKasir::whereDate('tanggal', $today)
+                ->where('shift', $user->role)
+                ->exists();
+
+            if (!$sudahBuka) {
+                if (!$request->filled('kas_awal') && $request->kas_awal !== 0 && $request->kas_awal !== '0') {
+                    // Jangan login dulu sebelum kas awal diinput
+                    return response()->json([
+                        'status' => 'require_kas_awal',
+                        'nama' => $user->name,
+                        'role' => $user->role,
+                        'message' => "PIN benar. Masukkan jumlah kas awal untuk membuka {$user->role}.",
+                    ], 200);
+                }
+
+                BukaKasir::create([
+                    'user_id' => $user->id,
+                    'tanggal' => $today,
+                    'shift' => $user->role,
+                    'kas_awal' => (int) $request->kas_awal,
+                    'catatan' => $request->catatan,
+                    'waktu_buka' => Carbon::now(),
+                ]);
             }
         }
-        */
 
-        // 5. Eksekusi Login jika User ditemukan
-        if ($user) {
-            // Daftarkan user ke session login Laravel
-            Auth::login($user);
+        Auth::login($user);
 
-            // Tentukan rute pengalihan berdasarkan role pengguna
-            // Jika role-nya owner ke dashboard owner, jika kasir/lainnya ke halaman kasir
-            $redirectTo = ($user->role === 'owner') 
-                ? route('owner.dashboard') 
-                : route('kasir.index');
+        $redirectTo = in_array($user->role, ['Owner', 'Manager'], true)
+            ? route('owner.dashboard')
+            : route('kasir.index');
 
-            // Kembalikan respons sukses berformat JSON untuk dibaca JavaScript
-            return response()->json([
-                'status' => 'success',
-                'nama' => $user->name,
-                'redirect_to' => $redirectTo
-            ], 200);
-        }
-
-        // 6. Jika PIN tidak ditemukan / salah, kirim respons gagal
         return response()->json([
-            'status' => 'error',
-            'message' => 'PIN salah atau user tidak terdaftar. Akses ditolak!'
-        ], 401);
+            'status' => 'success',
+            'nama' => $user->name,
+            'role' => $user->role,
+            'redirect_to' => $redirectTo,
+        ], 200);
     }
 
     /**
@@ -73,7 +106,6 @@ class AuthController extends Controller
     {
         Auth::logout();
 
-        // Hancurkan session dan buat ulang token CSRF demi keamanan
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

@@ -1,295 +1,300 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="id">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <meta name="csrf-token" content="{{ csrf_token() }}"/>
-    <title>Artisan POS | Secure Login</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <script id="tailwind-config">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Masuk Staf | MUR Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
-                        "on-surface-variant": "#4f4441",
-                        "surface-container-highest": "#e1e3e4",
-                        "primary-container": "#4b3832",
-                        "outline": "#817471",
-                        "on-background": "#191c1d",
-                        "tertiary-fixed-dim": "#c0c1ff",
-                        "primary-fixed": "#fadcd3",
-                        "on-tertiary-fixed": "#07006c",
-                        "surface-container": "#edeeef",
-                        "on-primary-fixed": "#271813",
-                        "on-secondary": "#ffffff",
-                        "secondary-container": "#ffca98",
-                        "inverse-surface": "#2e3132",
-                        "on-tertiary": "#ffffff",
-                        "inverse-primary": "#ddc0b8",
-                        "outline-variant": "#d3c3bf",
-                        "on-primary": "#ffffff",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "on-error-container": "#93000a",
-                        "background": "#f8f9fa",
-                        "surface-variant": "#e1e3e4",
-                        "on-primary-fixed-variant": "#56423c",
-                        "tertiary": "#0c008e",
-                        "secondary-fixed-dim": "#f0bd8b",
-                        "surface-container-high": "#e7e8e9",
-                        "surface": "#f8f9fa",
-                        "primary": "#33231d",
-                        "on-error": "#ffffff",
-                        "tertiary-container": "#221eb5",
-                        "surface-tint": "#6f5a53",
-                        "surface-bright": "#f8f9fa",
-                        "on-surface": "#191c1d",
-                        "on-secondary-fixed": "#2c1600",
-                        "tertiary-fixed": "#e1e0ff",
-                        "on-secondary-fixed-variant": "#623f18",
-                        "primary-fixed-dim": "#ddc0b8",
-                        "secondary-fixed": "#ffdcbd",
-                        "surface-dim": "#d9dadb",
-                        "secondary": "#7d562d",
-                        "on-tertiary-container": "#9b9eff",
-                        "on-secondary-container": "#7a532a",
-                        "on-primary-container": "#bca199",
-                        "surface-container-lowest": "#ffffff",
-                        "on-tertiary-fixed-variant": "#2f2ebe",
-                        "inverse-on-surface": "#f0f1f2",
-                        "surface-container-low": "#f3f4f5"
+                    colors: {
+                        mor: {
+                            blue: '#001AB5',
+                            dark: '#00138A',
+                            deep: '#000D5E',
+                            tint: '#E8EDFF',
+                            mist: '#F4F6FB',
+                            border: '#D8E0F0',
+                            ink: '#0B132B',
+                            muted: '#4A5568',
+                        }
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "xs": "4px",
-                        "touch-target": "44px",
-                        "lg": "24px",
-                        "grid-gutter": "16px",
-                        "sm": "8px",
-                        "2xl": "48px",
-                        "xl": "32px",
-                        "md": "16px",
-                        "container-padding": "24px",
-                        "unit": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Hanken Grotesk"],
-                        "body-md": ["Hanken Grotesk"],
-                        "body-lg": ["Hanken Grotesk"],
-                        "headline-md": ["Hanken Grotesk"],
-                        "display": ["Hanken Grotesk"],
-                        "label-md": ["JetBrains Mono"],
-                        "label-sm": ["JetBrains Mono"]
-                    },
-                    "fontSize": {
-                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
                     }
                 }
             }
         }
     </script>
     <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        body {
+            background-color: #F4F6FB;
+            color: #0B132B;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        button:not(:disabled), a[href], select:not(:disabled), label[for] { cursor: pointer; }
+        button:disabled, select:disabled { cursor: not-allowed; }
+        :focus-visible {
+            outline: 2px solid #001AB5;
+            outline-offset: 2px;
         }
         .pin-dot {
             width: 16px;
             height: 16px;
-            border-radius: 50%;
-            border: 2px solid #817471;
-            transition: all 0.2s ease;
+            border-radius: 9999px;
+            border: 2px solid #94A3B8;
+            background-color: transparent;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
         }
         .pin-dot.filled {
-            background-color: #33231d;
-            border-color: #33231d;
+            background-color: #001AB5;
+            border-color: #001AB5;
             transform: scale(1.1);
         }
-        .keypad-button {
-            transition: transform 0.1s ease, background-color 0.15s ease;
-        }
-        .keypad-button:active {
-            transform: scale(0.95);
-        }
-        .login-card {
-            box-shadow: 0px 10px 15px -3px rgba(75, 56, 50, 0.05);
-        }
         @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .pin-shake {
+            animation: shake 0.35s ease-in-out;
         }
-        .animate-fade-in {
-            animation: fadeIn 0.5s ease-out forwards;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex items-center justify-center p-lg">
-<main class="w-full max-w-[440px]">
-    <div class="login-card bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col items-center">
-        <div class="mb-xl flex flex-col items-center text-center">
-            <img alt="Artisan Café Logo" class="w-24 h-24 mb-md object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsYs6Nuu42_DpvryF-ziWeUQa22mTtPgOr6bZiP-92wwmzHLx39FsiANxybxRjPj09ZijsfP2jMosB5tvVBOcuvSb7at4857mflZutMsmR2jXWomy7Z7I7h4bsj0YiPEvYtCE1o6Z7SKSZhFYYAt8uh59VnsqWJv2n4Iufctf6vYYsB4V7umIsL7N0fPjdsG-orObPOG3wcWrUTmPa6MHAP5a-xKkYm5Un2lLG-poNRgo7jc4h9r8O7rg"/>
-            <h1 class="font-headline-md text-headline-md text-primary tracking-tight">Artisan Café</h1>
-            <p class="font-label-md text-label-md text-on-surface-variant mt-xs">SECURE STAFF LOGIN</p>
-        </div>
-        <div class="w-full mb-xl">
-            <div class="flex justify-center gap-md py-md mb-xs" id="pin-display">
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <main class="w-full max-w-4xl bg-white border border-mor-border rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-sm">
+        <!-- Brand Column -->
+        <section class="md:col-span-5 bg-mor-blue text-white p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+                <img src="{{ asset('images/mor-coffee-logo.jpg') }}"
+                     alt="Logo MUR Coffee"
+                     width="180"
+                     height="180"
+                     fetchpriority="high"
+                     class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover mx-auto md:mx-0 border border-white/20">
             </div>
-            <div class="text-center h-5">
-                <p class="text-error font-label-sm hidden" id="error-message">Invalid PIN. Please try again.</p>
+            <div class="mt-8 text-center md:text-left">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">MUR Coffee</h1>
+                <p class="text-sm text-white/85 mt-2 leading-relaxed">
+                    Pilih akun terlebih dahulu, lalu masukkan PIN 6 digit untuk membuka terminal kasir atau panel operasional.
+                </p>
             </div>
-        </div>
-        <div class="grid grid-cols-3 gap-md w-full">
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('1')" type="button">1</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('2')" type="button">2</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('3')" type="button">3</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('4')" type="button">4</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('5')" type="button">5</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('6')" type="button">6</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('7')" type="button">7</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('8')" type="button">8</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('9')" type="button">9</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container" onclick="clearPin()" type="button">
-                <span class="material-symbols-outlined">backspace</span>
-            </button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-surface-container-low border border-outline-variant rounded-lg font-headline-md text-headline-md hover:bg-surface-container-high active:bg-secondary-container" onclick="appendPin('0')" type="button">0</button>
-            <button class="keypad-button flex items-center justify-center h-16 bg-primary-container text-on-primary-container rounded-lg hover:opacity-90 active:scale-95 shadow-md" onclick="submitPin()" type="button">
-                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">login</span>
-            </button>
-        </div>
-        <div class="mt-xl w-full flex justify-between items-center px-sm">
-            <button class="font-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs">
-                <span class="material-symbols-outlined text-[18px]">help</span>
-                Forgot PIN?
-            </button>
-            <div class="flex items-center gap-sm">
-                <div class="w-2 h-2 rounded-full bg-green-500"></div>
-                <span class="font-label-sm text-on-surface-variant">System Online</span>
+            <footer class="mt-8 pt-4 border-t border-white/15 text-xs text-white/80 text-center md:text-left">
+                <p>Terminal Kasir &amp; Operasional</p>
+                <p class="mt-1">&copy; {{ date('Y') }} MUR Coffee</p>
+            </footer>
+        </section>
+
+        <!-- Auth Column -->
+        <section class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center" id="login-panel">
+            <!-- STEP 1: Pilih Akun + PIN -->
+            <div id="step-pin-auth" class="max-w-sm w-full mx-auto">
+                <div class="mb-5">
+                    <h2 class="text-xl font-bold text-mor-ink">Masuk Akun Staf</h2>
+                    <p class="text-sm text-mor-muted mt-1">Pilih akun lalu masukkan PIN 6 digit.</p>
+                </div>
+
+                <!-- Account Dropdown -->
+                <div class="mb-5">
+                    <label for="account-select" class="block text-xs font-semibold text-mor-muted mb-1.5">
+                        <i class="bi bi-person-badge me-1" aria-hidden="true"></i>Pilih Akun
+                    </label>
+                    <select id="account-select"
+                            class="w-full min-h-[48px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm font-semibold text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                        <option value="Owner">Owner</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Shift Pagi">Shift Pagi (08.00 - 16.00 WIB)</option>
+                        <option value="Shift Malam">Shift Malam (16.00 - 23.00 WIB)</option>
+                    </select>
+                </div>
+
+                <!-- PIN Indicator -->
+                <div class="mb-5">
+                    <div class="flex justify-center gap-3.5 py-4 px-3 bg-mor-mist border border-mor-border rounded-xl"
+                         id="pin-display"
+                         role="status"
+                         aria-live="polite"
+                         aria-label="0 dari 6 digit PIN dimasukkan">
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                        <div class="pin-dot"></div>
+                    </div>
+
+                    <div class="min-h-[28px] mt-2.5 text-center" aria-live="assertive">
+                        <p id="status-loading" class="hidden text-sm font-medium text-mor-blue">Memverifikasi PIN...</p>
+                        <p id="error-message" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-1.5"></p>
+                    </div>
+                </div>
+
+                <!-- Numeric Keypad -->
+                <div class="grid grid-cols-3 gap-3" role="group" aria-label="Papan angka PIN">
+                    @foreach(['1','2','3','4','5','6','7','8','9'] as $digit)
+                        <button type="button"
+                                onclick="appendPin('{{ $digit }}')"
+                                class="h-14 rounded-xl bg-mor-mist border border-mor-border text-xl font-bold text-mor-ink font-mono hover:bg-mor-tint hover:border-mor-blue hover:text-mor-blue active:bg-mor-blue active:text-white active:scale-[0.97] transition-all">
+                            {{ $digit }}
+                        </button>
+                    @endforeach
+
+                    <button type="button"
+                            onclick="clearPin()"
+                            aria-label="Hapus satu digit"
+                            class="h-14 rounded-xl bg-white border border-mor-border text-mor-muted hover:bg-red-50 hover:border-red-300 hover:text-red-700 active:bg-red-100 transition-colors flex items-center justify-center">
+                        <i class="bi bi-backspace text-xl" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button"
+                            onclick="appendPin('0')"
+                            class="h-14 rounded-xl bg-mor-mist border border-mor-border text-xl font-bold text-mor-ink font-mono hover:bg-mor-tint hover:border-mor-blue hover:text-mor-blue active:bg-mor-blue active:text-white transition-colors">
+                        0
+                    </button>
+
+                    <button type="button"
+                            id="submit-pin-btn"
+                            onclick="submitPin()"
+                            aria-label="Masuk"
+                            class="h-14 rounded-xl bg-mor-blue text-white font-semibold hover:bg-mor-dark active:bg-mor-deep disabled:opacity-50 transition-colors flex items-center justify-center gap-1.5">
+                        <i class="bi bi-box-arrow-in-right text-lg" aria-hidden="true"></i>
+                        <span class="text-sm">Masuk</span>
+                    </button>
+                </div>
+
+                <p class="mt-5 text-xs text-mor-muted text-center">
+                    Lupa PIN akses? Hubungi Owner MUR Coffee untuk bantuan reset.
+                </p>
             </div>
-        </div>
-    </div>
-    <footer class="mt-lg text-center">
-        <p class="font-label-sm text-on-surface-variant opacity-60">Terminal: REG-01 (Flagship Store)</p>
-        <p class="font-label-sm text-on-surface-variant opacity-60 mt-xs">© 2026 Artisan POS. All Rights Reserved.</p>
-    </footer>
-</main>
-<script>
+
+            <!-- STEP 2: Wajib Input Kas Awal (Muncul setelah PIN benar untuk Shift Pagi / Malam yang belum buka kasir) -->
+            <div id="step-kas-awal" class="hidden max-w-sm w-full mx-auto">
+                <div class="mb-5 pb-4 border-b border-mor-border flex items-start justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-mor-tint text-mor-blue text-xs font-bold mb-1.5">
+                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                            <span>PIN Terverifikasi</span>
+                        </span>
+                        <h2 class="text-xl font-bold text-mor-ink">Input Kas Awal</h2>
+                        <p id="kas-awal-account-info" class="text-xs text-mor-muted mt-0.5"></p>
+                    </div>
+                    <button type="button" id="cancel-kas-awal-btn" class="min-h-[44px] px-3 rounded-xl bg-mor-mist border border-mor-border text-xs font-bold text-mor-ink hover:border-mor-blue">
+                        Kembali
+                    </button>
+                </div>
+
+                <form id="login-kas-awal-form" class="space-y-4">
+                    <div>
+                        <label for="login-kas-awal-input" class="block text-xs font-semibold text-mor-muted mb-1">
+                            <i class="bi bi-cash-stack text-mor-blue me-1" aria-hidden="true"></i>Jumlah Kas Awal di Laci (Rp) *
+                        </label>
+                        <input id="login-kas-awal-input"
+                               type="number"
+                               min="0"
+                               step="1000"
+                               required
+                               placeholder="Contoh: 200000"
+                               class="w-full min-h-[48px] px-3.5 bg-mor-mist border border-mor-border rounded-xl font-mono text-base font-bold text-mor-ink tabular-nums focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+                            @foreach([100000 => '100rb', 200000 => '200rb', 300000 => '300rb', 500000 => '500rb'] as $val => $lbl)
+                                <button type="button" data-login-kas-preset="{{ $val }}" class="login-kas-preset min-h-[44px] rounded-xl bg-mor-mist border border-mor-border text-xs font-mono font-bold text-mor-ink hover:border-mor-blue hover:text-mor-blue active:scale-[0.98] transition-all">
+                                    {{ $lbl }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="login-kas-catatan" class="block text-xs font-semibold text-mor-muted mb-1">Catatan Pembukaan (Opsional)</label>
+                        <input id="login-kas-catatan"
+                               type="text"
+                               maxlength="500"
+                               placeholder="Contoh: Uang pecahan kecil siap"
+                               class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                    </div>
+
+                    <p id="kas-awal-error" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2" role="alert"></p>
+
+                    <button type="submit" id="submit-kas-awal-btn" class="w-full min-h-[48px] rounded-xl bg-mor-blue text-white font-bold text-sm hover:bg-mor-dark disabled:opacity-50 transition-colors flex items-center justify-center gap-2">
+                        <i class="bi bi-unlock-fill" aria-hidden="true"></i>
+                        <span>Buka Kasir &amp; Masuk</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
         let currentPin = "";
-        const MAX_PIN_LENGTH = 6; 
+        let verifiedPin = "";
+        let isSubmitting = false;
+        let waitingKasAwal = false;
+        const MAX_PIN_LENGTH = 6;
+
+        const stepPinAuth = document.getElementById('step-pin-auth');
+        const stepKasAwal = document.getElementById('step-kas-awal');
+        const kasAwalAccountInfo = document.getElementById('kas-awal-account-info');
+        const kasAwalInput = document.getElementById('login-kas-awal-input');
+        const kasCatatanInput = document.getElementById('login-kas-catatan');
+        const kasAwalError = document.getElementById('kas-awal-error');
+        const submitKasAwalBtn = document.getElementById('submit-kas-awal-btn');
+        const accountSelect = document.getElementById('account-select');
         const dots = document.querySelectorAll('.pin-dot');
+        const pinDisplay = document.getElementById('pin-display');
         const errorMessage = document.getElementById('error-message');
+        const statusLoading = document.getElementById('status-loading');
+        const submitBtn = document.getElementById('submit-pin-btn');
+
+        accountSelect.addEventListener('change', () => {
+            currentPin = "";
+            updateDisplay();
+            errorMessage.classList.add('hidden');
+        });
 
         function updateDisplay() {
             dots.forEach((dot, index) => {
-                if (index < currentPin.length) {
-                    dot.classList.add('filled');
-                } else {
-                    dot.classList.remove('filled');
-                }
+                dot.classList.toggle('filled', index < currentPin.length);
             });
-            
+            pinDisplay.setAttribute('aria-label', `${currentPin.length} dari ${MAX_PIN_LENGTH} digit PIN dimasukkan`);
             if (currentPin.length > 0) {
                 errorMessage.classList.add('hidden');
             }
         }
 
         function appendPin(num) {
-            if (currentPin.length < MAX_PIN_LENGTH) {
-                currentPin += num;
-                updateDisplay();
-                
-                if (currentPin.length === MAX_PIN_LENGTH) {
-                    setTimeout(() => {
-                        const display = document.getElementById('pin-display');
-                        display.classList.add('animate-pulse');
-                        setTimeout(() => submitPin(), 300);
-                    }, 150);
-                }
+            if (isSubmitting || currentPin.length >= MAX_PIN_LENGTH) return;
+            currentPin += num;
+            updateDisplay();
+            if (currentPin.length === MAX_PIN_LENGTH) {
+                setTimeout(() => submitPin(), 180);
             }
         }
 
         function clearPin() {
+            if (isSubmitting) return;
             currentPin = currentPin.slice(0, -1);
             updateDisplay();
         }
 
-        function submitPin() {
-            if (currentPin.length < MAX_PIN_LENGTH) {
-                showError("Please enter a 6-digit PIN.");
-                return;
-            }
-
-            fetch("{{ route('login.pin') }}", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                },
-                body: JSON.stringify({
-                    pin: currentPin
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    const card = document.querySelector('.login-card');
-                    card.innerHTML = `
-                        <div class="py-2xl flex flex-col items-center animate-fade-in">
-                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-md">
-                                <span class="material-symbols-outlined text-green-700 text-4xl">check_circle</span>
-                            </div>
-                            <h2 class="font-headline-md text-headline-md text-primary">Welcome, ${data.nama}</h2>
-                            <p class="font-body-md text-on-surface-variant mt-sm">Opening register window...</p>
-                        </div>
-                    `;
-                    setTimeout(() => {
-                        window.location.href = data.redirect_to;
-                    }, 1000);
-                } else {
-                    showError(data.message || "Invalid PIN. Access Denied.");
-                    currentPin = "";
-                    updateDisplay();
-                    
-                    const display = document.getElementById('pin-display');
-                    display.classList.add('animate-shake');
-                    display.style.animation = 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both';
-                    setTimeout(() => {
-                        display.style.animation = '';
-                        display.classList.remove('animate-pulse');
-                    }, 400);
-                }
-            })
-            .catch(err => {
-                showError("System error. Please try again.");
-                currentPin = "";
-                updateDisplay();
-                const display = document.getElementById('pin-display');
-                display.classList.remove('animate-pulse');
-            });
+        function setLoading(loading) {
+            isSubmitting = loading;
+            submitBtn.disabled = loading;
+            accountSelect.disabled = loading;
+            statusLoading.classList.toggle('hidden', !loading);
         }
 
         function showError(msg) {
@@ -297,11 +302,146 @@
             errorMessage.classList.remove('hidden');
         }
 
+        function submitPin() {
+            if (isSubmitting) return;
+            if (currentPin.length < MAX_PIN_LENGTH) {
+                showError("Masukkan 6 digit PIN terlebih dahulu.");
+                return;
+            }
+
+            setLoading(true);
+            errorMessage.classList.add('hidden');
+
+            fetch("{{ route('login.pin') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({
+                    account: accountSelect.value,
+                    pin: currentPin
+                })
+            })
+            .then(async res => {
+                const data = await res.json().catch(() => ({}));
+                return { ok: res.ok, data };
+            })
+            .then(({ ok, data }) => {
+                setLoading(false);
+                if (ok && data.status === 'require_kas_awal') {
+                    verifiedPin = currentPin;
+                    waitingKasAwal = true;
+                    kasAwalAccountInfo.textContent = `${data.nama} wajib memasukkan kas awal sebelum masuk.`;
+                    kasAwalInput.value = '';
+                    kasCatatanInput.value = '';
+                    kasAwalError.classList.add('hidden');
+                    stepPinAuth.classList.add('hidden');
+                    stepKasAwal.classList.remove('hidden');
+                    kasAwalInput.focus();
+                } else if (ok && data.status === 'success') {
+                    showLoginSuccess(data.nama, data.redirect_to);
+                } else {
+                    showError(data.message || "PIN tidak sesuai. Silakan coba lagi.");
+                    currentPin = "";
+                    updateDisplay();
+                    pinDisplay.classList.remove('pin-shake');
+                    void pinDisplay.offsetWidth;
+                    pinDisplay.classList.add('pin-shake');
+                }
+            })
+            .catch(() => {
+                setLoading(false);
+                showError("Gagal terhubung ke server. Periksa koneksi lalu coba lagi.");
+                currentPin = "";
+                updateDisplay();
+            });
+        }
+
+        function showLoginSuccess(nama, redirectTo) {
+            const panel = document.getElementById('login-panel');
+            panel.innerHTML = `
+                <div class="max-w-sm w-full mx-auto text-center py-8">
+                    <div class="w-16 h-16 rounded-2xl bg-green-50 border border-green-200 text-green-700 flex items-center justify-center mx-auto mb-4">
+                        <i class="bi bi-check-circle-fill text-3xl" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-mor-ink">Selamat datang, ${nama}</h2>
+                    <p class="text-sm text-mor-muted mt-2">Membuka halaman operasional MUR Coffee...</p>
+                </div>
+            `;
+            setTimeout(() => {
+                window.location.href = redirectTo;
+            }, 700);
+        }
+
+        document.querySelectorAll('.login-kas-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                kasAwalInput.value = btn.getAttribute('data-login-kas-preset');
+            });
+        });
+
+        document.getElementById('cancel-kas-awal-btn').addEventListener('click', () => {
+            waitingKasAwal = false;
+            verifiedPin = "";
+            currentPin = "";
+            updateDisplay();
+            stepKasAwal.classList.add('hidden');
+            stepPinAuth.classList.remove('hidden');
+        });
+
+        document.getElementById('login-kas-awal-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            kasAwalError.classList.add('hidden');
+
+            if (kasAwalInput.value === '' || Number(kasAwalInput.value) < 0) {
+                kasAwalError.textContent = 'Jumlah kas awal wajib diisi (minimal 0).';
+                kasAwalError.classList.remove('hidden');
+                kasAwalInput.focus();
+                return;
+            }
+
+            submitKasAwalBtn.disabled = true;
+            submitKasAwalBtn.textContent = 'Membuka kasir...';
+
+            try {
+                const res = await fetch("{{ route('login.pin') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        account: accountSelect.value,
+                        pin: verifiedPin,
+                        kas_awal: Number(kasAwalInput.value),
+                        catatan: kasCatatanInput.value.trim() || null
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.status === 'success') {
+                    showLoginSuccess(data.nama, data.redirect_to);
+                } else {
+                    kasAwalError.textContent = data.message || 'Gagal membuka kasir. Silakan coba lagi.';
+                    kasAwalError.classList.remove('hidden');
+                    submitKasAwalBtn.disabled = false;
+                    submitKasAwalBtn.innerHTML = '<i class="bi bi-unlock-fill" aria-hidden="true"></i><span>Buka Kasir &amp; Masuk</span>';
+                }
+            } catch {
+                kasAwalError.textContent = 'Gagal terhubung ke server. Silakan coba lagi.';
+                kasAwalError.classList.remove('hidden');
+                submitKasAwalBtn.disabled = false;
+                submitKasAwalBtn.innerHTML = '<i class="bi bi-unlock-fill" aria-hidden="true"></i><span>Buka Kasir &amp; Masuk</span>';
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
+            if (waitingKasAwal || document.activeElement === accountSelect) return;
             if (e.key >= '0' && e.key <= '9') appendPin(e.key);
             if (e.key === 'Backspace') clearPin();
             if (e.key === 'Enter') submitPin();
         });
-</script>
+    </script>
 </body>
 </html>

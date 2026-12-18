@@ -1,433 +1,566 @@
-<!DOCTYPE html>
+@extends('layouts.mor')
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Artisan POS | Recipe Management</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-surface-variant": "#4f4441",
-                        "surface-container-highest": "#e1e3e4",
-                        "primary-container": "#4b3832",
-                        "outline": "#817471",
-                        "on-background": "#191c1d",
-                        "tertiary-fixed-dim": "#c0c1ff",
-                        "primary-fixed": "#fadcd3",
-                        "on-tertiary-fixed": "#07006c",
-                        "surface-container": "#edeeef",
-                        "on-primary-fixed": "#271813",
-                        "on-secondary": "#ffffff",
-                        "secondary-container": "#ffca98",
-                        "inverse-surface": "#2e3132",
-                        "on-tertiary": "#ffffff",
-                        "inverse-primary": "#ddc0b8",
-                        "outline-variant": "#d3c3bf",
-                        "on-primary": "#ffffff",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "on-error-container": "#93000a",
-                        "background": "#f8f9fa",
-                        "surface-variant": "#e1e3e4",
-                        "on-primary-fixed-variant": "#56423c",
-                        "tertiary": "#0c008e",
-                        "secondary-fixed-dim": "#f0bd8b",
-                        "surface-container-high": "#e7e8e9",
-                        "surface": "#f8f9fa",
-                        "primary": "#33231d",
-                        "on-error": "#ffffff",
-                        "tertiary-container": "#221eb5",
-                        "surface-tint": "#6f5a53",
-                        "surface-bright": "#f8f9fa",
-                        "on-surface": "#191c1d",
-                        "on-secondary-fixed": "#2c1600",
-                        "tertiary-fixed": "#e1e0ff",
-                        "on-secondary-fixed-variant": "#623f18",
-                        "primary-fixed-dim": "#ddc0b8",
-                        "secondary-fixed": "#ffdcbd",
-                        "surface-dim": "#d9dadb",
-                        "secondary": "#7d562d",
-                        "on-tertiary-container": "#9b9eff",
-                        "on-secondary-container": "#7a532a",
-                        "on-primary-container": "#bca199",
-                        "surface-container-lowest": "#ffffff",
-                        "on-tertiary-fixed-variant": "#2f2ebe",
-                        "inverse-on-surface": "#f0f1f2",
-                        "surface-container-low": "#f3f4f5"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "xs": "4px",
-                        "touch-target": "44px",
-                        "lg": "24px",
-                        "grid-gutter": "16px",
-                        "sm": "8px",
-                        "2xl": "48px",
-                        "xl": "32px",
-                        "md": "16px",
-                        "container-padding": "24px",
-                        "unit": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Hanken Grotesk"],
-                        "body-md": ["Hanken Grotesk"],
-                        "body-lg": ["Hanken Grotesk"],
-                        "headline-md": ["Hanken Grotesk"],
-                        "display": ["Hanken Grotesk"],
-                        "label-md": ["JetBrains Mono"],
-                        "label-sm": ["JetBrains Mono"]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #d3c3bf;
-            border-radius: 10px;
-        }
-        input:focus, select:focus {
-            outline: none;
-            border-color: #4b3832 !important;
-            box-shadow: 0 0 0 2px rgba(75, 56, 50, 0.1);
-        }
-    </style>
-</head>
-<body class="bg-background text-on-surface font-body-md min-h-screen">
-<!-- SideNavBar (Shared Component) -->
-<aside class="w-64 h-screen fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col h-full py-lg px-md gap-sm z-50">
-<div class="mb-lg px-sm">
-<div class="flex items-center gap-sm">
-<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
-</div>
-<div>
-<h1 class="font-headline-md text-headline-md font-bold text-primary leading-none">Artisan Café</h1>
-<p class="text-xs text-on-surface-variant uppercase tracking-widest font-label-sm">Flagship Store</p>
-</div>
-</div>
-</div>
-<nav class="flex-1 space-y-unit">
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
-<span>Cashier</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
-<span>Inventory</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
-<span>Recipes</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="badge">badge</span>
-<span>Staff</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
-<span>Transactions</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
-<span>Analytics</span>
-</a>
-</nav>
-<div class="mt-auto space-y-unit pt-md border-t border-outline-variant">
-<button class="w-full bg-primary text-white py-md px-lg rounded-lg font-bold flex items-center justify-center gap-sm active:scale-95 duration-150 ease-in-out">
-<span class="material-symbols-outlined">add</span>
-                New Sale
-            </button>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="lock">lock</span>
-<span>Lock Screen</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md uppercase tracking-wider" href="#">
-<span class="material-symbols-outlined" data-icon="help">help</span>
-<span>Help</span>
-</a>
-</div>
-</aside>
-<!-- Main Content Area -->
-<main class="ml-64 min-h-screen">
-<!-- TopAppBar (Shared Component) -->
-<header class="w-full h-16 bg-surface dark:bg-surface-dim flex justify-between items-center px-lg shadow-sm sticky top-0 z-40">
-<div class="flex items-center gap-xl">
-<span class="font-headline-md text-headline-md font-bold text-primary">Artisan POS</span>
-<nav class="hidden md:flex items-center gap-lg">
-<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Dashboard</a>
-<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Register</a>
-<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md" href="#">Reports</a>
-</nav>
-</div>
-<div class="flex items-center gap-md">
-<div class="relative group">
-<span class="material-symbols-outlined p-sm text-on-surface-variant cursor-pointer hover:bg-surface-container-high rounded-full transition-all">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
-</div>
-<span class="material-symbols-outlined p-sm text-on-surface-variant cursor-pointer hover:bg-surface-container-high rounded-full transition-all">settings</span>
-<div class="flex items-center gap-sm pl-md ml-md border-l border-outline-variant">
-<div class="text-right">
-<p class="text-label-sm font-bold leading-none">James Miller</p>
-<p class="text-[10px] text-on-surface-variant uppercase">Manager</p>
-</div>
-<img class="w-10 h-10 rounded-full border-2 border-outline-variant object-cover" data-alt="A professional headshot of a boutique café manager in his late 30s with a neat beard, wearing a charcoal grey apron over a crisp white shirt. The lighting is warm and natural, suggesting a high-end hospitality environment with blurred coffee equipment in the background. The aesthetic is clean, professional, and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY9CDVCgek6KRYD-qAH5Ni4h-11Kj5HVLu97Yhdg5kT845IsFHkaYiUDi7ze5IIkOKXyl4Ucn_cu-yFvWUU3A94tiCnLn591Xl8pg0dwygrO1tB-OU5Xoz0rtOH1RD3I-4ixIFQ97u0XcQNAavWnIgSqkMprV7A_vUu__fZjJjqF7lK_G4lsDH6VtTuiFKU9aaq5_zfu1ZpoxuAmNkr8Q-X94xWOyYBgubD42zq0ZNAdkgDCSQgxnwYuql2hRF4AIb2U0mCBHFHHM"/>
-</div>
-</div>
-</header>
-<!-- Page Content -->
-<div class="p-lg max-w-7xl mx-auto">
-<!-- Breadcrumbs & Header -->
-<div class="mb-xl">
-<div class="flex items-center gap-sm text-on-surface-variant mb-sm">
-<span class="text-label-sm uppercase">Recipes</span>
-<span class="material-symbols-outlined text-sm">chevron_right</span>
-<span class="text-label-sm uppercase font-bold text-primary">Build New Recipe</span>
-</div>
-<div class="flex justify-between items-end">
-<div>
-<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Recipe Definition</h2>
-<p class="text-on-surface-variant">Configure raw ingredient ratios and preparation details.</p>
-</div>
-<div class="flex gap-md">
-<button class="px-xl py-md text-on-surface-variant border border-outline-variant rounded-lg font-bold hover:bg-surface-container-high transition-all active:scale-95">Discard</button>
-<button class="px-xl py-md bg-primary text-white rounded-lg font-bold shadow-md hover:bg-primary-container transition-all active:scale-95">Save Recipe</button>
-</div>
-</div>
-</div>
-<!-- Bento Grid Layout -->
-<div class="grid grid-cols-12 gap-lg">
-<!-- Main Recipe Form (Col 1-8) -->
-<div class="col-span-12 lg:col-span-8 space-y-lg">
-<!-- Recipe Info Card -->
-<section class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm">
-<div class="grid grid-cols-2 gap-xl">
-<div class="space-y-sm">
-<label class="font-label-md text-label-md text-on-surface-variant">ITEM NAME</label>
-<input class="w-full h-12 px-md bg-surface border border-outline-variant rounded-lg font-body-md" placeholder="e.g. Signature Flat White" type="text"/>
-</div>
-<div class="space-y-sm">
-<label class="font-label-md text-label-md text-on-surface-variant">CATEGORY</label>
-<select class="w-full h-12 px-md bg-surface border border-outline-variant rounded-lg font-body-md appearance-none">
-<option>Hot Coffee</option>
-<option>Cold Brew</option>
-<option>Pastries</option>
-<option>Retail Beans</option>
-</select>
-</div>
-</div>
-</section>
-<!-- Ingredients Dynamic Entry -->
-<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
-<div class="px-xl py-md bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
-<h3 class="font-bold text-primary flex items-center gap-sm">
-<span class="material-symbols-outlined">inventory</span>
-                                Ingredient Composition
-                            </h3>
-<span class="text-label-sm text-on-surface-variant">STEP 1 OF 2</span>
-</div>
-<div class="p-xl space-y-md" id="ingredient-rows">
-<!-- Header -->
-<div class="grid grid-cols-12 gap-md px-md mb-xs">
-<div class="col-span-6 text-label-sm text-on-surface-variant">INGREDIENT NAME</div>
-<div class="col-span-3 text-label-sm text-on-surface-variant">AMOUNT</div>
-<div class="col-span-2 text-label-sm text-on-surface-variant">UNIT</div>
-<div class="col-span-1"></div>
-</div>
-<!-- Row 1 -->
-<div class="ingredient-row grid grid-cols-12 gap-md items-center p-sm rounded-lg hover:bg-surface-container transition-colors group">
-<div class="col-span-6">
-<div class="relative">
-<input class="w-full h-12 pl-12 pr-md bg-white border border-outline-variant rounded-lg font-body-md" type="text" value="Single Origin Espresso (House)"/>
-<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-</div>
-</div>
-<div class="col-span-3">
-<input class="w-full h-12 px-md bg-white border border-outline-variant rounded-lg font-label-md text-right" step="0.01" type="number" value="18.50"/>
-</div>
-<div class="col-span-2">
-<select class="w-full h-12 px-md bg-white border border-outline-variant rounded-lg font-body-md">
-<option>g</option>
-<option>ml</option>
-<option>pcs</option>
-<option>oz</option>
-</select>
-</div>
-<div class="col-span-1 flex justify-center">
-<button class="w-10 h-10 flex items-center justify-center text-error opacity-0 group-hover:opacity-100 transition-opacity hover:bg-error-container rounded-full">
-<span class="material-symbols-outlined">delete</span>
-</button>
-</div>
-</div>
-<!-- Row 2 -->
-<div class="ingredient-row grid grid-cols-12 gap-md items-center p-sm rounded-lg hover:bg-surface-container transition-colors group">
-<div class="col-span-6">
-<div class="relative">
-<input class="w-full h-12 pl-12 pr-md bg-white border border-outline-variant rounded-lg font-body-md" type="text" value="Whole Milk (Organic)"/>
-<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-</div>
-</div>
-<div class="col-span-3">
-<input class="w-full h-12 px-md bg-white border border-outline-variant rounded-lg font-label-md text-right" step="0.01" type="number" value="160.00"/>
-</div>
-<div class="col-span-2">
-<select class="w-full h-12 px-md bg-white border border-outline-variant rounded-lg font-body-md">
-<option>ml</option>
-<option>g</option>
-<option>pcs</option>
-</select>
-</div>
-<div class="col-span-1 flex justify-center">
-<button class="w-10 h-10 flex items-center justify-center text-error opacity-0 group-hover:opacity-100 transition-opacity hover:bg-error-container rounded-full">
-<span class="material-symbols-outlined">delete</span>
-</button>
-</div>
-</div>
-</div>
-<div class="px-xl pb-xl">
-<button class="w-full h-12 border-2 border-dashed border-outline-variant text-on-surface-variant font-bold rounded-lg flex items-center justify-center gap-sm hover:border-primary hover:text-primary transition-all group" id="add-ingredient">
-<span class="material-symbols-outlined transition-transform group-hover:scale-125">add_circle</span>
-                                Add Ingredient
-                            </button>
-</div>
-</section>
-<!-- Preparation Method -->
-<section class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm space-y-md">
-<h3 class="font-bold text-primary flex items-center gap-sm">
-<span class="material-symbols-outlined">list_alt</span>
-                            Preparation Notes
-                        </h3>
-<textarea class="w-full p-md bg-surface border border-outline-variant rounded-lg font-body-md" placeholder="Describe the barista process, temperature controls, and plating instructions..." rows="4"></textarea>
-</section>
-</div>
-<!-- Sidebar Metadata (Col 9-12) -->
-<div class="col-span-12 lg:col-span-4 space-y-lg">
-<!-- Cost Analysis Card -->
-<section class="bg-primary-container text-on-primary-container p-xl rounded-xl shadow-lg relative overflow-hidden">
-<div class="relative z-10">
-<h3 class="font-label-md text-label-md uppercase tracking-widest opacity-80 mb-md">Estimated Unit Cost</h3>
-<div class="flex items-baseline gap-xs mb-sm">
-<span class="text-display font-display leading-none">$1.42</span>
-<span class="text-label-md">per unit</span>
-</div>
-<div class="space-y-sm pt-md border-t border-white/10">
-<div class="flex justify-between text-sm">
-<span>Target Margin</span>
-<span class="font-bold">75%</span>
-</div>
-<div class="flex justify-between text-sm">
-<span>Recommended Price</span>
-<span class="font-bold">$5.75</span>
-</div>
-</div>
-</div>
-<!-- Abstract overlay -->
-<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
-</section>
-<!-- Image Upload -->
-<section class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm text-center">
-<h3 class="font-label-md text-label-md text-on-surface-variant mb-md text-left">RECIPE VISUAL</h3>
-<div class="group relative rounded-xl overflow-hidden aspect-square bg-surface border-2 border-dashed border-outline-variant flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors">
-<img class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A professional top-down culinary photograph of a beautifully crafted flat white in a ceramic cup, featuring intricate latte art with a tulip pattern. The setting is a minimalist wooden table with soft side lighting from a nearby window, capturing the creamy texture of the foam and the rich brown espresso crema. The overall tone is warm, sophisticated, and appetizing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB0IbNu2G-K46nZpnx4Xw3qnMxtOVjGqTlBzlwQb9JZkRJ2TIa4NldWaEk2DFSwv2plE-64puITi1RZ_fgurlAOuUEh4TR7VPdw8_CgpaUqiFQzKP7NaKQxyj6LBBm_M8y2kW4C6m3vdQo8RQKTnzHlIk9zPNvGpncCNyrYwGO80wWWTTLPFOSLD8kCGDpJnNlC2-_QY1U1kCQxtmgoSIJFbL2fZxFlU10vu650H3fb-S6prgweItgxOFsWetZoHF3RSvpN1wsmtY"/>
-<div class="relative z-10 bg-white/90 p-md rounded-full shadow-lg group-hover:scale-110 transition-transform">
-<span class="material-symbols-outlined text-primary">photo_camera</span>
-</div>
-</div>
-<p class="mt-sm text-xs text-on-surface-variant">Recommended: 1080x1080px (Square)</p>
-</section>
-<!-- Nutritional/Compliance -->
-<section class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm space-y-md">
-<h3 class="font-label-md text-label-md text-on-surface-variant">DIETARY &amp; ALLERGENS</h3>
-<div class="flex flex-wrap gap-sm">
-<span class="px-md py-xs bg-error-container text-on-error-container text-xs font-bold rounded-full border border-error/20">Dairy</span>
-<span class="px-md py-xs bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-full border border-outline-variant">Vegan Friendly</span>
-<span class="px-md py-xs bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-full border border-outline-variant">Gluten Free</span>
-<span class="px-md py-xs bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-full border border-outline-variant">Organic</span>
-</div>
-</section>
-</div>
-</div>
-</div>
-</main>
-<!-- Floating Toast Notification (Hidden by default) -->
-<div class="fixed bottom-lg right-lg bg-inverse-surface text-inverse-on-surface px-xl py-md rounded-lg shadow-2xl flex items-center gap-md translate-y-24 transition-transform duration-300 z-50" id="toast">
-<span class="material-symbols-outlined text-success">check_circle</span>
-<p class="font-body-md">Recipe drafted successfully.</p>
-</div>
-<script>
-        // Simple Interaction Logic
-        document.getElementById('add-ingredient').addEventListener('click', function() {
-            const container = document.getElementById('ingredient-rows');
-            const newRow = document.createElement('div');
-            newRow.className = 'ingredient-row grid grid-cols-12 gap-md items-center p-sm rounded-lg hover:bg-surface-container transition-colors group animate-in slide-in-from-top-2 duration-200';
-            newRow.innerHTML = `
-                <div class="col-span-6">
-                    <div class="relative">
-                        <input type="text" placeholder="Search ingredients..." class="w-full h-12 pl-12 pr-md bg-white border border-outline-variant rounded-lg font-body-md">
-                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+@section('title', 'Manajemen Resep | MUR Coffee')
+
+@php
+    $activeNav = 'resep.index';
+    $isOwner = Auth::user()?->role === 'Owner';
+@endphp
+
+@section('content')
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="pb-5 border-b border-mor-border">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mor-ink">Manajemen Resep &amp; Menu</h1>
+        <p class="text-sm text-mor-muted mt-1">Atur daftar menu dan takaran bahan baku per sajian.</p>
+    </div>
+
+    @if(!$isOwner)
+        <div class="bg-mor-tint/70 border border-mor-blue/20 text-mor-ink rounded-xl px-4 py-3 text-sm flex items-center gap-2.5">
+            <i class="bi bi-info-circle-fill text-mor-blue text-base shrink-0" aria-hidden="true"></i>
+            <span>Hanya akun <strong>Owner</strong> yang dapat menambah, mengubah, atau menghapus resep menu.</span>
+        </div>
+    @endif
+
+    <div id="resep-page-feedback" class="hidden rounded-xl p-3.5 text-sm font-medium" role="alert"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        @if($isOwner)
+        <!-- Create / Edit Recipe Form (Khusus Owner) -->
+        <section class="lg:col-span-7 bg-white border border-mor-border rounded-2xl overflow-hidden" aria-label="Form tambah atau ubah menu dan resep">
+            <div class="px-5 py-4 border-b border-mor-border bg-mor-mist flex items-center justify-between gap-2">
+                <h2 id="recipe-form-title" class="text-base font-bold text-mor-ink">Buat Menu &amp; Racikan Baru</h2>
+                <button type="button" id="cancel-edit-btn" class="hidden mor-btn mor-btn-secondary text-xs px-3.5">
+                    Batal Edit
+                </button>
+            </div>
+
+            <form id="recipe-form" class="p-5 space-y-5">
+                <input type="hidden" id="edit-menu-id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="nama_menu" class="block text-xs font-semibold text-mor-muted mb-1">Nama Menu</label>
+                        <input id="nama_menu"
+                               name="nama_menu"
+                               type="text"
+                               required
+                               maxlength="100"
+                               placeholder="Contoh: Kopi Susu MUR (R)"
+                               class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm text-mor-ink placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                    </div>
+                    <div>
+                        <label for="harga_jual" class="block text-xs font-semibold text-mor-muted mb-1">Harga Jual (Rp)</label>
+                        <input id="harga_jual"
+                               name="harga_jual"
+                               type="number"
+                               required
+                               min="0"
+                               step="500"
+                               placeholder="Contoh: 23000"
+                               class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl font-mono text-sm text-mor-ink tabular-nums placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                    </div>
+                    <div>
+                        <label for="kategori" class="block text-xs font-semibold text-mor-muted mb-1">Kategori</label>
+                        <select id="kategori"
+                                name="kategori"
+                                class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm font-semibold text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                            <option value="Signature">Signature</option>
+                            <option value="Coffee" selected>Coffee</option>
+                            <option value="Non Coffee">Non Coffee</option>
+                            <option value="Mocktail">Mocktail</option>
+                            <option value="Special Size">Special Size</option>
+                            <option value="Add On">Add On</option>
+                            <option value="Food">Food</option>
+                            <option value="Snacks">Snacks</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ukuran" class="block text-xs font-semibold text-mor-muted mb-1">Ukuran (Opsional)</label>
+                        <select id="ukuran"
+                                name="ukuran"
+                                class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm font-semibold text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                            <option value="">Tanpa Ukuran (Tunggal)</option>
+                            <option value="R">Regular (R)</option>
+                            <option value="L">Large (L)</option>
+                        </select>
                     </div>
                 </div>
-                <div class="col-span-3">
-                    <input type="number" step="0.01" value="0.00" class="w-full h-12 px-md bg-white border border-outline-variant rounded-lg font-label-md text-right">
+
+                <!-- Gambar Menu (Upload File atau Link Gambar) -->
+                <div class="pt-2 border-t border-mor-border space-y-2.5">
+                    <span class="block text-xs font-semibold text-mor-muted">Gambar Menu</span>
+                    <div class="flex flex-col sm:flex-row items-start gap-4">
+                        <div class="w-20 h-20 rounded-xl bg-mor-mist border border-mor-border overflow-hidden flex items-center justify-center shrink-0">
+                            <img id="gambar-preview" src="" alt="Preview gambar menu" class="hidden w-full h-full object-cover">
+                            <i id="gambar-placeholder" class="bi bi-image text-2xl text-mor-muted/60" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex-1 w-full space-y-2">
+                            <div>
+                                <label for="gambar_file" class="block text-[11px] font-semibold text-mor-muted mb-1">Upload Gambar (JPG, PNG, WEBP, maks. 2 MB)</label>
+                                <input id="gambar_file"
+                                       name="gambar_file"
+                                       type="file"
+                                       accept="image/jpeg,image/png,image/webp"
+                                       class="block w-full text-xs text-mor-ink file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-mor-blue/20 file:text-xs file:font-bold file:bg-mor-tint file:text-mor-blue hover:file:bg-mor-blue hover:file:text-white file:transition-colors">
+                            </div>
+                            <div>
+                                <label for="gambar" class="block text-[11px] font-semibold text-mor-muted mb-1">Atau Link Gambar (Opsional)</label>
+                                <input id="gambar"
+                                       name="gambar"
+                                       type="text"
+                                       maxlength="500"
+                                       placeholder="https://..."
+                                       class="w-full min-h-[40px] px-3 bg-mor-mist border border-mor-border rounded-xl text-xs text-mor-ink placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-span-2">
-                    <select class="w-full h-12 px-md bg-white border border-outline-variant rounded-lg font-body-md">
-                        <option>g</option>
-                        <option>ml</option>
-                        <option>pcs</option>
-                    </select>
+
+                <!-- Dynamic Ingredients -->
+                <div class="space-y-3 pt-2 border-t border-mor-border">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-mor-ink">Komposisi Bahan Baku</h3>
+                        <button type="button"
+                                id="add-ingredient-btn"
+                                class="mor-btn mor-btn-soft text-xs px-3.5">
+                            <i class="bi bi-plus-lg text-sm" aria-hidden="true"></i>
+                            <span>Tambah Bahan</span>
+                        </button>
+                    </div>
+
+                    @if($bahanBakus->isEmpty())
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
+                            Belum ada data bahan baku. Minta Manager menambahkan bahan baku terlebih dahulu.
+                        </div>
+                    @else
+                        <div id="ingredient-rows" class="space-y-3"></div>
+                    @endif
                 </div>
-                <div class="col-span-1 flex justify-center">
-                    <button class="delete-row w-10 h-10 flex items-center justify-center text-error opacity-0 group-hover:opacity-100 transition-opacity hover:bg-error-container rounded-full">
-                        <span class="material-symbols-outlined">delete</span>
+
+                <!-- Cara Membuat -->
+                <div class="pt-2 border-t border-mor-border">
+                    <label for="cara_membuat" class="block text-xs font-semibold text-mor-muted mb-1">Cara Membuat (Opsional)</label>
+                    <textarea id="cara_membuat"
+                              name="cara_membuat"
+                              rows="3"
+                              maxlength="2000"
+                              placeholder="Tuliskan langkah pembuatan dan catatan penyajian..."
+                              class="w-full p-3 bg-mor-mist border border-mor-border rounded-xl text-sm text-mor-ink placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue"></textarea>
+                </div>
+
+                <div id="recipe-feedback" class="hidden rounded-xl p-3 text-sm font-medium" role="alert"></div>
+
+                <div class="pt-3 border-t border-mor-border flex flex-wrap justify-end gap-3">
+                    <button type="button"
+                            id="reset-recipe-btn"
+                            class="mor-btn mor-btn-secondary px-5">
+                        Reset Form
+                    </button>
+                    <button type="submit"
+                            id="save-recipe-btn"
+                            @if($bahanBakus->isEmpty()) disabled @endif
+                            class="mor-btn mor-btn-primary px-6">
+                        Simpan Menu &amp; Resep
                     </button>
                 </div>
-            `;
-            container.appendChild(newRow);
-            
-            // Add delete listener to new row
-            newRow.querySelector('.delete-row').addEventListener('click', function() {
-                newRow.remove();
+            </form>
+        </section>
+        @endif
+
+        <!-- Existing Menus & Recipes -->
+        <section class="{{ $isOwner ? 'lg:col-span-5' : 'lg:col-span-12' }} bg-white border border-mor-border rounded-2xl overflow-hidden" aria-label="Daftar menu terdaftar">
+            <div class="px-5 py-4 border-b border-mor-border bg-mor-mist space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-base font-bold text-mor-ink">Menu Terdaftar ({{ $menus->count() }})</h2>
+                    @if(!$isOwner)
+                        <a href="{{ route('kasir.index') }}" class="min-h-[44px] inline-flex items-center text-xs font-semibold text-mor-blue hover:underline">Lihat di Kasir</a>
+                    @endif
+                </div>
+                <div>
+                    <label for="resep-menu-search" class="sr-only">Cari menu terdaftar</label>
+                    <input id="resep-menu-search"
+                           type="search"
+                           placeholder="Cari menu terdaftar..."
+                           class="w-full min-h-[44px] px-3 bg-white border border-mor-border rounded-xl text-sm text-mor-ink placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                </div>
+            </div>
+
+            <div class="p-5">
+                @if($menus->isEmpty())
+                    <div class="bg-mor-mist border border-dashed border-mor-border rounded-xl p-6 text-center">
+                        <p class="text-sm font-semibold text-mor-ink">Belum ada menu terdaftar</p>
+                        <p class="text-xs text-mor-muted mt-1">Isi formulir untuk membuat menu pertama MUR Coffee.</p>
+                    </div>
+                @else
+                    <div class="space-y-3 max-h-[640px] overflow-y-auto mor-scroll pr-1" id="registered-menu-list">
+                        @foreach($menus as $menu)
+                            @php
+                                $resepPayload = $menu->reseps->map(fn($r) => [
+                                    'id' => $r->bahan_baku_id,
+                                    'jumlah' => (float) $r->jumlah_dibutuhkan,
+                                ])->values();
+                            @endphp
+                            <article class="registered-menu-card border border-mor-border rounded-xl p-4"
+                                     data-menu-search="{{ strtolower($menu->nama_menu . ' ' . ($menu->kategori ?? '')) }}">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        @if($menu->gambar)
+                                            <img src="{{ $menu->gambar }}" alt="{{ $menu->nama_menu }}" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-lg object-cover border border-mor-border shrink-0">
+                                        @endif
+                                        <div class="min-w-0">
+                                            <span class="text-[11px] font-semibold text-mor-muted">{{ $menu->kategori ?? 'Coffee' }}</span>
+                                            <h3 class="text-sm font-bold text-mor-ink truncate">{{ $menu->nama_menu }}</h3>
+                                        </div>
+                                    </div>
+                                    <span class="font-mono text-sm font-bold text-mor-blue tabular-nums shrink-0">
+                                        Rp {{ number_format($menu->harga_jual, 0, ',', '.') }}
+                                    </span>
+                                </div>
+
+                                @if($menu->reseps->isEmpty())
+                                    <p class="text-xs text-mor-muted mt-2">Belum ada takaran bahan terhubung.</p>
+                                @else
+                                    <ul class="mt-2.5 pt-2.5 border-t border-mor-border/70 space-y-1">
+                                        @foreach($menu->reseps as $resep)
+                                            <li class="flex justify-between text-xs">
+                                                <span class="text-mor-muted">{{ $resep->bahanBaku->nama_bahan ?? 'Bahan dihapus' }}</span>
+                                                <span class="font-mono font-medium text-mor-ink tabular-nums">
+                                                    {{ $resep->jumlah_dibutuhkan }} {{ $resep->bahanBaku->satuan ?? '' }}
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+
+                                @if($menu->cara_membuat)
+                                    <details class="mt-2.5 pt-2 border-t border-mor-border/70">
+                                        <summary class="text-xs font-semibold text-mor-blue select-none">Cara Membuat</summary>
+                                        <p class="text-xs text-mor-muted mt-1.5 leading-relaxed">{{ $menu->cara_membuat }}</p>
+                                    </details>
+                                @endif
+
+                                @if($isOwner)
+                                    <div class="mt-3 pt-2.5 border-t border-mor-border/70 flex justify-end gap-2">
+                                        <button type="button"
+                                                class="edit-menu-btn mor-btn mor-btn-soft text-xs px-3.5"
+                                                data-id="{{ $menu->id }}"
+                                                data-nama="{{ $menu->nama_menu }}"
+                                                data-kategori="{{ $menu->kategori ?? 'Coffee' }}"
+                                                data-ukuran="{{ $menu->ukuran ?? '' }}"
+                                                data-harga="{{ (int) $menu->harga_jual }}"
+                                                data-gambar="{{ $menu->gambar ?? '' }}"
+                                                data-cara="{{ $menu->cara_membuat ?? '' }}"
+                                                data-reseps='@json($resepPayload)'>
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                            <span>Edit Menu</span>
+                                        </button>
+                                        <button type="button"
+                                                class="delete-menu-btn mor-btn mor-btn-danger text-xs px-3.5"
+                                                data-id="{{ $menu->id }}"
+                                                data-nama="{{ $menu->nama_menu }}">
+                                            <i class="bi bi-trash3" aria-hidden="true"></i>
+                                            <span>Hapus</span>
+                                        </button>
+                                    </div>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+    </div>
+</div>
+
+@if($isOwner)
+<template id="ingredient-row-template">
+    <div class="ingredient-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end p-3 bg-mor-mist border border-mor-border rounded-xl">
+        <div class="sm:col-span-7">
+            <label class="bahan-select-label block text-xs font-semibold text-mor-muted mb-1">Bahan Baku</label>
+            <select class="bahan-select w-full min-h-[44px] px-3 bg-white border border-mor-border rounded-lg text-sm text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue" required>
+                <option value="">Pilih bahan baku...</option>
+                @foreach($bahanBakus as $bb)
+                    <option value="{{ $bb->id }}">{{ $bb->nama_bahan }} ({{ $bb->satuan }})</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="sm:col-span-3">
+            <label class="bahan-qty-label block text-xs font-semibold text-mor-muted mb-1">Takaran (gram / pcs)</label>
+            <input type="number"
+                   step="0.01"
+                   min="0.01"
+                   required
+                   placeholder="18.00"
+                   class="bahan-qty w-full min-h-[44px] px-3 bg-white border border-mor-border rounded-lg font-mono text-sm text-mor-ink tabular-nums focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+        </div>
+        <div class="sm:col-span-2 flex justify-end">
+            <button type="button"
+                    aria-label="Hapus baris bahan"
+                    class="remove-row-btn w-full sm:w-11 min-h-[44px] rounded-lg bg-white border border-mor-border text-red-700 hover:bg-red-50 hover:border-red-300 flex items-center justify-center transition-colors">
+                <i class="bi bi-trash3 text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</template>
+@endif
+@endsection
+
+@push('scripts')
+<script>
+    (function () {
+        // Search registered menus
+        const menuSearchEl = document.getElementById('resep-menu-search');
+        const menuCards = document.querySelectorAll('.registered-menu-card');
+        if (menuSearchEl) {
+            menuSearchEl.addEventListener('input', () => {
+                const q = menuSearchEl.value.trim().toLowerCase();
+                menuCards.forEach(card => {
+                    card.classList.toggle('hidden', !card.getAttribute('data-menu-search').includes(q));
+                });
+            });
+        }
+
+        // Owner CRUD logic
+        const form = document.getElementById('recipe-form');
+        if (!form) return;
+
+        const csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        const rowsContainer = document.getElementById('ingredient-rows');
+        const template = document.getElementById('ingredient-row-template');
+        const addBtn = document.getElementById('add-ingredient-btn');
+        const saveBtn = document.getElementById('save-recipe-btn');
+        const resetBtn = document.getElementById('reset-recipe-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const formTitle = document.getElementById('recipe-form-title');
+        const editIdInput = document.getElementById('edit-menu-id');
+        const feedbackEl = document.getElementById('recipe-feedback');
+        const pageFeedbackEl = document.getElementById('resep-page-feedback');
+        const gambarInput = document.getElementById('gambar');
+        const gambarFileInput = document.getElementById('gambar_file');
+        const gambarPreview = document.getElementById('gambar-preview');
+        const gambarPlaceholder = document.getElementById('gambar-placeholder');
+        let rowSeq = 0;
+
+        function setImagePreview(src) {
+            if (!gambarPreview || !gambarPlaceholder) return;
+            if (src) {
+                gambarPreview.src = src;
+                gambarPreview.classList.remove('hidden');
+                gambarPlaceholder.classList.add('hidden');
+            } else {
+                gambarPreview.src = '';
+                gambarPreview.classList.add('hidden');
+                gambarPlaceholder.classList.remove('hidden');
+            }
+        }
+
+        if (gambarFileInput) {
+            gambarFileInput.addEventListener('change', () => {
+                const file = gambarFileInput.files && gambarFileInput.files[0];
+                if (file) {
+                    setImagePreview(URL.createObjectURL(file));
+                } else {
+                    setImagePreview(gambarInput ? gambarInput.value.trim() : '');
+                }
+            });
+        }
+
+        if (gambarInput) {
+            gambarInput.addEventListener('input', () => {
+                if (!gambarFileInput || !gambarFileInput.files || !gambarFileInput.files.length) {
+                    setImagePreview(gambarInput.value.trim());
+                }
+            });
+        }
+
+        function showBanner(el, type, msg) {
+            el.textContent = msg;
+            el.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border', 'border-green-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+            if (type === 'success') {
+                el.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+            } else {
+                el.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+            }
+        }
+
+        function addRow(selectedId = '', qty = '') {
+            if (!rowsContainer || !template) return;
+            rowSeq++;
+            const clone = template.content.cloneNode(true);
+            const rowEl = clone.querySelector('.ingredient-row');
+            const selectEl = rowEl.querySelector('.bahan-select');
+            const qtyEl = rowEl.querySelector('.bahan-qty');
+            const selectLabel = rowEl.querySelector('.bahan-select-label');
+            const qtyLabel = rowEl.querySelector('.bahan-qty-label');
+
+            selectEl.id = `bahan-select-${rowSeq}`;
+            selectLabel.setAttribute('for', selectEl.id);
+            qtyEl.id = `bahan-qty-${rowSeq}`;
+            qtyLabel.setAttribute('for', qtyEl.id);
+
+            if (selectedId) selectEl.value = String(selectedId);
+            if (qty !== '') qtyEl.value = String(qty);
+
+            rowEl.querySelector('.remove-row-btn').addEventListener('click', () => {
+                if (rowsContainer.querySelectorAll('.ingredient-row').length > 1) {
+                    rowEl.remove();
+                } else {
+                    showBanner(feedbackEl, 'error', 'Resep wajib memiliki minimal 1 bahan baku.');
+                }
+            });
+            rowsContainer.appendChild(clone);
+        }
+
+        function resetToCreateMode() {
+            editIdInput.value = '';
+            form.reset();
+            setImagePreview('');
+            formTitle.textContent = 'Buat Menu & Racikan Baru';
+            saveBtn.textContent = 'Simpan Menu & Resep';
+            cancelEditBtn.classList.add('hidden');
+            feedbackEl.classList.add('hidden');
+            if (rowsContainer) {
+                rowsContainer.innerHTML = '';
+                addRow();
+            }
+        }
+
+        if (rowsContainer) addRow();
+        if (addBtn) addBtn.addEventListener('click', () => addRow());
+        if (resetBtn) resetBtn.addEventListener('click', resetToCreateMode);
+        if (cancelEditBtn) cancelEditBtn.addEventListener('click', resetToCreateMode);
+
+        document.querySelectorAll('.edit-menu-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                editIdInput.value = btn.getAttribute('data-id');
+                document.getElementById('nama_menu').value = btn.getAttribute('data-nama');
+                document.getElementById('kategori').value = btn.getAttribute('data-kategori');
+                document.getElementById('ukuran').value = btn.getAttribute('data-ukuran');
+                document.getElementById('harga_jual').value = btn.getAttribute('data-harga');
+                document.getElementById('cara_membuat').value = btn.getAttribute('data-cara') || '';
+                const currentGambar = btn.getAttribute('data-gambar') || '';
+                if (gambarInput) gambarInput.value = currentGambar;
+                if (gambarFileInput) gambarFileInput.value = '';
+                setImagePreview(currentGambar);
+
+                const reseps = JSON.parse(btn.getAttribute('data-reseps') || '[]');
+                if (rowsContainer) {
+                    rowsContainer.innerHTML = '';
+                    if (reseps.length > 0) {
+                        reseps.forEach(r => addRow(r.id, r.jumlah));
+                    } else {
+                        addRow();
+                    }
+                }
+
+                formTitle.textContent = `Edit Menu: ${btn.getAttribute('data-nama')}`;
+                saveBtn.textContent = 'Simpan Perubahan';
+                cancelEditBtn.classList.remove('hidden');
+                feedbackEl.classList.add('hidden');
+                form.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
 
-        // Initialize delete buttons for existing rows
-        document.querySelectorAll('.delete-row').forEach(btn => {
-            btn.addEventListener('click', function() {
-                this.closest('.ingredient-row').remove();
+        document.querySelectorAll('.delete-menu-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.getAttribute('data-id');
+                const nama = btn.getAttribute('data-nama');
+                if (!confirm(`Hapus menu "${nama}" beserta resepnya?`)) return;
+
+                btn.disabled = true;
+                try {
+                    const res = await fetch(`{{ url('/owner/resep') }}/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf }
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.status === 'success') {
+                        showBanner(pageFeedbackEl, 'success', data.message || 'Menu berhasil dihapus.');
+                        setTimeout(() => window.location.reload(), 600);
+                    } else {
+                        showBanner(pageFeedbackEl, 'error', data.message || 'Gagal menghapus menu.');
+                        btn.disabled = false;
+                    }
+                } catch {
+                    showBanner(pageFeedbackEl, 'error', 'Gagal terhubung ke server.');
+                    btn.disabled = false;
+                }
             });
         });
 
-        // Save logic mockup
-        const saveBtn = document.querySelector('button.bg-primary');
-        saveBtn.addEventListener('click', () => {
-            const toast = document.getElementById('toast');
-            toast.classList.remove('translate-y-24');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24');
-            }, 3000);
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            feedbackEl.classList.add('hidden');
+
+            const editId = editIdInput.value;
+            const namaMenu = document.getElementById('nama_menu').value.trim();
+            const kategori = document.getElementById('kategori').value;
+            const ukuran = document.getElementById('ukuran').value || null;
+            const hargaJual = Number(document.getElementById('harga_jual').value);
+            const caraMembuat = document.getElementById('cara_membuat').value.trim() || null;
+            const bahanBaku = [];
+
+            rowsContainer.querySelectorAll('.ingredient-row').forEach(row => {
+                const id = row.querySelector('.bahan-select').value;
+                const jumlah = Number(row.querySelector('.bahan-qty').value);
+                if (id && jumlah > 0) {
+                    bahanBaku.push({ id: Number(id), jumlah });
+                }
+            });
+
+            if (!editId && bahanBaku.length === 0) {
+                showBanner(feedbackEl, 'error', 'Lengkapi minimal 1 bahan baku dan takarannya.');
+                return;
+            }
+
+            const url = editId ? `{{ url('/owner/resep') }}/${editId}` : "{{ route('resep.simpan') }}";
+            const formData = new FormData();
+            if (editId) {
+                formData.append('_method', 'PUT');
+            }
+            formData.append('nama_menu', namaMenu);
+            formData.append('kategori', kategori);
+            if (ukuran) formData.append('ukuran', ukuran);
+            formData.append('harga_jual', String(hargaJual));
+            if (caraMembuat !== null) formData.append('cara_membuat', caraMembuat);
+            if (gambarInput && gambarInput.value.trim()) {
+                formData.append('gambar', gambarInput.value.trim());
+            }
+            if (gambarFileInput && gambarFileInput.files && gambarFileInput.files[0]) {
+                formData.append('gambar_file', gambarFileInput.files[0]);
+            }
+            if (bahanBaku.length > 0) {
+                formData.append('bahan_baku', JSON.stringify(bahanBaku));
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Menyimpan...';
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrf
+                    },
+                    body: formData
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.status === 'success') {
+                    showBanner(feedbackEl, 'success', data.message || 'Menu dan resep berhasil disimpan.');
+                    setTimeout(() => window.location.reload(), 700);
+                } else {
+                    showBanner(feedbackEl, 'error', data.message || 'Gagal menyimpan resep. Periksa input Anda.');
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = editId ? 'Simpan Perubahan' : 'Simpan Menu & Resep';
+                }
+            } catch {
+                showBanner(feedbackEl, 'error', 'Gagal terhubung ke server. Silakan coba lagi.');
+                saveBtn.disabled = false;
+                saveBtn.textContent = editId ? 'Simpan Perubahan' : 'Simpan Menu & Resep';
+            }
         });
-    </script>
-</body></html>
+    })();
+</script>
+@endpush

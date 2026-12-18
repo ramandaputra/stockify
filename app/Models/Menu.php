@@ -6,15 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
-    protected $fillable = ['nama_menu', 'harga_jual'];
+    protected $fillable = ['nama_menu', 'kategori', 'ukuran', 'harga_jual', 'gambar', 'cara_membuat', 'is_recommended'];
 
-    // Relasi ke Resep (Satu menu punya banyak bahan di resepnya)
+    protected $casts = [
+        'is_recommended' => 'boolean',
+    ];
+
     public function reseps()
     {
         return $this->hasMany(Resep::class, 'menu_id');
     }
 
-    // Relasi ke DetailTransaksi
     public function details()
     {
         return $this->hasMany(DetailTransaksi::class, 'menu_id');

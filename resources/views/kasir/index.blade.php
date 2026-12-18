@@ -1,457 +1,1222 @@
-<!DOCTYPE html>
+@extends('layouts.mor')
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Artisan POS | Register</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-surface-variant": "#4f4441",
-                        "surface-container-highest": "#e1e3e4",
-                        "primary-container": "#4b3832",
-                        "outline": "#817471",
-                        "on-background": "#191c1d",
-                        "tertiary-fixed-dim": "#c0c1ff",
-                        "primary-fixed": "#fadcd3",
-                        "on-tertiary-fixed": "#07006c",
-                        "surface-container": "#edeeef",
-                        "on-primary-fixed": "#271813",
-                        "on-secondary": "#ffffff",
-                        "secondary-container": "#ffca98",
-                        "inverse-surface": "#2e3132",
-                        "on-tertiary": "#ffffff",
-                        "inverse-primary": "#ddc0b8",
-                        "outline-variant": "#d3c3bf",
-                        "on-primary": "#ffffff",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "on-error-container": "#93000a",
-                        "background": "#f8f9fa",
-                        "surface-variant": "#e1e3e4",
-                        "on-primary-fixed-variant": "#56423c",
-                        "tertiary": "#0c008e",
-                        "secondary-fixed-dim": "#f0bd8b",
-                        "surface-container-high": "#e7e8e9",
-                        "surface": "#f8f9fa",
-                        "primary": "#33231d",
-                        "on-error": "#ffffff",
-                        "tertiary-container": "#221eb5",
-                        "surface-tint": "#6f5a53",
-                        "surface-bright": "#f8f9fa",
-                        "on-surface": "#191c1d",
-                        "on-secondary-fixed": "#2c1600",
-                        "tertiary-fixed": "#e1e0ff",
-                        "on-secondary-fixed-variant": "#623f18",
-                        "primary-fixed-dim": "#ddc0b8",
-                        "secondary-fixed": "#ffdcbd",
-                        "surface-dim": "#d9dadb",
-                        "secondary": "#7d562d",
-                        "on-tertiary-container": "#9b9eff",
-                        "on-secondary-container": "#7a532a",
-                        "on-primary-container": "#bca199",
-                        "surface-container-lowest": "#ffffff",
-                        "on-tertiary-fixed-variant": "#2f2ebe",
-                        "inverse-on-surface": "#f0f1f2",
-                        "surface-container-low": "#f3f4f5"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "xs": "4px",
-                        "touch-target": "44px",
-                        "lg": "24px",
-                        "grid-gutter": "16px",
-                        "sm": "8px",
-                        "2xl": "48px",
-                        "xl": "32px",
-                        "md": "16px",
-                        "container-padding": "24px",
-                        "unit": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Hanken Grotesk"],
-                        "body-md": ["Hanken Grotesk"],
-                        "body-lg": ["Hanken Grotesk"],
-                        "headline-md": ["Hanken Grotesk"],
-                        "display": ["Hanken Grotesk"],
-                        "label-md": ["JetBrains Mono"],
-                        "label-sm": ["JetBrains Mono"]
-                    },
-                    "fontSize": {
-                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
-                    }
-                },
-            },
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #d3c3bf;
-            border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #817471;
-        }
-    </style>
-</head>
-<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex flex-col">
-<!-- TopNavBar (Shared Component JSON) -->
-<header class="w-full h-16 bg-surface-container-low shadow-sm flex justify-between items-center px-lg z-50">
-<div class="flex items-center gap-xl">
-<span class="font-headline-md text-headline-md font-bold text-primary">Artisan POS</span>
-<nav class="hidden md:flex gap-md">
-<a class="font-body-md text-body-md cursor-pointer text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
-<a class="font-body-md text-body-md cursor-pointer text-primary font-bold border-b-2 border-primary pb-1" href="#">Register</a>
-<a class="font-body-md text-body-md cursor-pointer text-on-surface-variant hover:text-primary transition-colors" href="#">Reports</a>
-</nav>
+@section('title', 'Kasir POS | MUR Coffee')
+@section('main_class', 'w-full px-4 sm:px-6 lg:px-8 py-6')
+
+@php $activeNav = 'kasir.index'; @endphp
+
+@section('content')
+<div class="max-w-[1440px] mx-auto">
+    <!-- Page Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 mb-6 border-b border-mor-border">
+        <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mor-ink">Kasir POS</h1>
+                @if(isset($shiftSummary))
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold {{ $shiftSummary['shift'] === 'Shift Pagi' ? 'bg-mor-tint text-mor-blue' : 'bg-mor-deep text-white' }}">
+                        <i class="bi {{ $shiftSummary['shift'] === 'Shift Pagi' ? 'bi-sun-fill' : 'bi-moon-stars-fill' }}" aria-hidden="true"></i>
+                        <span>{{ $shiftSummary['shift'] }} ({{ $shiftSummary['shift'] === 'Shift Pagi' ? '08.00 - 16.00' : '16.00 - 23.00' }} WIB)</span>
+                    </span>
+                    @if($shiftSummary['buka_kasir'])
+                        <button type="button"
+                                onclick="window.openShiftReceiptModal('buka', {{ $shiftSummary['buka_kasir']->id }})"
+                                title="Cetak Struk Buka Kasir"
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-green-50 border border-green-200 text-green-800 hover:bg-green-100 font-mono tabular-nums transition-colors">
+                            <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                            <span>Kas Awal: Rp {{ number_format($shiftSummary['kas_awal'], 0, ',', '.') }}</span>
+                            <i class="bi bi-printer-fill text-[11px] ms-0.5" aria-hidden="true"></i>
+                        </button>
+                    @endif
+                @endif
+            </div>
+            <p class="text-sm text-mor-muted mt-1">Pilih menu untuk ditambahkan ke pesanan. Stok bahan baku terpotong otomatis saat transaksi dikonfirmasi.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-end gap-2.5">
+            <div class="w-full sm:w-64">
+                <label for="menu-search" class="block text-xs font-semibold text-mor-muted mb-1">Cari Menu</label>
+                <div class="relative">
+                    <i class="bi bi-search text-mor-muted text-base absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                    <input id="menu-search"
+                           type="search"
+                           placeholder="Ketik nama menu..."
+                           class="w-full min-h-[44px] pl-10 pr-3 bg-white border border-mor-border rounded-xl text-sm text-mor-ink placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="{{ route('history.index') }}" class="mor-btn mor-btn-secondary text-xs px-3.5">
+                    <i class="bi bi-receipt-cutoff text-sm" aria-hidden="true"></i>
+                    <span>History</span>
+                </a>
+                @if(isset($shiftSummary) && !$shiftSummary['buka_kasir'] && !$shiftSummary['sudah_tutup'])
+                    <button type="button"
+                            id="pos-buka-kasir-btn"
+                            class="mor-btn mor-btn-primary text-xs px-4">
+                        <i class="bi bi-unlock-fill text-sm" aria-hidden="true"></i>
+                        <span>Buka Kasir</span>
+                    </button>
+                @elseif(isset($shiftSummary) && $shiftSummary['buka_kasir'] && !$shiftSummary['sudah_tutup'])
+                    <button type="button"
+                            id="pos-tutup-kasir-btn"
+                            aria-label="Tutup Kasir"
+                            title="Tutup Kasir"
+                            class="mor-btn-icon bg-mor-blue text-white border border-mor-blue hover:bg-mor-dark shadow-sm">
+                        <i class="bi bi-lock-fill text-base" aria-hidden="true"></i>
+                    </button>
+                @elseif(isset($shiftSummary) && $shiftSummary['sudah_tutup'])
+                    <span class="min-h-[44px] px-3.5 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="bi bi-lock-fill text-sm" aria-hidden="true"></i>
+                        <span>Shift Ditutup</span>
+                    </span>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    @if(isset($shiftSummary) && !$shiftSummary['buka_kasir'] && !$shiftSummary['sudah_tutup'])
+        <div class="mb-6 bg-mor-tint border border-mor-blue/30 text-mor-ink rounded-xl px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2">
+            <span>
+                <i class="bi bi-cash-stack text-mor-blue me-1.5" aria-hidden="true"></i>
+                <strong>{{ $shiftSummary['shift'] }}</strong> belum dibuka. Masukkan jumlah <strong>Kas Awal</strong> terlebih dahulu sebelum mencatat transaksi.
+            </span>
+            <button type="button" id="banner-buka-kasir-btn" class="mor-btn mor-btn-primary text-xs px-4">
+                Input Kas Awal
+            </button>
+        </div>
+    @elseif(isset($shiftSummary) && $shiftSummary['sudah_tutup'])
+        <div class="mb-6 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2">
+            <span>
+                <i class="bi bi-lock-fill me-1.5" aria-hidden="true"></i>
+                <strong>{{ $shiftSummary['shift'] }}</strong> hari ini sudah dilakukan Tutup Kasir pada {{ $shiftSummary['sudah_tutup']->waktu_tutup->format('H:i') }} WIB.
+            </span>
+            <a href="{{ route('history.index') }}" class="font-bold underline">Lihat Rekap History</a>
+        </div>
+    @endif
+
+    <!-- Main POS Grid: Menu (Left) + Order Cart (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Menu Catalog -->
+        <section class="lg:col-span-7 2xl:col-span-8 space-y-4" aria-label="Daftar menu">
+            @if($menus->isEmpty())
+                <div class="bg-white border border-mor-border rounded-2xl p-8 text-center">
+                    <div class="w-12 h-12 rounded-xl bg-mor-tint text-mor-blue flex items-center justify-center mx-auto mb-3">
+                        <i class="bi bi-cup-hot text-xl" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-mor-ink">Belum ada menu tersedia</h2>
+                    <p class="text-sm text-mor-muted mt-1 max-w-md mx-auto">Tambahkan menu beserta takaran resepnya terlebih dahulu agar kasir bisa mencatat transaksi.</p>
+                    <a href="{{ route('resep.index') }}" class="mt-4 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-mor-blue text-white text-sm font-semibold hover:bg-mor-dark transition-colors">
+                        <i class="bi bi-plus-lg text-sm" aria-hidden="true"></i>
+                        <span>Buat Menu &amp; Resep</span>
+                    </a>
+                </div>
+            @else
+                @php
+                    $categoryOrder = ['Signature', 'Coffee', 'Non Coffee', 'Mocktail', 'Special Size', 'Add On', 'Food', 'Snacks'];
+                    $existingCategories = $menus->pluck('kategori')->filter()->unique()->values()->all();
+                    $categories = array_values(array_unique(array_merge(
+                        array_intersect($categoryOrder, $existingCategories),
+                        array_diff($existingCategories, $categoryOrder)
+                    )));
+                @endphp
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori menu">
+                    <button type="button"
+                            role="tab"
+                            aria-selected="true"
+                            data-category="all"
+                            class="category-tab min-h-[44px] px-4 rounded-xl text-xs font-bold border bg-mor-blue text-white border-mor-blue transition-colors">
+                        Semua ({{ $menus->count() }})
+                    </button>
+                    @foreach($categories as $cat)
+                        <button type="button"
+                                role="tab"
+                                aria-selected="false"
+                                data-category="{{ $cat }}"
+                                class="category-tab min-h-[44px] px-4 rounded-xl text-xs font-bold border bg-white text-mor-ink border-mor-border hover:border-mor-blue hover:text-mor-blue transition-colors">
+                            {{ $cat }}
+                        </button>
+                    @endforeach
+                </div>
+
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    @foreach($menus as $menu)
+                        <button type="button"
+                                data-menu-id="{{ $menu->id }}"
+                                data-menu-name="{{ $menu->nama_menu }}"
+                                data-menu-category="{{ $menu->kategori ?? 'Coffee' }}"
+                                data-menu-price="{{ (int) $menu->harga_jual }}"
+                                class="menu-item-btn group text-left bg-white border border-mor-border rounded-2xl overflow-hidden hover:border-mor-blue hover:shadow-sm active:bg-mor-tint/40 transition-all flex flex-col">
+                            <div class="relative w-full aspect-[16/10] bg-mor-mist overflow-hidden border-b border-mor-border/70">
+                                @if($menu->gambar)
+                                    <img src="{{ $menu->gambar }}"
+                                         alt="{{ $menu->nama_menu }}"
+                                         width="480"
+                                         height="320"
+                                         loading="lazy"
+                                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                         class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200">
+                                    <div class="hidden w-full h-full flex items-center justify-center bg-mor-tint/60 text-mor-blue">
+                                        <i class="bi bi-cup-hot text-3xl" aria-hidden="true"></i>
+                                    </div>
+                                @else
+                                    <div class="w-full h-full flex items-center justify-center bg-mor-tint/60 text-mor-blue">
+                                        <i class="bi bi-cup-hot text-3xl" aria-hidden="true"></i>
+                                    </div>
+                                @endif
+                                @if($menu->is_recommended)
+                                    <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-mor-blue text-white text-[11px] font-bold shadow-sm">
+                                        <i class="bi bi-hand-thumbs-up-fill text-[10px]" aria-hidden="true"></i>
+                                        <span>Favorit</span>
+                                    </span>
+                                @endif
+                                @if($menu->ukuran)
+                                    <span class="absolute top-2.5 right-2.5 inline-flex items-center justify-center min-w-[26px] h-[26px] px-1.5 rounded-lg bg-white text-mor-blue border border-mor-border font-mono text-xs font-extrabold shadow-sm">
+                                        {{ $menu->ukuran }}
+                                    </span>
+                                @endif
+                            </div>
+                            <div class="p-3.5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-semibold text-mor-muted">{{ $menu->kategori ?? 'Coffee' }}</span>
+                                    <h2 class="text-sm sm:text-base font-bold text-mor-ink leading-snug mt-0.5">{{ $menu->nama_menu }}</h2>
+                                </div>
+                                <div class="mt-3 pt-2.5 border-t border-mor-border/70 flex items-center justify-between">
+                                    <span class="font-mono font-bold text-base text-mor-blue tabular-nums">
+                                        Rp {{ number_format($menu->harga_jual, 0, ',', '.') }}
+                                    </span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="menu-qty-badge hidden px-2 py-1 rounded-lg bg-mor-blue text-white font-mono text-xs font-extrabold tabular-nums">0x</span>
+                                        <span class="w-8 h-8 rounded-lg bg-mor-tint text-mor-blue group-hover:bg-mor-blue group-hover:text-white flex items-center justify-center shrink-0 transition-colors" aria-hidden="true">
+                                            <i class="bi bi-plus-lg text-sm"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+                    @endforeach
+                </div>
+
+                <div id="menu-search-empty" class="hidden bg-white border border-mor-border rounded-2xl p-8 text-center">
+                    <h2 class="text-base font-bold text-mor-ink">Menu tidak ditemukan</h2>
+                    <p class="text-sm text-mor-muted mt-1">Tidak ada menu yang cocok dengan filter atau pencarian tersebut.</p>
+                </div>
+            @endif
+        </section>
+
+        <!-- Order Summary / Cart (Fits viewport cleanly, never cuts off cash payment) -->
+        <aside id="order-cart-panel" class="lg:col-span-5 2xl:col-span-4 bg-white border border-mor-border rounded-2xl overflow-hidden lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] flex flex-col shadow-sm" aria-label="Keranjang pesanan">
+            <!-- Pinned Cart Header -->
+            <div class="shrink-0 px-4 py-3.5 bg-mor-blue text-white flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold leading-tight">Pesanan Saat Ini</h2>
+                    <p class="text-xs text-white/80 mt-0.5">Kasir: {{ Auth::user()->name ?? 'Tim MUR Coffee' }}</p>
+                </div>
+                <button type="button"
+                        id="clear-cart-btn"
+                        aria-label="Kosongkan keranjang"
+                        class="min-h-[40px] px-3 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
+                    Reset
+                </button>
+            </div>
+
+            <!-- Scrollable Cart Body (Items + Payment Options + Cash Calculator) -->
+            <div class="flex-1 min-h-0 overflow-y-auto mor-scroll">
+                <!-- Cart Items -->
+                <div id="cart-items" class="px-4 py-2 divide-y divide-mor-border">
+                    <div id="cart-empty" class="py-6 text-center">
+                        <p class="text-sm font-semibold text-mor-ink">Keranjang masih kosong</p>
+                        <p class="text-xs text-mor-muted mt-1">Klik salah satu menu di samping untuk mulai mencatat pesanan.</p>
+                    </div>
+                </div>
+
+                <!-- Payment Methods & Cash Calculator -->
+                <div class="p-4 bg-mor-mist/70 border-t border-mor-border space-y-3.5">
+                    <!-- Payment Methods -->
+                    <div>
+                        <p class="text-xs font-bold text-mor-muted mb-2">Metode Pembayaran</p>
+                        <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Metode pembayaran">
+                            @foreach(['Tunai', 'Debit', 'Transfer', 'Gofood', 'Grab', 'Shopee Food'] as $index => $method)
+                                <button type="button"
+                                        role="radio"
+                                        aria-checked="{{ $index === 0 ? 'true' : 'false' }}"
+                                        data-payment="{{ $method }}"
+                                        class="payment-btn min-h-[42px] px-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all active:scale-[0.98] {{ $index === 0 ? 'bg-mor-blue text-white border-mor-blue shadow-sm' : 'bg-white text-mor-ink border-mor-border hover:border-mor-blue hover:text-mor-blue' }}">
+                                    {{ $method }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- Cash Calculator (Visible for Tunai) -->
+                    <div id="cash-section" class="bg-white border border-mor-border rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="cash-received" class="text-xs font-bold text-mor-ink">Uang Diterima (Tunai)</label>
+                            <button type="button" id="open-keypad-btn" class="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 rounded-lg bg-mor-mist border border-mor-border text-xs font-bold text-mor-blue hover:border-mor-blue hover:bg-mor-tint/50 transition-colors">
+                                <i class="bi bi-grid-3x3-gap-fill text-[11px]" aria-hidden="true"></i>
+                                <span>Keypad</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Cash Buttons (Clean 2x2 grid) -->
+                        <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Pilihan cepat nominal tunai">
+                            <button type="button" data-cash-quick="exact" class="cash-quick-btn min-h-[40px] px-2.5 rounded-xl bg-mor-tint border border-mor-blue/30 text-mor-blue text-xs font-bold whitespace-nowrap hover:bg-mor-blue hover:text-white active:scale-[0.98] transition-all inline-flex items-center justify-center gap-1">
+                                <i class="bi bi-check2-circle text-sm" aria-hidden="true"></i>
+                                <span>Uang Pas</span>
+                            </button>
+                            <button type="button" data-cash-quick="20000" class="cash-quick-btn min-h-[40px] px-2.5 rounded-xl bg-mor-mist border border-mor-border text-mor-ink font-mono text-xs font-bold whitespace-nowrap hover:border-mor-blue hover:text-mor-blue active:scale-[0.98] transition-all">
+                                Rp 20.000
+                            </button>
+                            <button type="button" data-cash-quick="50000" class="cash-quick-btn min-h-[40px] px-2.5 rounded-xl bg-mor-mist border border-mor-border text-mor-ink font-mono text-xs font-bold whitespace-nowrap hover:border-mor-blue hover:text-mor-blue active:scale-[0.98] transition-all">
+                                Rp 50.000
+                            </button>
+                            <button type="button" data-cash-quick="100000" class="cash-quick-btn min-h-[40px] px-2.5 rounded-xl bg-mor-mist border border-mor-border text-mor-ink font-mono text-xs font-bold whitespace-nowrap hover:border-mor-blue hover:text-mor-blue active:scale-[0.98] transition-all">
+                                Rp 100.000
+                            </button>
+                        </div>
+
+                        <div class="relative">
+                            <input id="cash-received"
+                                   type="number"
+                                   min="0"
+                                   step="1000"
+                                   readonly
+                                   placeholder="Klik untuk input manual (Keyboard Numerik)..."
+                                   class="w-full min-h-[42px] pl-3 pr-10 bg-mor-mist border border-mor-border rounded-xl font-mono text-sm font-bold text-mor-ink tabular-nums cursor-pointer hover:border-mor-blue focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                            <i class="bi bi-grid-3x3-gap-fill text-mor-blue text-sm absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex justify-between items-center text-xs pt-1 border-t border-mor-border/70">
+                            <span class="font-semibold text-mor-muted">Kembalian</span>
+                            <span id="cash-change" class="font-mono text-sm font-bold text-mor-ink tabular-nums">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Banner -->
+                    <div id="checkout-feedback" class="hidden rounded-xl p-3 text-sm font-medium" role="alert"></div>
+                </div>
+            </div>
+
+            <!-- Pinned Cart Footer (Total + Confirm Button ALWAYS visible) -->
+            <div class="shrink-0 p-4 bg-white border-t border-mor-border space-y-3">
+                <div class="flex justify-between items-baseline">
+                    <div>
+                        <span class="block text-xs font-semibold text-mor-muted">Total Bayar (<span id="cart-count" class="font-mono tabular-nums">0 item</span>)</span>
+                    </div>
+                    <span id="cart-total" class="font-mono text-2xl font-extrabold text-mor-blue tabular-nums">Rp 0</span>
+                </div>
+                <button type="button"
+                        id="checkout-btn"
+                        disabled
+                        class="mor-btn mor-btn-primary w-full min-h-[48px] text-sm">
+                    <i class="bi bi-check-circle text-base" aria-hidden="true"></i>
+                    <span id="checkout-btn-label">Konfirmasi Pembayaran</span>
+                </button>
+            </div>
+        </aside>
+    </div>
 </div>
-<div class="flex items-center gap-md">
-<div class="relative bg-surface-variant rounded-full px-md py-xs flex items-center gap-xs">
-<span class="material-symbols-outlined text-on-surface-variant">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder-on-surface-variant" placeholder="Search menu..." type="text"/>
+
+<!-- Sticky Mobile Cart Bar (Youtap POS Style) -->
+<div id="mobile-cart-bar" class="hidden lg:hidden fixed bottom-16 inset-x-0 z-20 px-4 pb-2 pointer-events-none">
+    <button type="button"
+            onclick="document.getElementById('order-cart-panel').scrollIntoView({ behavior: 'smooth', block: 'start' })"
+            class="pointer-events-auto w-full max-w-md mx-auto min-h-[52px] px-4 rounded-2xl bg-mor-blue text-white shadow-lg flex items-center justify-between gap-3 font-bold text-sm active:scale-[0.98] transition-transform">
+        <span class="inline-flex items-center gap-2">
+            <i class="bi bi-bag-check-fill text-base" aria-hidden="true"></i>
+            <span id="mobile-cart-count">0 item</span>
+        </span>
+        <span class="inline-flex items-center gap-2 font-mono tabular-nums">
+            <span id="mobile-cart-total">Rp 0</span>
+            <i class="bi bi-arrow-down-circle-fill text-base" aria-hidden="true"></i>
+        </span>
+    </button>
 </div>
-<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-high rounded-full transition-all">notifications</button>
-<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-high rounded-full transition-all">settings</button>
-<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
-<img class="object-cover h-full w-full" data-alt="A professional headshot of a friendly café manager with a modern boutique aesthetic, wearing a clean linen apron in a brightly lit, high-end artisan coffee shop. The lighting is soft and natural, emphasizing a professional yet inviting atmosphere consistent with the warm cream and chocolate brown brand palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJpJAIzQAYez0vjhokx6SmZBO7EWHsKILxiDRxEzXWYDLlmLb2qVQ-75CLBesiSo271xzFy_lkH10Nz55dbS8Da8loenjyvCKn238FMZczX0UPyCEugovKDdPWOaYc6afv_McDk9i-cmRKutJreAy3Fhu4cZe3l-A9edD2R0evon7OhmZYDcR9kQEV3eHSIv1dUPRNPwYjlRsPCrs2Ci4OwHVM8s67UZs61JuLUuG7UXyNrpi1dxcAbuMJJMOUePpOoV06aP-DE7E"/>
+
+<!-- Modal Konfirmasi Pembayaran -->
+<div id="confirm-checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-checkout-title">
+    <div id="confirm-checkout-backdrop" class="fixed inset-0 bg-mor-ink/55"></div>
+    <div class="relative bg-white border border-mor-border rounded-2xl p-6 w-full max-w-sm shadow-xl text-center">
+        <div class="w-12 h-12 rounded-2xl bg-mor-tint text-mor-blue flex items-center justify-center mx-auto mb-3.5">
+            <i class="bi bi-question-circle-fill text-2xl" aria-hidden="true"></i>
+        </div>
+        <h2 id="confirm-checkout-title" class="text-lg font-extrabold text-mor-ink">Yakin untuk konfirmasi pembayaran?</h2>
+        <div class="mt-3.5 bg-mor-mist border border-mor-border rounded-xl p-3 space-y-1 text-xs text-left">
+            <div class="flex justify-between"><span class="text-mor-muted">Metode</span><span id="confirm-checkout-method" class="font-bold text-mor-ink">Tunai</span></div>
+            <div class="flex justify-between"><span class="text-mor-muted">Total Bayar</span><span id="confirm-checkout-total" class="font-mono font-bold text-mor-blue tabular-nums">Rp 0</span></div>
+            <div id="confirm-checkout-cash-row" class="hidden flex justify-between pt-1 border-t border-mor-border"><span class="text-mor-muted">Kembalian</span><span id="confirm-checkout-change" class="font-mono font-bold text-green-700 tabular-nums">Rp 0</span></div>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+            <button type="button" id="cancel-checkout-confirm" class="mor-btn mor-btn-secondary">Tidak</button>
+            <button type="button" id="confirm-checkout-yes" class="mor-btn mor-btn-primary">Iya</button>
+        </div>
+    </div>
 </div>
+
+<!-- Cash Keypad Modal -->
+<div id="keypad-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="keypad-title">
+    <div id="keypad-backdrop" class="fixed inset-0 bg-mor-ink/50"></div>
+    <div class="relative bg-white border border-mor-border rounded-2xl p-6 w-full max-w-sm shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <h2 id="keypad-title" class="text-lg font-bold text-mor-ink">Nominal Tunai</h2>
+            <button type="button" id="close-keypad-btn" aria-label="Tutup keypad" class="w-11 h-11 rounded-lg flex items-center justify-center text-mor-muted hover:bg-mor-mist">
+                <i class="bi bi-x-lg text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="bg-mor-mist border border-mor-border rounded-xl p-3.5 mb-4 space-y-1.5">
+            <div class="flex justify-between text-xs text-mor-muted">
+                <span>Total Bayar</span>
+                <span id="keypad-total-bayar" class="font-mono font-semibold text-mor-ink tabular-nums">Rp 0</span>
+            </div>
+            <div class="text-right pt-1 border-t border-mor-border">
+                <p class="text-[11px] font-semibold text-mor-muted">Uang Diterima</p>
+                <p class="font-mono text-2xl font-extrabold text-mor-blue tabular-nums mt-0.5">Rp <span id="keypad-display">0</span></p>
+            </div>
+            <div class="flex justify-between text-xs pt-1 border-t border-mor-border">
+                <span class="text-mor-muted">Kembalian</span>
+                <span id="keypad-change-preview" class="font-mono font-bold text-mor-ink tabular-nums">Rp 0</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+            @foreach(['1','2','3','4','5','6','7','8','9','000','0'] as $k)
+                <button type="button" data-key="{{ $k }}" class="keypad-key h-14 rounded-xl bg-mor-mist border border-mor-border font-mono font-bold text-lg text-mor-ink hover:bg-mor-tint hover:border-mor-blue active:scale-[0.97] transition-all">
+                    {{ $k === '000' ? '.000' : $k }}
+                </button>
+            @endforeach
+            <button type="button" id="keypad-backspace" aria-label="Hapus digit" class="h-14 rounded-xl bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 active:scale-[0.97] flex items-center justify-center transition-all">
+                <i class="bi bi-backspace text-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2.5">
+            <button type="button" id="keypad-clear-btn" class="mor-btn mor-btn-secondary col-span-1">Reset</button>
+            <button type="button" id="apply-keypad-btn" class="mor-btn mor-btn-primary col-span-2 min-h-[48px]">
+                Terapkan Nominal
+            </button>
+        </div>
+    </div>
 </div>
-</header>
-<div class="flex flex-1 overflow-hidden">
-<!-- SideNavBar (Shared Component JSON) -->
-<aside class="w-64 h-full bg-surface-container-lowest border-r border-outline-variant flex flex-col py-lg px-md gap-sm hidden lg:flex shrink-0">
-<div class="mb-md">
-<h1 class="font-headline-md text-headline-md font-bold text-primary">Artisan Café</h1>
-<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider">Flagship Store</p>
+
+@if(isset($shiftSummary) && !$shiftSummary['buka_kasir'] && !$shiftSummary['sudah_tutup'])
+<!-- Modal Buka Kasir (Wajib Input Kas Awal) -->
+<div id="pos-buka-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pos-buka-title">
+    <div id="pos-buka-backdrop" class="fixed inset-0 bg-mor-ink/55"></div>
+    <div class="relative bg-white border border-mor-border rounded-2xl p-6 w-full max-w-md shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h2 id="pos-buka-title" class="text-lg font-extrabold text-mor-ink">Buka Kasir ({{ $shiftSummary['shift'] }})</h2>
+                <p class="text-xs text-mor-muted mt-0.5">Masukkan jumlah uang tunai awal di laci sebelum mulai bertransaksi.</p>
+            </div>
+            <button type="button" id="close-pos-buka" aria-label="Tutup sementara" class="w-11 h-11 rounded-lg flex items-center justify-center text-mor-muted hover:bg-mor-mist">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <form id="pos-buka-form" class="space-y-4">
+            <div>
+                <label for="pos-kas-awal" class="block text-xs font-semibold text-mor-muted mb-1">Jumlah Kas Awal (Rp)</label>
+                <input id="pos-kas-awal"
+                       type="number"
+                       min="0"
+                       step="1000"
+                       required
+                       placeholder="Contoh: 200000"
+                       class="w-full min-h-[48px] px-3.5 bg-mor-mist border border-mor-border rounded-xl font-mono text-base font-bold text-mor-ink tabular-nums focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+                <div class="grid grid-cols-4 gap-2 mt-2">
+                    @foreach([100000 => '100rb', 200000 => '200rb', 300000 => '300rb', 500000 => '500rb'] as $val => $lbl)
+                        <button type="button" data-kas-preset="{{ $val }}" class="kas-preset-btn min-h-[36px] rounded-lg bg-mor-mist border border-mor-border text-xs font-mono font-bold text-mor-ink hover:border-mor-blue hover:text-mor-blue transition-colors">
+                            {{ $lbl }}
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            <div>
+                <label for="pos-catatan-buka" class="block text-xs font-semibold text-mor-muted mb-1">Catatan Pembukaan (Opsional)</label>
+                <input id="pos-catatan-buka"
+                       type="text"
+                       maxlength="500"
+                       placeholder="Contoh: Pecahan uang kecil siap"
+                       class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+            </div>
+
+            <div id="pos-buka-feedback" class="hidden rounded-xl p-3 text-sm font-medium" role="alert"></div>
+
+            <button type="submit" id="submit-pos-buka" class="w-full min-h-[48px] rounded-xl bg-mor-blue text-white font-bold text-sm hover:bg-mor-dark disabled:opacity-50 transition-colors">
+                Buka Kasir &amp; Mulai Shift
+            </button>
+        </form>
+    </div>
 </div>
-<div class="flex flex-col gap-xs">
-<button class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold duration-150 ease-in-out active:scale-95">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Cashier</span>
-</button>
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg duration-150 ease-in-out active:scale-95">
-<span class="material-symbols-outlined">inventory_2</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Inventory</span>
-</button>
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg duration-150 ease-in-out active:scale-95">
-<span class="material-symbols-outlined">menu_book</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Recipes</span>
-</button>
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg duration-150 ease-in-out active:scale-95">
-<span class="material-symbols-outlined">badge</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Staff</span>
-</button>
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg duration-150 ease-in-out active:scale-95">
-<span class="material-symbols-outlined">receipt_long</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Transactions</span>
-</button>
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg duration-150 ease-in-out active:scale-95">
-<span class="material-symbols-outlined">leaderboard</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Analytics</span>
-</button>
+@endif
+
+@if(isset($shiftSummary) && $shiftSummary['buka_kasir'] && !$shiftSummary['sudah_tutup'])
+<!-- Modal Tutup Kasir langsung dari POS -->
+<div id="pos-tutup-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pos-tutup-title">
+    <div id="pos-tutup-backdrop" class="fixed inset-0 bg-mor-ink/50"></div>
+    <div class="relative bg-white border border-mor-border rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto mor-scroll shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <h2 id="pos-tutup-title" class="text-lg font-bold text-mor-ink">Tutup Kasir ({{ $shiftSummary['shift'] }})</h2>
+            <button type="button" id="close-pos-tutup" aria-label="Tutup dialog" class="w-11 h-11 rounded-lg flex items-center justify-center text-mor-muted hover:bg-mor-mist">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+        <form id="pos-tutup-form" class="space-y-4">
+            @php $ekspektasiKasPos = (int) $shiftSummary['kas_awal'] + (int) $shiftSummary['tunai']; @endphp
+            <div class="bg-mor-mist border border-mor-border rounded-xl p-3.5 space-y-1.5 text-sm">
+                <div class="flex justify-between"><span class="text-mor-muted">Shift</span><span class="font-bold text-mor-ink">{{ $shiftSummary['shift'] }}</span></div>
+                <div class="flex justify-between"><span class="text-mor-muted">Transaksi Hari Ini</span><span class="font-mono font-semibold text-mor-ink">{{ $shiftSummary['jumlah'] }} nota</span></div>
+                <div class="flex justify-between"><span class="text-mor-muted">Kas Awal</span><span class="font-mono font-semibold text-mor-ink">Rp {{ number_format($shiftSummary['kas_awal'], 0, ',', '.') }}</span></div>
+                <div class="flex justify-between"><span class="text-mor-muted">Tunai Penjualan</span><span class="font-mono font-semibold text-mor-ink">Rp {{ number_format($shiftSummary['tunai'], 0, ',', '.') }}</span></div>
+                <div class="flex justify-between"><span class="text-mor-muted">Non-Tunai Penjualan</span><span class="font-mono font-semibold text-mor-ink">Rp {{ number_format($shiftSummary['non_tunai'], 0, ',', '.') }}</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-mor-border font-bold"><span class="text-mor-ink">Kas Seharusnya di Laci</span><span class="font-mono text-mor-blue">Rp {{ number_format($ekspektasiKasPos, 0, ',', '.') }}</span></div>
+            </div>
+
+            <!-- Riwayat Pembayaran per Sumber -->
+            @php $posRekapMetode = $shiftSummary['rekap_metode'] ?? collect(); @endphp
+            <div class="bg-white border border-mor-border rounded-xl overflow-hidden">
+                <div class="px-3.5 py-2.5 bg-mor-mist border-b border-mor-border flex items-center justify-between">
+                    <span class="text-xs font-bold text-mor-ink">
+                        <i class="bi bi-wallet2 text-mor-blue me-1" aria-hidden="true"></i>Riwayat Pembayaran per Sumber
+                    </span>
+                    <span class="text-[11px] font-semibold text-mor-muted">{{ $shiftSummary['shift'] }}</span>
+                </div>
+                <div class="divide-y divide-mor-border/70">
+                    @foreach($posRekapMetode as $rm)
+                        <div class="px-3.5 py-2 flex items-center justify-between gap-2 text-xs {{ $rm['jumlah'] > 0 ? '' : 'opacity-60' }}">
+                            <span class="font-semibold text-mor-ink">{{ $rm['metode'] }}</span>
+                            <div class="flex items-center gap-3 shrink-0 font-mono tabular-nums">
+                                <span class="px-2 py-0.5 rounded {{ $rm['jumlah'] > 0 ? 'bg-mor-tint text-mor-blue font-bold' : 'bg-mor-mist text-mor-muted' }}">{{ $rm['jumlah'] }}x</span>
+                                <span class="{{ $rm['jumlah'] > 0 ? 'text-mor-ink font-semibold' : 'text-mor-muted' }} w-24 text-right">Rp {{ number_format($rm['total'], 0, ',', '.') }}</span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Menu Terjual Hari Ini -->
+            @php $posMenuTerjual = $shiftSummary['menu_terjual'] ?? collect(); @endphp
+            <div class="bg-white border border-mor-border rounded-xl overflow-hidden">
+                <div class="px-3.5 py-2.5 bg-mor-mist border-b border-mor-border flex items-center justify-between">
+                    <span class="text-xs font-bold text-mor-ink">
+                        <i class="bi bi-cup-hot-fill text-mor-blue me-1" aria-hidden="true"></i>Menu Terjual Hari Ini
+                    </span>
+                    <span class="font-mono text-xs font-bold text-mor-blue tabular-nums">{{ $posMenuTerjual->sum('qty') }} item</span>
+                </div>
+                @if($posMenuTerjual->isEmpty())
+                    <p class="p-3.5 text-xs text-mor-muted text-center">Belum ada menu terjual hari ini.</p>
+                @else
+                    <div class="max-h-40 overflow-y-auto mor-scroll divide-y divide-mor-border/70">
+                        @foreach($posMenuTerjual as $item)
+                            <div class="px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+                                <span class="font-semibold text-mor-ink truncate">{{ $item['nama_menu'] }}</span>
+                                <div class="flex items-center gap-3 shrink-0 font-mono tabular-nums">
+                                    <span class="px-2 py-0.5 rounded bg-mor-tint text-mor-blue font-bold">{{ $item['qty'] }}x</span>
+                                    <span class="text-mor-muted w-24 text-right">Rp {{ number_format($item['subtotal'], 0, ',', '.') }}</span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+            <div>
+                <label for="pos-uang-fisik" class="block text-xs font-semibold text-mor-muted mb-1">Uang Tunai Fisik di Laci (Rp)</label>
+                <input id="pos-uang-fisik" type="number" min="0" step="1000" required value="{{ $ekspektasiKasPos }}" class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl font-mono text-sm text-mor-ink tabular-nums focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
+            </div>
+            <div>
+                <label for="pos-catatan-tutup" class="block text-xs font-semibold text-mor-muted mb-1">Catatan Shift (Opsional)</label>
+                <textarea id="pos-catatan-tutup" rows="2" maxlength="500" placeholder="Catatan serah terima shift..." class="w-full p-3 bg-mor-mist border border-mor-border rounded-xl text-sm text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue"></textarea>
+            </div>
+            <div class="pt-2 flex justify-end gap-2.5">
+                <button type="button" id="cancel-pos-tutup" class="min-h-[44px] px-4 rounded-xl bg-white border border-mor-border text-sm font-semibold text-mor-ink hover:bg-mor-mist">Batal</button>
+                <button type="submit" id="next-pos-tutup-pin" class="min-h-[44px] px-5 rounded-xl bg-mor-blue text-white text-sm font-bold hover:bg-mor-dark inline-flex items-center gap-1.5">
+                    <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                    <span>Lanjut Input PIN</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- Step 2: Keyboard Numerik PIN di POS -->
+        <div id="pos-tutup-pin-step" class="hidden space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-mor-border">
+                <div>
+                    <p class="text-xs font-semibold text-mor-muted">Konfirmasi Tutup Kasir &amp; Logout</p>
+                    <p class="text-sm font-bold text-mor-ink">Masukkan 6 digit PIN akun Anda</p>
+                </div>
+                <button type="button" id="back-pos-tutup-rekap" class="min-h-[40px] px-3 rounded-lg bg-mor-mist border border-mor-border text-xs font-bold text-mor-ink hover:border-mor-blue">
+                    Kembali
+                </button>
+            </div>
+
+            <div class="flex justify-center gap-3 py-4 bg-mor-mist border border-mor-border rounded-xl" role="status" aria-live="polite">
+                @for($i = 0; $i < 6; $i++)
+                    <span class="pos-tutup-pin-dot w-4 h-4 rounded-full border-2 border-slate-400 transition-all"></span>
+                @endfor
+            </div>
+
+            <div id="pos-tutup-feedback" class="hidden rounded-xl p-3 text-sm font-medium text-center" role="alert"></div>
+
+            <div class="grid grid-cols-3 gap-2.5" role="group" aria-label="Keyboard numerik PIN tutup kasir">
+                @foreach(['1','2','3','4','5','6','7','8','9'] as $d)
+                    <button type="button" data-pos-tutup-digit="{{ $d }}" class="pos-tutup-num-key h-14 rounded-xl bg-mor-mist border border-mor-border font-mono font-bold text-xl text-mor-ink hover:bg-mor-tint hover:border-mor-blue active:bg-mor-blue active:text-white transition-colors">
+                        {{ $d }}
+                    </button>
+                @endforeach
+                <button type="button" id="pos-tutup-pin-back" aria-label="Hapus satu digit" class="h-14 rounded-xl bg-white border border-mor-border text-mor-muted hover:bg-red-50 hover:text-red-700 hover:border-red-300 flex items-center justify-center transition-colors">
+                    <i class="bi bi-backspace text-xl" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-pos-tutup-digit="0" class="pos-tutup-num-key h-14 rounded-xl bg-mor-mist border border-mor-border font-mono font-bold text-xl text-mor-ink hover:bg-mor-tint hover:border-mor-blue active:bg-mor-blue active:text-white transition-colors">
+                    0
+                </button>
+                <button type="button" id="submit-pos-tutup" class="h-14 rounded-xl bg-mor-blue text-white font-bold text-sm hover:bg-mor-dark active:scale-[0.97] disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                    <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                    <span>Tutup</span>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="mt-auto border-t border-outline-variant pt-lg flex flex-col gap-xs">
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg">
-<span class="material-symbols-outlined">lock</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Lock Screen</span>
-</button>
-<button class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg">
-<span class="material-symbols-outlined">help</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Help</span>
-</button>
-</div>
-</aside>
-<!-- Main Content (Register View) -->
-<main class="flex-1 flex overflow-hidden">
-<!-- Product Grid (70%) -->
-<section class="flex-[0.7] h-full flex flex-col bg-background">
-<!-- Category Tabs -->
-<div class="px-lg py-md flex gap-md overflow-x-auto no-scrollbar border-b border-outline-variant bg-surface">
-<button class="px-md py-sm bg-primary text-white rounded-full font-bold whitespace-nowrap">All Items</button>
-<button class="px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full hover:bg-outline-variant transition-colors whitespace-nowrap">Coffee</button>
-<button class="px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full hover:bg-outline-variant transition-colors whitespace-nowrap">Pastries</button>
-<button class="px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full hover:bg-outline-variant transition-colors whitespace-nowrap">Tea</button>
-<button class="px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full hover:bg-outline-variant transition-colors whitespace-nowrap">Merchandise</button>
-<button class="px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full hover:bg-outline-variant transition-colors whitespace-nowrap">Bottled</button>
-</div>
-<!-- Products Grid -->
-<div class="flex-1 overflow-y-auto p-lg grid grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-grid-gutter custom-scrollbar content-start">
-<!-- Product Card 1 -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-95 duration-150">
-<div class="h-32 bg-surface-container relative">
-<img class="w-full h-full object-cover" data-alt="A close-up shot of a perfectly crafted latte with intricate latte art on top, served in a high-end ceramic cup. The background shows a warm, sunlit boutique café with natural wood textures and soft focus. The aesthetic is professional, inviting, and premium, using a warm cream and rich brown color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRZBSxBualVP0zImqdADmeIu86RSBHQ33OjLjOd38LJYHNbmaBd78p2m31J3RUHjR9eFODWgDomCIkL59Er0ISzMK76Obl97sylUNKh71FGEmm_CcAEcYVKZsVNMsgCo8YjgIMiEjtDwpLbe9JpN3TfTCiqzmWpR2bP5bJDqhFlugKPQSLM4suPbeOz9nVvHZLGraF8mNzOD7PhpVO8A1oBRsWlbPvLJgGjG1n3dK6wA7JSkemC0RyueIrpDcSafzb69YvlplNE-g"/>
-<div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
-</div>
-<div class="p-md">
-<h3 class="font-headline-md text-md text-primary truncate">Artisan Latte</h3>
-<div class="flex justify-between items-center mt-xs">
-<span class="font-label-md text-secondary font-bold">Rp 38.000</span>
-<span class="text-xs px-xs py-[2px] bg-green-100 text-green-700 rounded font-bold uppercase">In Stock</span>
-</div>
-</div>
-</div>
-<!-- Product Card 2 -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-95 duration-150">
-<div class="h-32 bg-surface-container relative">
-<img class="w-full h-full object-cover" data-alt="A flaky, golden-brown butter croissant resting on a minimalist white plate. Soft morning light creates gentle shadows, highlighting the delicate layers of the pastry. The scene is set in a modern, clean café environment with a warm, professional vibe, adhering to the brand's sophisticated cream and earthy tone identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqR5v69XKtapv5t_MHcSQT3cal6hzZTVzE_2tVEDeAh-1XMqDfhfAO0LUTgrQRzEV6NKfokvsN4_aIkyk3_D7ImczsnSKOrnbdxdF3-C4kcGHIlch4msIqDLWYurd3piKjjSD4ePXDsN1K7jWbHOdNRaVUlFuWsRM2jTUi32wKcO0H6pf-wXKfuWIngJcdUNSkur4hnswEpjRUj2f_PgoBZNQyw7KECNJvYyig4XLWOmU_qck3f6Os6iiYuvfh1Egy_BtDiU88hjE"/>
-</div>
-<div class="p-md">
-<h3 class="font-headline-md text-md text-primary truncate">Butter Croissant</h3>
-<div class="flex justify-between items-center mt-xs">
-<span class="font-label-md text-secondary font-bold">Rp 25.000</span>
-<span class="text-xs px-xs py-[2px] bg-amber-100 text-amber-700 rounded font-bold uppercase">Low Stock</span>
-</div>
-</div>
-</div>
-<!-- Product Card 3 -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-95 duration-150">
-<div class="h-32 bg-surface-container relative">
-<img class="w-full h-full object-cover" data-alt="A vibrant, iced matcha latte showing beautiful green and white swirls in a tall glass. The lighting is crisp and bright, conveying a refreshing and modern beverage presentation. The setting is a minimalist artisan café with clean lines and premium textures, reflecting a professional and inviting retail experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqlGlBWi9k4MXnOc-57XKCk55yX_a30F8c9tKX_yPGVZtl5gQ56gx5P5Aoaf3fgOUGr44kyNv1GnVUJblDTedRLEmyIJGwkwJwl1bMnyuDgKlo7N4ZbHUo-RiZsWW8iDdYafIU0eZClmqrfDkTkB-TdMfhSDF7amD3vB7XeiqLpDQ5o-0gM58Ww-ZGMQ2Q-MdryiNXm1RFiYcpqNzvW_iDvAMmtTGLG3Z9xwfz0eyt62eU5SMXDEbu5m6TvfQq2JVBa5BE2nduNIk"/>
-</div>
-<div class="p-md">
-<h3 class="font-headline-md text-md text-primary truncate">Matcha Latte</h3>
-<div class="flex justify-between items-center mt-xs">
-<span class="font-label-md text-secondary font-bold">Rp 42.000</span>
-<span class="text-xs px-xs py-[2px] bg-green-100 text-green-700 rounded font-bold uppercase">In Stock</span>
-</div>
-</div>
-</div>
-<!-- Product Card 4 -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-95 duration-150">
-<div class="h-32 bg-surface-container relative">
-<img class="w-full h-full object-cover" data-alt="An assortment of dark chocolate brownies with sea salt sprinkles, presented on a rustic wooden board. The lighting is warm and directional, accentuating the rich texture of the chocolate. The atmosphere is cozy and artisanal, consistent with a high-end boutique café style using deep browns and creamy neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOMoooiQgSR-WAVuobdrhIHrTiTs3M-JBnP-8cWHIwJ4iEt_YcgkXlfkUKfangZMGkA5YBZJ_vz5_OVyJYZT8hW5XM_IfXSMIS63oLxDyyoVfFZ9MfuriCXVkR9zVoFPp1XhZj4f6u5j0yWuP-PmKHhUFdI1ufjONQQSVevVoUoZPnwaY8be3bdYTd9OTn0OBLuPMr5WBsmu4FCG1-_1HiD9I_qNrzrQRqWBurMx6KKnMltYmhNry9wvLy8-q7BUdcwqqExUdNhBs"/>
-</div>
-<div class="p-md">
-<h3 class="font-headline-md text-md text-primary truncate">Sea Salt Brownie</h3>
-<div class="flex justify-between items-center mt-xs">
-<span class="font-label-md text-secondary font-bold">Rp 28.000</span>
-<span class="text-xs px-xs py-[2px] bg-green-100 text-green-700 rounded font-bold uppercase">In Stock</span>
-</div>
-</div>
-</div>
-<!-- Product Card 5 -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-95 duration-150">
-<div class="h-32 bg-surface-container relative">
-<img class="w-full h-full object-cover" data-alt="A refreshing bottle of sparkling mineral water with a minimalist artisan label, condensation droplets on the glass indicating it is chilled. The background is a clean, bright marble countertop in a high-end hospitality setting. The visual style is professional and efficient, using cool whites and soft grey accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWXnkGyF3RCc5KGpBuSJSnozpL-VUEQ4k8oIzNNBMILVahNmF-PNT1U3PCO9dAghWZNPanVGrqvENsbY-fZdeojHGyLdh3dBkkbGU1JMVLjNkvkulViyhiJTSvqg-gvmgxnSltZxOQ96egpQfhI6eC-WMbxfQTWONTk1x1tU2nUi5poNzZdjGpnhRZEHjAUmKs3nNyngl7XF1fabrUcegLqJ_Pslz1ra586ukn-tIKNqQgebvO1OMnisx2l6Ocns_-yI0sdOQzj_w"/>
-</div>
-<div class="p-md">
-<h3 class="font-headline-md text-md text-primary truncate">Sparkling Water</h3>
-<div class="flex justify-between items-center mt-xs">
-<span class="font-label-md text-secondary font-bold">Rp 15.000</span>
-<span class="text-xs px-xs py-[2px] bg-red-100 text-red-700 rounded font-bold uppercase">Out of Stock</span>
-</div>
-</div>
-</div>
-<!-- Additional Grid Fillers (Simplified) -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm p-md flex flex-col justify-between opacity-80">
-<div class="h-24 bg-surface-container-high rounded-lg mb-sm flex items-center justify-center">
-<span class="material-symbols-outlined text-4xl text-outline">coffee_maker</span>
-</div>
-<h3 class="font-headline-md text-sm text-primary">Ethiopian Roast</h3>
-<span class="font-label-md text-secondary font-bold">Rp 120.000</span>
-</div>
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm p-md flex flex-col justify-between opacity-80">
-<div class="h-24 bg-surface-container-high rounded-lg mb-sm flex items-center justify-center">
-<span class="material-symbols-outlined text-4xl text-outline">local_cafe</span>
-</div>
-<h3 class="font-headline-md text-sm text-primary">Double Espresso</h3>
-<span class="font-label-md text-secondary font-bold">Rp 22.000</span>
-</div>
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm p-md flex flex-col justify-between opacity-80">
-<div class="h-24 bg-surface-container-high rounded-lg mb-sm flex items-center justify-center">
-<span class="material-symbols-outlined text-4xl text-outline">cake</span>
-</div>
-<h3 class="font-headline-md text-sm text-primary">Carrot Cake</h3>
-<span class="font-label-md text-secondary font-bold">Rp 35.000</span>
-</div>
-</div>
-</section>
-<!-- Cart Sidebar (30%) -->
-<section class="flex-[0.3] h-full bg-white border-l border-outline-variant flex flex-col shadow-2xl relative z-40">
-<!-- Header -->
-<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
-<div>
-<h2 class="font-headline-md text-primary">Current Order</h2>
-<p class="text-sm text-on-surface-variant">Order #1284 • Staff: Sarah</p>
-</div>
-<button class="material-symbols-outlined text-error p-sm hover:bg-error-container rounded-full transition-colors">delete_sweep</button>
-</div>
-<!-- Order Items List -->
-<div class="flex-1 overflow-y-auto custom-scrollbar">
-<div class="divide-y divide-outline-variant">
-<!-- Order Item 1 -->
-<div class="p-md flex gap-md hover:bg-surface-container-lowest transition-colors">
-<div class="h-16 w-16 bg-surface-container rounded-lg overflow-hidden shrink-0">
-<img class="w-full h-full object-cover" data-alt="Latte detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4MVAUNFfg7HF62N2-s7689GXtwPsKDw3N_m6wpbZb5APlxyZA0NS3_MOMsqJLP_XJ_zkRU0Y7tIR50CHKSNtGNPdy1cbOLt3SSi4_axIpw2YLOAiTJrhGOAsAt6m6ZgtKW4Nbq8p6oxyE17EDfU_YVr2ZyaTg7XKprCEzkiMuOCvT3_TZiEfXFjOWqRX1z9iB_XGG7CCsUQ0t_wMh1fNhlKxNBEvbYCVBbE_hJlXDGkQf6_s8oTBslt1dFBZS1WgD-z1TD8h9HGk"/>
-</div>
-<div class="flex-1">
-<div class="flex justify-between">
-<span class="font-bold text-primary">Artisan Latte</span>
-<span class="font-label-md text-secondary">Rp 38.000</span>
-</div>
-<div class="text-sm text-on-surface-variant mb-sm italic">Large, Oat Milk (+5k)</div>
-<div class="flex items-center gap-md">
-<div class="flex items-center border border-outline-variant rounded-lg">
-<button class="px-sm py-1 hover:bg-surface-container text-primary active:scale-95 transition-transform">-</button>
-<span class="px-md font-label-md text-primary border-x border-outline-variant">1</span>
-<button class="px-sm py-1 hover:bg-surface-container text-primary active:scale-95 transition-transform">+</button>
-</div>
-<button class="text-xs text-on-surface-variant hover:text-primary underline">Add Note</button>
-</div>
-</div>
-</div>
-<!-- Order Item 2 -->
-<div class="p-md flex gap-md hover:bg-surface-container-lowest transition-colors">
-<div class="h-16 w-16 bg-surface-container rounded-lg overflow-hidden shrink-0">
-<img class="w-full h-full object-cover" data-alt="Croissant detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxQFnnjMZUrJF5l0CW0XGEp1_3Y1lz90SqWvSADOWUVTuOTWwNA32QeYeO30DHJRwydSxnZ-il1z0ug817122brqWDq6vwrTYAj68cZvcBiL_HILKf5XehR6Ls-OGB3nkCe8p2dJeqwrJx6PXUzZHcPDg8jTR2DIV7PTo5GWcelT0-0G4xVICb23QmrMfJNeOtiNYYhmt_JIlVXh-qVbOgrEKSNWlrcIKNgmJt3opI2x-PZTgbGt7VWM9mqwFeaf7c_wJgLB_H7f8"/>
-</div>
-<div class="flex-1">
-<div class="flex justify-between">
-<span class="font-bold text-primary">Butter Croissant</span>
-<span class="font-label-md text-secondary">Rp 25.000</span>
-</div>
-<div class="text-sm text-on-surface-variant mb-sm italic">Warmed</div>
-<div class="flex items-center gap-md">
-<div class="flex items-center border border-outline-variant rounded-lg">
-<button class="px-sm py-1 hover:bg-surface-container text-primary">-</button>
-<span class="px-md font-label-md text-primary border-x border-outline-variant">2</span>
-<button class="px-sm py-1 hover:bg-surface-container text-primary">+</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Footer / Summary / Payment -->
-<div class="bg-surface-container p-lg border-t border-outline-variant">
-<div class="flex flex-col gap-sm mb-lg">
-<div class="flex justify-between text-on-surface-variant">
-<span>Subtotal</span>
-<span>Rp 88.000</span>
-</div>
-<div class="flex justify-between text-on-surface-variant">
-<span>Tax (10%)</span>
-<span>Rp 8.800</span>
-</div>
-<div class="flex justify-between items-center text-primary font-bold text-lg pt-sm border-t border-outline-variant mt-xs">
-<span>Total</span>
-<span class="text-display text-2xl">Rp 96.800</span>
-</div>
-</div>
-<!-- Payment Methods Grid -->
-<div class="grid grid-cols-3 gap-sm mb-lg">
-<button class="flex flex-col items-center justify-center py-sm border-2 border-primary bg-primary-fixed text-primary rounded-lg font-bold transition-all active:scale-95">
-<span class="material-symbols-outlined mb-xs" style="font-variation-settings: 'FILL' 1;">payments</span>
-<span class="text-[10px] uppercase tracking-tighter">Tunai</span>
-</button>
-<button class="flex flex-col items-center justify-center py-sm border border-outline-variant bg-white text-on-surface-variant rounded-lg hover:bg-secondary-container transition-all active:scale-95">
-<span class="material-symbols-outlined mb-xs">credit_card</span>
-<span class="text-[10px] uppercase tracking-tighter">Debit/CC</span>
-</button>
-<button class="flex flex-col items-center justify-center py-sm border border-outline-variant bg-white text-on-surface-variant rounded-lg hover:bg-secondary-container transition-all active:scale-95">
-<span class="material-symbols-outlined mb-xs">qr_code_2</span>
-<span class="text-[10px] uppercase tracking-tighter">Transfer</span>
-</button>
-</div>
-<!-- Checkout Button -->
-<button class="w-full bg-primary-container text-white py-lg rounded-xl font-headline-md text-xl hover:bg-primary transition-all shadow-lg active:scale-[0.98] active:shadow-sm flex items-center justify-center gap-md">
-<span>Confirm Payment</span>
-<span class="material-symbols-outlined">arrow_forward</span>
-</button>
-</div>
-</section>
-</main>
-</div>
-<!-- Numerical Keypad (Floating Modal Hidden by Default, triggered on Tunai select) -->
-<div class="hidden fixed inset-0 bg-primary/20 backdrop-blur-sm z-[100] flex items-center justify-center" id="keypad-overlay">
-<div class="bg-white rounded-2xl shadow-2xl p-lg w-[400px] border border-outline-variant">
-<div class="flex justify-between items-center mb-lg">
-<h2 class="font-headline-md text-primary">Cash Amount</h2>
-<button class="material-symbols-outlined text-outline" onclick="toggleKeypad()">close</button>
-</div>
-<div class="bg-surface-container-low p-md rounded-xl mb-lg text-right">
-<div class="text-xs text-on-surface-variant uppercase font-label-sm">Received</div>
-<div class="text-display text-4xl text-primary font-bold">Rp <span id="cash-input">0</span></div>
-</div>
-<div class="grid grid-cols-3 gap-md">
-<!-- Row 1 -->
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('1')">1</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('2')">2</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('3')">3</button>
-<!-- Row 2 -->
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('4')">4</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('5')">5</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('6')">6</button>
-<!-- Row 3 -->
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('7')">7</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('8')">8</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('9')">9</button>
-<!-- Row 4 -->
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors font-bold" onclick="pressKey('000')">.000</button>
-<button class="h-16 rounded-xl bg-surface-container-high hover:bg-secondary-container text-headline-md transition-colors" onclick="pressKey('0')">0</button>
-<button class="h-16 rounded-xl bg-error/10 text-error hover:bg-error/20 transition-colors material-symbols-outlined" onclick="clearKey()">backspace</button>
-</div>
-<button class="w-full mt-lg bg-primary text-white py-md rounded-xl font-bold" onclick="toggleKeypad()">Set Amount</button>
-</div>
-</div>
+@endif
+@endsection
+
+@push('scripts')
 <script>
-        function toggleKeypad() {
-            const overlay = document.getElementById('keypad-overlay');
-            overlay.classList.toggle('hidden');
+    (function () {
+        const cart = new Map();
+        let selectedPayment = 'Tunai';
+        let keypadValue = '0';
+
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartTotalEl = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutBtnLabel = document.getElementById('checkout-btn-label');
+        const feedbackEl = document.getElementById('checkout-feedback');
+        const cashSection = document.getElementById('cash-section');
+        const cashInput = document.getElementById('cash-received');
+        const cashChangeEl = document.getElementById('cash-change');
+        const searchInput = document.getElementById('menu-search');
+        const searchEmptyEl = document.getElementById('menu-search-empty');
+        const menuButtons = document.querySelectorAll('.menu-item-btn');
+
+        function formatRp(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
         }
 
-        let currentCash = "0";
-        function pressKey(val) {
-            const display = document.getElementById('cash-input');
-            if (currentCash === "0") {
-                currentCash = val;
+        function getCartTotal() {
+            let total = 0;
+            cart.forEach(item => total += item.price * item.qty);
+            return total;
+        }
+
+        function updateCashChange() {
+            const total = getCartTotal();
+            const received = Number(cashInput.value || 0);
+            const diff = received - total;
+            if (!cashInput.value) {
+                cashChangeEl.textContent = 'Rp 0';
+                cashChangeEl.className = 'font-mono font-semibold text-mor-ink tabular-nums';
+            } else if (diff < 0) {
+                cashChangeEl.textContent = 'Kurang ' + formatRp(Math.abs(diff));
+                cashChangeEl.className = 'font-mono font-semibold text-red-700 tabular-nums';
             } else {
-                currentCash += val;
+                cashChangeEl.textContent = formatRp(diff);
+                cashChangeEl.className = 'font-mono font-semibold text-green-700 tabular-nums';
             }
-            display.innerText = Number(currentCash).toLocaleString('id-ID');
         }
 
-        function clearKey() {
-            const display = document.getElementById('cash-input');
-            currentCash = currentCash.slice(0, -1);
-            if (currentCash === "") currentCash = "0";
-            display.innerText = Number(currentCash).toLocaleString('id-ID');
+        function showFeedback(type, message, invoiceId = null) {
+            feedbackEl.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border', 'border-green-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+            if (type === 'success') {
+                feedbackEl.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+                if (invoiceId) {
+                    feedbackEl.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs">${message}</span>
+                            <button type="button"
+                                    onclick="window.openInvoiceModal(${invoiceId})"
+                                    aria-label="Cetak Invoice #INV-${String(invoiceId).padStart(5, '0')}"
+                                    title="Cetak Invoice"
+                                    class="mor-btn-icon bg-mor-blue text-white hover:bg-mor-dark shrink-0">
+                                <i class="bi bi-printer-fill text-base" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    feedbackEl.textContent = message;
+                }
+            } else {
+                feedbackEl.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+                feedbackEl.textContent = message;
+            }
         }
 
-        // Simulating some responsiveness/interaction
-        document.querySelectorAll('.active\\:scale-95').forEach(el => {
-            el.addEventListener('click', () => {
-                // Tactical vibration if supported
-                if (window.navigator.vibrate) window.navigator.vibrate(5);
+        function renderCart() {
+            let totalQty = 0;
+            let totalAmount = 0;
+            cart.forEach(item => {
+                totalQty += item.qty;
+                totalAmount += item.price * item.qty;
+            });
+
+            cartCountEl.textContent = `${totalQty} item`;
+            cartTotalEl.textContent = formatRp(totalAmount);
+            checkoutBtn.disabled = cart.size === 0;
+            updateCashChange();
+
+            // Update Youtap-style live qty badges on menu cards
+            menuButtons.forEach(btn => {
+                const id = btn.getAttribute('data-menu-id');
+                const item = cart.get(id);
+                const badge = btn.querySelector('.menu-qty-badge');
+                const inCart = Boolean(item && item.qty > 0);
+                btn.classList.toggle('border-mor-blue', inCart);
+                btn.classList.toggle('ring-1', inCart);
+                btn.classList.toggle('ring-mor-blue/30', inCart);
+                if (badge) {
+                    badge.classList.toggle('hidden', !inCart);
+                    if (inCart) badge.textContent = `${item.qty}x`;
+                }
+            });
+
+            // Update sticky mobile cart bar
+            const mobileBar = document.getElementById('mobile-cart-bar');
+            if (mobileBar) {
+                mobileBar.classList.toggle('hidden', totalQty === 0);
+                document.getElementById('mobile-cart-count').textContent = `${totalQty} item`;
+                document.getElementById('mobile-cart-total').textContent = formatRp(totalAmount);
+            }
+
+            if (cart.size === 0) {
+                cartItemsEl.innerHTML = `
+                    <div id="cart-empty" class="py-8 text-center">
+                        <p class="text-sm font-semibold text-mor-ink">Keranjang masih kosong</p>
+                        <p class="text-xs text-mor-muted mt-1">Klik salah satu menu di samping untuk mulai mencatat pesanan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, id) => {
+                html += `
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-mor-ink truncate">${item.name}</p>
+                            <p class="text-xs font-mono text-mor-muted tabular-nums">${formatRp(item.price)} x ${item.qty}</p>
+                        </div>
+                        <div class="inline-flex items-center border border-mor-border rounded-xl overflow-hidden bg-mor-mist shrink-0">
+                            <button type="button" data-dec="${id}" aria-label="Kurangi ${item.name}" class="w-10 h-10 hover:bg-mor-tint hover:text-mor-blue text-mor-ink font-bold transition-colors">-</button>
+                            <span class="w-8 text-center font-mono text-sm font-bold tabular-nums bg-white h-10 leading-10 border-x border-mor-border">${item.qty}</span>
+                            <button type="button" data-inc="${id}" aria-label="Tambah ${item.name}" class="w-10 h-10 hover:bg-mor-tint hover:text-mor-blue text-mor-ink font-bold transition-colors">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            cartItemsEl.innerHTML = html;
+
+            cartItemsEl.querySelectorAll('[data-inc]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-inc');
+                    const item = cart.get(id);
+                    if (item) { item.qty += 1; renderCart(); }
+                });
+            });
+            cartItemsEl.querySelectorAll('[data-dec]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-dec');
+                    const item = cart.get(id);
+                    if (!item) return;
+                    item.qty -= 1;
+                    if (item.qty <= 0) cart.delete(id);
+                    renderCart();
+                });
+            });
+        }
+
+        menuButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-menu-id');
+                const name = btn.getAttribute('data-menu-name');
+                const price = Number(btn.getAttribute('data-menu-price'));
+                if (cart.has(id)) {
+                    cart.get(id).qty += 1;
+                } else {
+                    cart.set(id, { menu_id: Number(id), name, price, qty: 1 });
+                }
+                feedbackEl.classList.add('hidden');
+                renderCart();
             });
         });
-    </script>
-</body></html>
+
+        document.getElementById('clear-cart-btn').addEventListener('click', () => {
+            cart.clear();
+            cashInput.value = '';
+            feedbackEl.classList.add('hidden');
+            renderCart();
+        });
+
+        document.querySelectorAll('.payment-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedPayment = btn.getAttribute('data-payment');
+                document.querySelectorAll('.payment-btn').forEach(b => {
+                    const active = b === btn;
+                    b.setAttribute('aria-checked', active ? 'true' : 'false');
+                    b.classList.toggle('bg-mor-blue', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('border-mor-blue', active);
+                    b.classList.toggle('bg-white', !active);
+                    b.classList.toggle('text-mor-ink', !active);
+                    b.classList.toggle('border-mor-border', !active);
+                });
+                cashSection.classList.toggle('hidden', selectedPayment !== 'Tunai');
+            });
+        });
+
+        const quickCashBtns = document.querySelectorAll('.cash-quick-btn');
+        function setActiveQuickBtn(activeBtn) {
+            quickCashBtns.forEach(b => {
+                const isExact = b.getAttribute('data-cash-quick') === 'exact';
+                const active = b === activeBtn;
+                b.classList.toggle('bg-mor-blue', active);
+                b.classList.toggle('text-white', active);
+                b.classList.toggle('border-mor-blue', active);
+                b.classList.toggle('bg-mor-tint', !active && isExact);
+                b.classList.toggle('text-mor-blue', !active && isExact);
+                b.classList.toggle('border-mor-blue/30', !active && isExact);
+                b.classList.toggle('bg-mor-mist', !active && !isExact);
+                b.classList.toggle('text-mor-ink', !active && !isExact);
+                b.classList.toggle('border-mor-border', !active && !isExact);
+            });
+        }
+
+        cashInput.addEventListener('input', () => {
+            setActiveQuickBtn(null);
+            updateCashChange();
+        });
+
+        quickCashBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mode = btn.getAttribute('data-cash-quick');
+                if (mode === 'exact') {
+                    cashInput.value = getCartTotal();
+                } else {
+                    cashInput.value = Number(mode);
+                }
+                setActiveQuickBtn(btn);
+                updateCashChange();
+            });
+        });
+
+        let selectedCategory = 'all';
+        const categoryTabs = document.querySelectorAll('.category-tab');
+
+        function filterMenuGrid() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            let visible = 0;
+            menuButtons.forEach(btn => {
+                const matchName = btn.getAttribute('data-menu-name').toLowerCase().includes(q);
+                const matchCat = selectedCategory === 'all' || btn.getAttribute('data-menu-category') === selectedCategory;
+                const show = matchName && matchCat;
+                btn.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            if (searchEmptyEl) {
+                searchEmptyEl.classList.toggle('hidden', visible > 0);
+            }
+        }
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                selectedCategory = tab.getAttribute('data-category');
+                categoryTabs.forEach(t => {
+                    const active = t === tab;
+                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                    t.classList.toggle('bg-mor-blue', active);
+                    t.classList.toggle('text-white', active);
+                    t.classList.toggle('border-mor-blue', active);
+                    t.classList.toggle('bg-white', !active);
+                    t.classList.toggle('text-mor-ink', !active);
+                    t.classList.toggle('border-mor-border', !active);
+                });
+                filterMenuGrid();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', filterMenuGrid);
+        }
+
+        // Modal Konfirmasi Pembayaran (Iya / Tidak) sebelum POST /kasir/checkout
+        const confirmModal = document.getElementById('confirm-checkout-modal');
+        const confirmMethodEl = document.getElementById('confirm-checkout-method');
+        const confirmTotalEl = document.getElementById('confirm-checkout-total');
+        const confirmCashRow = document.getElementById('confirm-checkout-cash-row');
+        const confirmChangeEl = document.getElementById('confirm-checkout-change');
+        const confirmYesBtn = document.getElementById('confirm-checkout-yes');
+
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+        }
+
+        function processCheckout() {
+            if (cart.size === 0) return;
+            const totalBayar = getCartTotal();
+            const items = Array.from(cart.values()).map(i => ({ menu_id: i.menu_id, qty: i.qty }));
+
+            closeConfirmModal();
+            checkoutBtn.disabled = true;
+            checkoutBtnLabel.textContent = 'Memproses transaksi...';
+
+            fetch("{{ route('kasir.checkout') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({
+                    metode_pembayaran: selectedPayment,
+                    items: items,
+                    total_bayar: totalBayar
+                })
+            })
+            .then(async res => {
+                const data = await res.json().catch(() => ({}));
+                return { ok: res.ok, data };
+            })
+            .then(({ ok, data }) => {
+                checkoutBtnLabel.textContent = 'Konfirmasi Pembayaran';
+                if (ok && data.status === 'success') {
+                    const cashReceivedVal = selectedPayment === 'Tunai' ? Number(cashInput.value || 0) : 0;
+                    showFeedback('success', `${data.message} (Nota #INV-${String(data.transaksi_id).padStart(5, '0')})`, data.transaksi_id);
+                    cart.clear();
+                    cashInput.value = '';
+                    setActiveQuickBtn(null);
+                    renderCart();
+                    if (window.openInvoiceModal && data.transaksi_id) {
+                        window.openInvoiceModal(data.transaksi_id, selectedPayment === 'Tunai' ? { received: cashReceivedVal } : { received: 0 });
+                    }
+                } else {
+                    checkoutBtn.disabled = false;
+                    showFeedback('error', data.message || 'Transaksi gagal diproses. Periksa stok bahan baku.');
+                }
+            })
+            .catch(() => {
+                checkoutBtnLabel.textContent = 'Konfirmasi Pembayaran';
+                checkoutBtn.disabled = false;
+                showFeedback('error', 'Terjadi gangguan koneksi ke server. Silakan coba lagi.');
+            });
+        }
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.size === 0) return;
+            const totalBayar = getCartTotal();
+            confirmMethodEl.textContent = selectedPayment;
+            confirmTotalEl.textContent = formatRp(totalBayar);
+
+            const cashVal = Number(cashInput.value || 0);
+            if (selectedPayment === 'Tunai' && cashVal > 0) {
+                const diff = cashVal - totalBayar;
+                confirmCashRow.classList.remove('hidden');
+                if (diff < 0) {
+                    confirmChangeEl.textContent = 'Kurang ' + formatRp(Math.abs(diff));
+                    confirmChangeEl.className = 'font-mono font-bold text-red-700 tabular-nums';
+                } else {
+                    confirmChangeEl.textContent = formatRp(diff);
+                    confirmChangeEl.className = 'font-mono font-bold text-green-700 tabular-nums';
+                }
+            } else {
+                confirmCashRow.classList.add('hidden');
+            }
+
+            confirmModal.classList.remove('hidden');
+            confirmYesBtn.focus();
+        });
+
+        confirmYesBtn.addEventListener('click', processCheckout);
+        document.getElementById('cancel-checkout-confirm').addEventListener('click', closeConfirmModal);
+        document.getElementById('confirm-checkout-backdrop').addEventListener('click', closeConfirmModal);
+
+        // Keypad modal (langsung terbuka saat klik kolom input manual atau tombol Keypad)
+        const keypadModal = document.getElementById('keypad-modal');
+        const keypadDisplay = document.getElementById('keypad-display');
+        const keypadTotalEl = document.getElementById('keypad-total-bayar');
+        const keypadChangeEl = document.getElementById('keypad-change-preview');
+
+        function renderKeypadState() {
+            const val = Number(keypadValue || 0);
+            const total = getCartTotal();
+            keypadDisplay.textContent = val.toLocaleString('id-ID');
+            if (keypadTotalEl) keypadTotalEl.textContent = formatRp(total);
+            if (keypadChangeEl) {
+                const diff = val - total;
+                if (val === 0) {
+                    keypadChangeEl.textContent = 'Rp 0';
+                    keypadChangeEl.className = 'font-mono font-bold text-mor-ink tabular-nums';
+                } else if (diff < 0) {
+                    keypadChangeEl.textContent = 'Kurang ' + formatRp(Math.abs(diff));
+                    keypadChangeEl.className = 'font-mono font-bold text-red-700 tabular-nums';
+                } else {
+                    keypadChangeEl.textContent = formatRp(diff);
+                    keypadChangeEl.className = 'font-mono font-bold text-green-700 tabular-nums';
+                }
+            }
+        }
+
+        function setKeypadOpen(open) {
+            keypadModal.classList.toggle('hidden', !open);
+            if (open) {
+                keypadValue = cashInput.value ? String(cashInput.value) : '0';
+                renderKeypadState();
+            }
+        }
+
+        function pushKeypadVal(val) {
+            keypadValue = keypadValue === '0' ? (val === '000' ? '0' : val) : keypadValue + val;
+            renderKeypadState();
+        }
+
+        function applyKeypadVal() {
+            cashInput.value = Number(keypadValue) > 0 ? Number(keypadValue) : '';
+            setActiveQuickBtn(null);
+            updateCashChange();
+            setKeypadOpen(false);
+        }
+
+        cashInput.addEventListener('click', () => setKeypadOpen(true));
+        document.getElementById('open-keypad-btn').addEventListener('click', () => setKeypadOpen(true));
+        document.getElementById('close-keypad-btn').addEventListener('click', () => setKeypadOpen(false));
+        document.getElementById('keypad-backdrop').addEventListener('click', () => setKeypadOpen(false));
+
+        document.querySelectorAll('.keypad-key').forEach(btn => {
+            btn.addEventListener('click', () => pushKeypadVal(btn.getAttribute('data-key')));
+        });
+
+        document.getElementById('keypad-backspace').addEventListener('click', () => {
+            keypadValue = keypadValue.slice(0, -1) || '0';
+            renderKeypadState();
+        });
+
+        document.getElementById('keypad-clear-btn')?.addEventListener('click', () => {
+            keypadValue = '0';
+            renderKeypadState();
+        });
+
+        document.getElementById('apply-keypad-btn').addEventListener('click', applyKeypadVal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !confirmModal.classList.contains('hidden')) {
+                closeConfirmModal();
+                return;
+            }
+            if (!keypadModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') { setKeypadOpen(false); return; }
+                if (e.key >= '0' && e.key <= '9') { e.preventDefault(); pushKeypadVal(e.key); return; }
+                if (e.key === 'Backspace') { e.preventDefault(); keypadValue = keypadValue.slice(0, -1) || '0'; renderKeypadState(); return; }
+                if (e.key === 'Enter') { e.preventDefault(); applyKeypadVal(); return; }
+            }
+            const posTutupModal = document.getElementById('pos-tutup-modal');
+            if (e.key === 'Escape' && posTutupModal && !posTutupModal.classList.contains('hidden')) {
+                posTutupModal.classList.add('hidden');
+            }
+        });
+
+        // Modal Buka Kasir (Kas Awal)
+        const posBukaModal = document.getElementById('pos-buka-modal');
+        const posBukaForm = document.getElementById('pos-buka-form');
+        const kasAwalInput = document.getElementById('pos-kas-awal');
+        if (posBukaModal && posBukaForm) {
+            const openBuka = () => {
+                posBukaModal.classList.remove('hidden');
+                kasAwalInput?.focus();
+            };
+            const closeBuka = () => posBukaModal.classList.add('hidden');
+
+            document.getElementById('pos-buka-kasir-btn')?.addEventListener('click', openBuka);
+            document.getElementById('banner-buka-kasir-btn')?.addEventListener('click', openBuka);
+            document.getElementById('close-pos-buka')?.addEventListener('click', closeBuka);
+            document.getElementById('pos-buka-backdrop')?.addEventListener('click', closeBuka);
+
+            document.querySelectorAll('.kas-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    kasAwalInput.value = btn.getAttribute('data-kas-preset');
+                });
+            });
+
+            posBukaForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('submit-pos-buka');
+                const fb = document.getElementById('pos-buka-feedback');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Membuka kasir...';
+                fb.classList.add('hidden');
+
+                try {
+                    const res = await fetch("{{ route('kasir.buka') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            shift: "{{ $shiftSummary['shift'] ?? 'Shift Pagi' }}",
+                            kas_awal: Number(kasAwalInput.value || 0),
+                            catatan: document.getElementById('pos-catatan-buka').value.trim() || null
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.status === 'success') {
+                        window.location.reload();
+                    } else {
+                        fb.textContent = data.message || 'Gagal membuka kasir.';
+                        fb.className = 'rounded-xl p-3 text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Buka Kasir & Mulai Shift';
+                    }
+                } catch {
+                    fb.textContent = 'Gagal terhubung ke server.';
+                    fb.className = 'rounded-xl p-3 text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Buka Kasir & Mulai Shift';
+                }
+            });
+        }
+
+        // Modal Tutup Kasir di POS (dengan Keyboard Numerik PIN + Auto Logout)
+        const posTutupBtn = document.getElementById('pos-tutup-kasir-btn');
+        const posTutupModal = document.getElementById('pos-tutup-modal');
+        const posTutupForm = document.getElementById('pos-tutup-form');
+        const posPinStep = document.getElementById('pos-tutup-pin-step');
+        if (posTutupBtn && posTutupModal && posTutupForm && posPinStep) {
+            const posPinDots = document.querySelectorAll('.pos-tutup-pin-dot');
+            const submitPosBtn = document.getElementById('submit-pos-tutup');
+            const posFb = document.getElementById('pos-tutup-feedback');
+            let posPin = '';
+            let posSubmitting = false;
+
+            function renderPosDots() {
+                posPinDots.forEach((dot, idx) => {
+                    const filled = idx < posPin.length;
+                    dot.classList.toggle('bg-mor-blue', filled);
+                    dot.classList.toggle('border-mor-blue', filled);
+                    dot.classList.toggle('border-slate-400', !filled);
+                    dot.classList.toggle('scale-110', filled);
+                });
+            }
+
+            function showPosRekap() {
+                posPinStep.classList.add('hidden');
+                posTutupForm.classList.remove('hidden');
+                posPin = '';
+                renderPosDots();
+                posFb.classList.add('hidden');
+            }
+
+            const closePosTutup = () => {
+                if (posSubmitting) return;
+                posTutupModal.classList.add('hidden');
+                showPosRekap();
+            };
+
+            posTutupBtn.addEventListener('click', () => {
+                showPosRekap();
+                posTutupModal.classList.remove('hidden');
+            });
+            document.getElementById('close-pos-tutup')?.addEventListener('click', closePosTutup);
+            document.getElementById('cancel-pos-tutup')?.addEventListener('click', closePosTutup);
+            document.getElementById('pos-tutup-backdrop')?.addEventListener('click', closePosTutup);
+            document.getElementById('back-pos-tutup-rekap')?.addEventListener('click', showPosRekap);
+
+            posTutupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                posTutupForm.classList.add('hidden');
+                posPinStep.classList.remove('hidden');
+                posPin = '';
+                renderPosDots();
+                posFb.classList.add('hidden');
+            });
+
+            async function executePosTutup() {
+                if (posSubmitting) return;
+                if (posPin.length < 6) {
+                    posFb.textContent = 'Masukkan 6 digit PIN terlebih dahulu.';
+                    posFb.className = 'rounded-xl p-3 text-sm font-medium text-center bg-red-50 text-red-800 border border-red-200';
+                    return;
+                }
+
+                posSubmitting = true;
+                submitPosBtn.disabled = true;
+                posFb.textContent = 'Memverifikasi PIN & menutup kasir...';
+                posFb.className = 'rounded-xl p-3 text-sm font-medium text-center bg-mor-tint text-mor-blue border border-mor-blue/20';
+
+                try {
+                    const res = await fetch("{{ route('kasir.tutup') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            shift: "{{ $shiftSummary['shift'] ?? 'Shift Pagi' }}",
+                            tanggal: "{{ $shiftSummary['tanggal'] ?? date('Y-m-d') }}",
+                            uang_fisik: Number(document.getElementById('pos-uang-fisik').value || 0),
+                            catatan: document.getElementById('pos-catatan-tutup').value.trim() || null,
+                            pin: posPin
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.status === 'success') {
+                        posTutupModal.classList.add('hidden');
+                        if (window.showShiftReceiptData && data.receipt) {
+                            window.showShiftReceiptData(data.receipt, data.redirect_to || "{{ route('login') }}");
+                        } else {
+                            window.location.href = data.redirect_to || "{{ route('login') }}";
+                        }
+                    } else {
+                        posSubmitting = false;
+                        submitPosBtn.disabled = false;
+                        posPin = '';
+                        renderPosDots();
+                        posFb.textContent = data.message || 'PIN tidak sesuai. Silakan coba lagi.';
+                        posFb.className = 'rounded-xl p-3 text-sm font-semibold text-center bg-red-50 text-red-800 border border-red-200';
+                    }
+                } catch {
+                    posSubmitting = false;
+                    submitPosBtn.disabled = false;
+                    posPin = '';
+                    renderPosDots();
+                    posFb.textContent = 'Gagal terhubung ke server.';
+                    posFb.className = 'rounded-xl p-3 text-sm font-semibold text-center bg-red-50 text-red-800 border border-red-200';
+                }
+            }
+
+            function pushPosDigit(d) {
+                if (posSubmitting || posPin.length >= 6) return;
+                posPin += d;
+                renderPosDots();
+                posFb.classList.add('hidden');
+                if (posPin.length === 6) setTimeout(executePosTutup, 180);
+            }
+
+            function popPosDigit() {
+                if (posSubmitting) return;
+                posPin = posPin.slice(0, -1);
+                renderPosDots();
+            }
+
+            document.querySelectorAll('.pos-tutup-num-key').forEach(btn => {
+                btn.addEventListener('click', () => pushPosDigit(btn.getAttribute('data-pos-tutup-digit')));
+            });
+            document.getElementById('pos-tutup-pin-back')?.addEventListener('click', popPosDigit);
+            submitPosBtn?.addEventListener('click', executePosTutup);
+
+            document.addEventListener('keydown', (e) => {
+                if (posTutupModal.classList.contains('hidden') || posPinStep.classList.contains('hidden')) return;
+                if (e.key >= '0' && e.key <= '9') pushPosDigit(e.key);
+                if (e.key === 'Backspace') popPosDigit();
+                if (e.key === 'Enter') executePosTutup();
+            });
+        }
+    })();
+</script>
+@endpush

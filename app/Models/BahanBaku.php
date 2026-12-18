@@ -9,3 +9,4 @@ class BahanBaku extends Model
     protected $table = 'bahan_bakus';
     protected $fillable = ['nama_bahan', 'stok_sekarang', 'satuan'];
 }
+ 

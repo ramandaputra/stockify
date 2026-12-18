@@ -12,27 +12,36 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Input Data Karyawan Contoh (Owner & Staff)
-        User::create(['name' => 'Budi (Owner)', 'pin' => '1111', 'role' => 'Owner']);
-        User::create(['name' => 'Siti (Kasir Pagi)', 'pin' => '2222', 'role' => 'Shift Pagi']);
-        User::create(['name' => 'Andi (Kasir Malam)', 'pin' => '3333', 'role' => 'Shift Malam']);
+        // 1. Akun Default MUR Coffee (Semua PIN default: 112233)
+        User::updateOrCreate(
+            ['role' => 'Owner'],
+            ['name' => 'Owner MUR Coffee', 'pin' => '112233']
+        );
+        User::updateOrCreate(
+            ['role' => 'Manager'],
+            ['name' => 'Manager MUR Coffee', 'pin' => '112233']
+        );
+        User::updateOrCreate(
+            ['role' => 'Shift Pagi'],
+            ['name' => 'Shift Pagi (08.00 - 16.00 WIB)', 'pin' => '112233']
+        );
+        User::updateOrCreate(
+            ['role' => 'Shift Malam'],
+            ['name' => 'Shift Malam (16.00 - 23.00 WIB)', 'pin' => '112233']
+        );
 
-        // 2. Input Data Bahan Baku Awal (Sesuai Request Anda, masing-masing 1000g)
-        $freshmilk = BahanBaku::create(['nama_bahan' => 'Freshmilk', 'stok_sekarang' => 1000.00, 'satuan' => 'gram']);
-        $skm       = BahanBaku::create(['nama_bahan' => 'SKM', 'stok_sekarang' => 1000.00, 'satuan' => 'gram']);
-        $beans     = BahanBaku::create(['nama_bahan' => 'Beans', 'stok_sekarang' => 1000.00, 'satuan' => 'gram']);
-        $esBatu    = BahanBaku::create(['nama_bahan' => 'Es Batu', 'stok_sekarang' => 1000.00, 'satuan' => 'gram']);
-        $krimer    = BahanBaku::create(['nama_bahan' => 'Krimer', 'stok_sekarang' => 1000.00, 'satuan' => 'gram']);
-        $cup       = BahanBaku::create(['nama_bahan' => 'Cup', 'stok_sekarang' => 100.00, 'satuan' => 'pcs']);
+        // 2. Data Bahan Baku Awal
+        $freshmilk = BahanBaku::firstOrCreate(['nama_bahan' => 'Freshmilk'], ['stok_sekarang' => 1000.00, 'satuan' => 'gram']);
+        $skm       = BahanBaku::firstOrCreate(['nama_bahan' => 'SKM'], ['stok_sekarang' => 1000.00, 'satuan' => 'gram']);
+        $beans     = BahanBaku::firstOrCreate(['nama_bahan' => 'Beans'], ['stok_sekarang' => 1000.00, 'satuan' => 'gram']);
+        $esBatu    = BahanBaku::firstOrCreate(['nama_bahan' => 'Es Batu'], ['stok_sekarang' => 1000.00, 'satuan' => 'gram']);
+        $krimer    = BahanBaku::firstOrCreate(['nama_bahan' => 'Krimer'], ['stok_sekarang' => 1000.00, 'satuan' => 'gram']);
+        $cup       = BahanBaku::firstOrCreate(['nama_bahan' => 'Cup'], ['stok_sekarang' => 100.00, 'satuan' => 'pcs']);
 
-        // 3. Input 1 Menu Contoh: "Es Kopi Susu Mantap"
-        $menu = Menu::create(['nama_menu' => 'Es Kopi Susu Mantap', 'harga_jual' => 18000]);
-
-        // 4. Input Resep untuk Menu tersebut (Otomatis memotong bahan saat terjual)
-        Resep::create(['menu_id' => $menu->id, 'bahan_baku_id' => $skm->id, 'jumlah_dibutuhkan' => 32.00]);
-        Resep::create(['menu_id' => $menu->id, 'bahan_baku_id' => $krimer->id, 'jumlah_dibutuhkan' => 40.00]); // Krimer Bubuk 40g
-        Resep::create(['menu_id' => $menu->id, 'bahan_baku_id' => $freshmilk->id, 'jumlah_dibutuhkan' => 100.00]);
-        Resep::create(['menu_id' => $menu->id, 'bahan_baku_id' => $esBatu->id, 'jumlah_dibutuhkan' => 120.00]);
-        Resep::create(['menu_id' => $menu->id, 'bahan_baku_id' => $cup->id, 'jumlah_dibutuhkan' => 1.00]);
+        // 3. Seed Daftar Menu & Resep Resmi MUR Coffee
+        $this->call([
+            MenuSeeder::class,
+            ResepSeeder::class,
+        ]);
     }
 }
