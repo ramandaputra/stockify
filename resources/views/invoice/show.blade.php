@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice #INV-{{ str_pad($transaksi->id, 5, '0', STR_PAD_LEFT) }} | MUR Coffee</title>
+    <title>Invoice #INV-{{ str_pad($transaksi->id, 5, '0', STR_PAD_LEFT) }} | Satu.rasi</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/app-icon.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,8 +16,8 @@
                 extend: {
                     colors: {
                         mor: {
-                            blue: '#001AB5',
-                            dark: '#00138A',
+                            blue: '#0220F4',
+                            dark: '#0118C7',
                             tint: '#E8EDFF',
                             mist: '#F4F6FB',
                             border: '#D8E0F0',
@@ -83,13 +84,13 @@
     <main class="invoice-sheet w-full max-w-[400px] bg-white border border-mor-border rounded-2xl shadow-sm overflow-hidden">
         <!-- Brand Header -->
         <header class="px-6 pt-6 pb-5 text-center border-b border-dashed border-mor-border">
-            <img src="{{ asset('images/mor-coffee-logo.jpg') }}"
-                 alt="Logo MUR Coffee"
+            <img src="{{ asset('images/app-icon.jpg') }}"
+                 alt="Logo Satu.rasi"
                  width="64"
                  height="64"
                  class="w-16 h-16 rounded-xl object-cover mx-auto border border-mor-border">
-            <h1 class="text-xl font-extrabold tracking-tight text-mor-blue mt-3">MUR Coffee</h1>
-            <p class="text-xs text-mor-muted mt-0.5">Instagram: @murcoffee.id</p>
+            <h1 class="text-xl font-extrabold tracking-tight text-mor-blue mt-3">Satu.rasi</h1>
+            <p class="text-xs text-mor-muted mt-0.5">Struk Pembayaran</p>
         </header>
 
         <!-- Invoice Metadata -->
@@ -108,7 +109,7 @@
             </div>
             <div class="flex justify-between gap-2">
                 <span class="text-mor-muted">Kasir</span>
-                <span class="font-semibold text-mor-ink">{{ $transaksi->kasir->name ?? 'Kasir MUR Coffee' }}</span>
+                <span class="font-semibold text-mor-ink">{{ $transaksi->kasir->name ?? 'Kasir Satu.rasi' }}</span>
             </div>
             <div class="flex justify-between gap-2">
                 <span class="text-mor-muted">Pembayaran</span>
@@ -156,7 +157,7 @@
 
         <!-- Footer -->
         <footer class="px-6 py-5 text-center space-y-1">
-            <p class="text-xs font-bold text-mor-ink">Terima kasih telah berkunjung ke MUR Coffee</p>
+            <p class="text-xs font-bold text-mor-ink">Terima kasih telah berkunjung ke Satu.rasi</p>
             <p class="text-[11px] text-mor-muted">Simpan struk ini sebagai bukti pembayaran yang sah.</p>
         </footer>
     </main>

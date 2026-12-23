@@ -1,6 +1,6 @@
 @extends('layouts.mor')
 
-@section('title', 'Manajemen Stok | MUR Coffee')
+@section('title', 'Manajemen Stok | Satu.rasi')
 
 @php $activeNav = 'stok.index'; @endphp
 
@@ -10,7 +10,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-mor-border">
         <div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mor-ink">Inventaris Bahan Baku</h1>
-            <p class="text-sm text-mor-muted mt-1">Daftar bahan baku MUR Coffee beserta sisa stok terkini.</p>
+            <p class="text-sm text-mor-muted mt-1">Daftar bahan baku Satu.rasi beserta sisa stok terkini.</p>
         </div>
         <a href="{{ route('stok.index') }}" class="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-mor-blue text-white text-sm font-semibold hover:bg-mor-dark transition-colors self-start sm:self-auto">
             Lihat Riwayat Transaksi

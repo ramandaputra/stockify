@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'MUR Coffee')</title>
+    <title>@yield('title', 'Satu.rasi')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/app-icon.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,9 +17,9 @@
                 extend: {
                     colors: {
                         mor: {
-                            blue: '#001AB5',
-                            dark: '#00138A',
-                            deep: '#000D5E',
+                            blue: '#0220F4',
+                            dark: '#0118C7',
+                            deep: '#011194',
                             tint: '#E8EDFF',
                             mist: '#F4F6FB',
                             border: '#D8E0F0',
@@ -36,8 +37,8 @@
     </script>
     <style>
         :root {
-            --mor-blue: #001AB5;
-            --mor-dark: #00138A;
+            --mor-blue: #0220F4;
+            --mor-dark: #0118C7;
             --mor-tint: #E8EDFF;
             --mor-mist: #F4F6FB;
             --mor-border: #D8E0F0;
@@ -75,10 +76,10 @@
             cursor: not-allowed;
         }
         :focus-visible {
-            outline: 2px solid #001AB5;
+            outline: 2px solid #0220F4;
             outline-offset: 2px;
         }
-        /* Unified MUR Coffee Button System */
+        /* Unified Satu.rasi Button System */
         .mor-btn {
             display: inline-flex;
             align-items: center;
@@ -100,14 +101,14 @@
             opacity: 0.5;
         }
         .mor-btn-primary {
-            background-color: #001AB5;
+            background-color: #0220F4;
             color: #FFFFFF;
-            border: 1px solid #001AB5;
-            box-shadow: 0 1px 2px rgba(0, 26, 181, 0.18);
+            border: 1px solid #0220F4;
+            box-shadow: 0 1px 2px rgba(2, 32, 244, 0.18);
         }
         .mor-btn-primary:hover:not(:disabled) {
-            background-color: #00138A;
-            border-color: #00138A;
+            background-color: #0118C7;
+            border-color: #0118C7;
         }
         .mor-btn-secondary {
             background-color: #FFFFFF;
@@ -115,19 +116,19 @@
             border: 1px solid #D8E0F0;
         }
         .mor-btn-secondary:hover:not(:disabled) {
-            border-color: #001AB5;
-            color: #001AB5;
+            border-color: #0220F4;
+            color: #0220F4;
             background-color: #F4F6FB;
         }
         .mor-btn-soft {
             background-color: #E8EDFF;
-            color: #001AB5;
-            border: 1px solid rgba(0, 26, 181, 0.2);
+            color: #0220F4;
+            border: 1px solid rgba(2, 32, 244, 0.2);
         }
         .mor-btn-soft:hover:not(:disabled) {
-            background-color: #001AB5;
+            background-color: #0220F4;
             color: #FFFFFF;
-            border-color: #001AB5;
+            border-color: #0220F4;
         }
         .mor-btn-danger {
             background-color: #FFFFFF;
@@ -205,7 +206,7 @@
             border-radius: 9999px;
         }
         .mor-scroll::-webkit-scrollbar-thumb:hover {
-            background: #001AB5;
+            background: #0220F4;
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -248,7 +249,10 @@
 
     @php
         $currentRole = Auth::user()?->role ?? 'Shift Pagi';
-        $isManagement = in_array($currentRole, ['Owner', 'Manager'], true);
+        $isManagement = in_array($currentRole, ['Owner', 'Headbar'], true);
+        $pendingApprovalCount = $isManagement
+            ? \App\Models\PengajuanPerubahan::where('status', 'menunggu')->count()
+            : 0;
 
         $allNavItems = [
             [
@@ -257,7 +261,7 @@
                 'route' => 'kasir.index',
                 'href' => route('kasir.index'),
                 'icon' => 'bi-shop',
-                'roles' => ['Manager', 'Shift Pagi', 'Shift Malam'],
+                'roles' => ['Headbar', 'Shift Pagi', 'Shift Malam'],
             ],
             [
                 'label' => 'History Pembayaran',
@@ -265,7 +269,7 @@
                 'route' => 'history.index',
                 'href' => route('history.index'),
                 'icon' => 'bi-receipt-cutoff',
-                'roles' => ['Owner', 'Manager', 'Shift Pagi', 'Shift Malam'],
+                'roles' => ['Owner', 'Headbar', 'Shift Pagi', 'Shift Malam'],
             ],
             [
                 'label' => 'Dashboard',
@@ -273,7 +277,7 @@
                 'route' => 'owner.dashboard',
                 'href' => route('owner.dashboard'),
                 'icon' => 'bi-speedometer2',
-                'roles' => ['Owner', 'Manager'],
+                'roles' => ['Owner', 'Headbar'],
             ],
             [
                 'label' => 'Stok & Transaksi',
@@ -281,7 +285,7 @@
                 'route' => 'stok.index',
                 'href' => route('stok.index'),
                 'icon' => 'bi-box-seam',
-                'roles' => ['Owner', 'Manager'],
+                'roles' => ['Owner', 'Headbar'],
             ],
             [
                 'label' => 'Resep Menu',
@@ -289,7 +293,16 @@
                 'route' => 'resep.index',
                 'href' => route('resep.index'),
                 'icon' => 'bi-journal-text',
-                'roles' => ['Owner', 'Manager'],
+                'roles' => ['Owner', 'Headbar'],
+            ],
+            [
+                'label' => 'Persetujuan',
+                'short' => 'Setuju',
+                'route' => 'persetujuan.index',
+                'href' => route('persetujuan.index'),
+                'icon' => 'bi-check2-square',
+                'roles' => ['Owner', 'Headbar'],
+                'badge' => $pendingApprovalCount,
             ],
         ];
 
@@ -300,7 +313,7 @@
 
         $homeHref = $isManagement ? route('owner.dashboard') : route('kasir.index');
         $activeRoute = $activeNav ?? (request()->route()?->getName() ?? '');
-        $userName = Auth::user()->name ?? 'Tim MUR Coffee';
+        $userName = Auth::user()->name ?? 'Tim Satu.rasi';
         $userRoleLabel = $currentRole;
         $userInitial = strtoupper(substr($userName, 0, 1));
     @endphp
@@ -310,10 +323,10 @@
         <aside id="desktop-sidebar" class="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 bg-mor-blue text-white z-40">
             <div class="sidebar-brand-header px-4 py-5 border-b border-white/15">
                 <div class="sidebar-brand-row flex items-center justify-between gap-2">
-                    <a href="{{ $homeHref }}" class="flex items-center gap-3 group min-w-0" title="MUR Coffee">
-                        <img src="{{ asset('images/mor-coffee-logo.jpg') }}" alt="Logo MUR Coffee" width="44" height="44" class="w-11 h-11 rounded-lg object-cover border border-white/25 shrink-0">
+                    <a href="{{ $homeHref }}" class="flex items-center gap-3 group min-w-0" title="Satu.rasi">
+                        <img src="{{ asset('images/app-icon.jpg') }}" alt="Logo Satu.rasi" width="44" height="44" class="w-11 h-11 rounded-lg object-cover border border-white/25 shrink-0">
                         <div class="sidebar-label min-w-0">
-                            <span class="block text-base font-extrabold tracking-tight leading-none text-white truncate">MUR Coffee</span>
+                            <span class="block text-base font-extrabold tracking-tight leading-none text-white truncate">Satu.rasi</span>
                             <span class="block text-xs text-white/80 mt-1 font-medium truncate">Sistem POS &amp; Stok</span>
                         </div>
                     </a>
@@ -335,7 +348,10 @@
                        aria-current="{{ $isActive ? 'page' : 'false' }}"
                        class="sidebar-nav-link flex items-center gap-3 px-3.5 min-h-[44px] rounded-lg text-sm font-semibold transition-colors {{ $isActive ? 'bg-white text-mor-blue shadow-sm' : 'text-white/90 hover:bg-white/12 hover:text-white' }}">
                         <i class="bi {{ $item['icon'] }} text-lg shrink-0" aria-hidden="true"></i>
-                        <span class="sidebar-label truncate">{{ $item['label'] }}</span>
+                        <span class="sidebar-label truncate flex-1">{{ $item['label'] }}</span>
+                        @if(!empty($item['badge']))
+                            <span class="sidebar-label px-2 py-0.5 rounded-full text-[11px] font-extrabold {{ $isActive ? 'bg-mor-blue text-white' : 'bg-amber-400 text-mor-ink' }}">{{ $item['badge'] }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>
@@ -367,8 +383,8 @@
         <!-- Mobile Top Bar -->
         <header class="lg:hidden sticky top-0 z-40 bg-mor-blue text-white border-b border-white/15 px-4 h-16 flex items-center justify-between">
             <a href="{{ $homeHref }}" class="flex items-center gap-2.5">
-                <img src="{{ asset('images/mor-coffee-logo.jpg') }}" alt="Logo MUR Coffee" width="36" height="36" class="w-9 h-9 rounded-md object-cover border border-white/25">
-                <span class="font-extrabold tracking-tight text-base">MUR Coffee</span>
+                <img src="{{ asset('images/app-icon.jpg') }}" alt="Logo Satu.rasi" width="36" height="36" class="w-9 h-9 rounded-md object-cover border border-white/25">
+                <span class="font-extrabold tracking-tight text-base">Satu.rasi</span>
             </a>
             <button type="button"
                     id="mobile-menu-open"
@@ -386,8 +402,8 @@
             <div class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-mor-blue text-white flex flex-col shadow-xl">
                 <div class="px-4 h-16 flex items-center justify-between border-b border-white/15">
                     <div class="flex items-center gap-2.5">
-                        <img src="{{ asset('images/mor-coffee-logo.jpg') }}" alt="Logo MUR Coffee" width="36" height="36" class="w-9 h-9 rounded-md object-cover border border-white/25">
-                        <span class="font-extrabold text-base">MUR Coffee</span>
+                        <img src="{{ asset('images/app-icon.jpg') }}" alt="Logo Satu.rasi" width="36" height="36" class="w-9 h-9 rounded-md object-cover border border-white/25">
+                        <span class="font-extrabold text-base">Satu.rasi</span>
                     </div>
                     <button type="button"
                             id="mobile-menu-close"
@@ -475,9 +491,9 @@
             <!-- Printable Receipt Area -->
             <div id="invoice-print-area" class="hidden">
                 <div class="px-6 pt-5 pb-4 text-center border-b border-dashed border-mor-border">
-                    <img src="{{ asset('images/mor-coffee-logo.jpg') }}" alt="Logo MUR Coffee" width="56" height="56" class="w-14 h-14 rounded-xl object-cover mx-auto border border-mor-border">
-                    <p class="text-lg font-extrabold tracking-tight text-mor-blue mt-2.5">MUR Coffee</p>
-                    <p id="inv-subtitle" class="text-xs font-semibold text-mor-muted">Instagram: @murcoffee.id</p>
+                    <img src="{{ asset('images/app-icon.jpg') }}" alt="Logo Satu.rasi" width="56" height="56" class="w-14 h-14 rounded-xl object-cover mx-auto border border-mor-border">
+                    <p class="text-lg font-extrabold tracking-tight text-mor-blue mt-2.5">Satu.rasi</p>
+                    <p id="inv-subtitle" class="text-xs font-semibold text-mor-muted">Struk Pembayaran</p>
                 </div>
 
                 <div id="inv-meta" class="px-6 py-3.5 border-b border-dashed border-mor-border space-y-1.5 text-xs"></div>
@@ -487,7 +503,7 @@
                 <div id="inv-summary" class="px-6 py-3.5 bg-mor-mist/70 border-b border-dashed border-mor-border space-y-1.5"></div>
 
                 <div class="px-6 py-4 text-center space-y-0.5">
-                    <p id="inv-footer-main" class="text-xs font-bold text-mor-ink">Terima kasih telah berkunjung ke MUR Coffee</p>
+                    <p id="inv-footer-main" class="text-xs font-bold text-mor-ink">Terima kasih telah berkunjung ke Satu.rasi</p>
                     <p id="inv-footer-sub" class="text-[11px] text-mor-muted">Simpan struk ini sebagai bukti pembayaran yang sah.</p>
                 </div>
             </div>
@@ -584,11 +600,12 @@
                     if (!res.ok) throw new Error('Gagal memuat invoice');
                     const data = await res.json();
 
-                    invSubtitle.textContent = 'Instagram: @murcoffee.id';
+                    invSubtitle.textContent = 'Struk Pembayaran';
                     invMeta.innerHTML = [
                         rowHtml('No. Invoice', data.nomor, 'font-mono font-bold text-mor-ink'),
                         rowHtml('Tanggal & Jam', data.tanggal, 'font-mono text-mor-ink tabular-nums'),
                         rowHtml('Shift', data.shift),
+                        rowHtml('Tipe Pesanan', data.tipe_pesanan || 'Dine In', 'font-bold text-mor-ink'),
                         rowHtml('Kasir', data.kasir),
                         rowHtml('Pembayaran', 'Via ' + data.metode_pembayaran, 'font-bold text-mor-blue'),
                     ].join('');
@@ -629,7 +646,7 @@
                         `;
                     }
                     invSummary.innerHTML = summaryHtml;
-                    invFooterMain.textContent = 'Terima kasih telah berkunjung ke MUR Coffee';
+                    invFooterMain.textContent = 'Terima kasih telah berkunjung ke Satu.rasi';
                     invFooterSub.textContent = 'Simpan struk ini sebagai bukti pembayaran yang sah.';
 
                     invLoading.classList.add('hidden');
@@ -674,7 +691,7 @@
                         </div>
                         ${data.catatan ? `<p class="text-xs text-mor-muted pt-1.5 border-t border-dashed border-mor-border">Catatan: ${data.catatan}</p>` : ''}
                     `;
-                    invFooterMain.textContent = 'Kasir MUR Coffee siap melayani transaksi';
+                    invFooterMain.textContent = 'Kasir Satu.rasi siap melayani transaksi';
                     invFooterSub.textContent = 'Simpan bukti pembukaan kas awal ini untuk rekonsiliasi shift.';
                 } else {
                     invBody.classList.remove('hidden');
@@ -722,7 +739,7 @@
                         </div>
                         ${data.catatan ? `<p class="text-xs text-mor-muted pt-1.5 border-t border-dashed border-mor-border">Catatan: ${data.catatan}</p>` : ''}
                     `;
-                    invFooterMain.textContent = 'Laporan Tutup Kasir MUR Coffee';
+                    invFooterMain.textContent = 'Laporan Tutup Kasir Satu.rasi';
                     invFooterSub.textContent = 'Serah terima shift telah tercatat di sistem.';
                 }
 
@@ -757,7 +774,7 @@
             window.openDailyReceiptModal = async function (tanggal) {
                 if (!invModal) return;
                 pendingRedirectUrl = null;
-                invTitle.innerHTML = '<i class="bi bi-file-earmark-text-fill text-mor-blue" aria-hidden="true"></i><span>Nota Harian MUR Coffee</span>';
+                invTitle.innerHTML = '<i class="bi bi-file-earmark-text-fill text-mor-blue" aria-hidden="true"></i><span>Nota Harian Satu.rasi</span>';
                 invCancelBtn.textContent = 'Tutup';
                 invModal.classList.remove('hidden');
                 invLoading.classList.remove('hidden');
@@ -837,7 +854,7 @@
                             <span class="font-mono text-xl font-extrabold text-mor-blue tabular-nums">${formatRp(data.total_omzet)}</span>
                         </div>
                     `;
-                    invFooterMain.textContent = 'Rekap Nota Harian MUR Coffee';
+                    invFooterMain.textContent = 'Rekap Nota Harian Satu.rasi';
                     invFooterSub.textContent = 'Dicetak setelah Tutup Kasir Shift Malam selesai.';
 
                     invLoading.classList.add('hidden');

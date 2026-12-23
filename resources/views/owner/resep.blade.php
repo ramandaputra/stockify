@@ -1,10 +1,12 @@
 @extends('layouts.mor')
 
-@section('title', 'Manajemen Resep | MUR Coffee')
+@section('title', 'Manajemen Resep | Satu.rasi')
 
 @php
     $activeNav = 'resep.index';
-    $isOwner = Auth::user()?->role === 'Owner';
+    $currentRole = Auth::user()?->role ?? 'Headbar';
+    $isOwner = $currentRole === 'Owner';
+    $canEdit = in_array($currentRole, ['Owner', 'Headbar'], true);
 @endphp
 
 @section('content')
@@ -16,16 +18,16 @@
     </div>
 
     @if(!$isOwner)
-        <div class="bg-mor-tint/70 border border-mor-blue/20 text-mor-ink rounded-xl px-4 py-3 text-sm flex items-center gap-2.5">
-            <i class="bi bi-info-circle-fill text-mor-blue text-base shrink-0" aria-hidden="true"></i>
-            <span>Hanya akun <strong>Owner</strong> yang dapat menambah, mengubah, atau menghapus resep menu.</span>
+        <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-sm flex items-center gap-2.5">
+            <i class="bi bi-hourglass-split text-amber-700 text-base shrink-0" aria-hidden="true"></i>
+            <span>Perubahan menu dan resep dari akun <strong>Headbar</strong> akan dikirim untuk persetujuan <strong>Owner</strong> terlebih dahulu.</span>
         </div>
     @endif
 
     <div id="resep-page-feedback" class="hidden rounded-xl p-3.5 text-sm font-medium" role="alert"></div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        @if($isOwner)
+        @if($canEdit)
         <!-- Create / Edit Recipe Form (Khusus Owner) -->
         <section class="lg:col-span-7 bg-white border border-mor-border rounded-2xl overflow-hidden" aria-label="Form tambah atau ubah menu dan resep">
             <div class="px-5 py-4 border-b border-mor-border bg-mor-mist flex items-center justify-between gap-2">
@@ -46,7 +48,7 @@
                                type="text"
                                required
                                maxlength="100"
-                               placeholder="Contoh: Kopi Susu MUR (R)"
+                               placeholder="Contoh: Kopi Susu Satu.rasi (R)"
                                class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm text-mor-ink placeholder:text-mor-muted focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
                     </div>
                     <div>
@@ -65,24 +67,27 @@
                         <select id="kategori"
                                 name="kategori"
                                 class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm font-semibold text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
-                            <option value="Signature">Signature</option>
-                            <option value="Coffee" selected>Coffee</option>
+                            <option value="Filter">Filter</option>
+                            <option value="Classic" selected>Classic</option>
+                            <option value="Coffee Milk">Coffee Milk</option>
                             <option value="Non Coffee">Non Coffee</option>
-                            <option value="Mocktail">Mocktail</option>
-                            <option value="Special Size">Special Size</option>
-                            <option value="Add On">Add On</option>
-                            <option value="Food">Food</option>
+                            <option value="Choco Variations">Choco Variations</option>
+                            <option value="Matcha Variations">Matcha Variations</option>
+                            <option value="Refreshment Drinks">Refreshment Drinks</option>
+                            <option value="Main Course">Main Course</option>
                             <option value="Snacks">Snacks</option>
+                            <option value="Desserts">Desserts</option>
                         </select>
                     </div>
                     <div>
-                        <label for="ukuran" class="block text-xs font-semibold text-mor-muted mb-1">Ukuran (Opsional)</label>
+                        <label for="ukuran" class="block text-xs font-semibold text-mor-muted mb-1">Varian (Opsional)</label>
                         <select id="ukuran"
                                 name="ukuran"
                                 class="w-full min-h-[44px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm font-semibold text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
-                            <option value="">Tanpa Ukuran (Tunggal)</option>
-                            <option value="R">Regular (R)</option>
-                            <option value="L">Large (L)</option>
+                            <option value="">Tanpa Varian (Tunggal)</option>
+                            <option value="Hot">Hot</option>
+                            <option value="Iced">Iced</option>
+                            <option value="Blend">Blend</option>
                         </select>
                     </div>
                 </div>
@@ -131,7 +136,7 @@
 
                     @if($bahanBakus->isEmpty())
                         <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
-                            Belum ada data bahan baku. Minta Manager menambahkan bahan baku terlebih dahulu.
+                            Belum ada data bahan baku. Minta Headbar menambahkan bahan baku terlebih dahulu.
                         </div>
                     @else
                         <div id="ingredient-rows" class="space-y-3"></div>
@@ -161,7 +166,7 @@
                             id="save-recipe-btn"
                             @if($bahanBakus->isEmpty()) disabled @endif
                             class="mor-btn mor-btn-primary px-6">
-                        Simpan Menu &amp; Resep
+                        {{ $isOwner ? 'Simpan Menu & Resep' : 'Ajukan Menu & Resep' }}
                     </button>
                 </div>
             </form>
@@ -169,7 +174,7 @@
         @endif
 
         <!-- Existing Menus & Recipes -->
-        <section class="{{ $isOwner ? 'lg:col-span-5' : 'lg:col-span-12' }} bg-white border border-mor-border rounded-2xl overflow-hidden" aria-label="Daftar menu terdaftar">
+        <section class="{{ $canEdit ? 'lg:col-span-5' : 'lg:col-span-12' }} bg-white border border-mor-border rounded-2xl overflow-hidden" aria-label="Daftar menu terdaftar">
             <div class="px-5 py-4 border-b border-mor-border bg-mor-mist space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="text-base font-bold text-mor-ink">Menu Terdaftar ({{ $menus->count() }})</h2>
@@ -190,7 +195,7 @@
                 @if($menus->isEmpty())
                     <div class="bg-mor-mist border border-dashed border-mor-border rounded-xl p-6 text-center">
                         <p class="text-sm font-semibold text-mor-ink">Belum ada menu terdaftar</p>
-                        <p class="text-xs text-mor-muted mt-1">Isi formulir untuk membuat menu pertama MUR Coffee.</p>
+                        <p class="text-xs text-mor-muted mt-1">Isi formulir untuk membuat menu pertama Satu.rasi.</p>
                     </div>
                 @else
                     <div class="space-y-3 max-h-[640px] overflow-y-auto mor-scroll pr-1" id="registered-menu-list">
@@ -240,7 +245,7 @@
                                     </details>
                                 @endif
 
-                                @if($isOwner)
+                                @if($canEdit)
                                     <div class="mt-3 pt-2.5 border-t border-mor-border/70 flex justify-end gap-2">
                                         <button type="button"
                                                 class="edit-menu-btn mor-btn mor-btn-soft text-xs px-3.5"
@@ -273,7 +278,7 @@
     </div>
 </div>
 
-@if($isOwner)
+@if($canEdit)
 <template id="ingredient-row-template">
     <div class="ingredient-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end p-3 bg-mor-mist border border-mor-border rounded-xl">
         <div class="sm:col-span-7">

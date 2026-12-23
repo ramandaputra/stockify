@@ -12,6 +12,7 @@ class Transaksi extends Model
     protected $fillable = [
         'kasir_id',
         'shift',
+        'tipe_pesanan',
         'metode_pembayaran',
         'total_bayar',
         'status',

@@ -11,461 +11,408 @@ class ResepSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Seluruh bahan baku MUR Coffee disetarakan ke satuan gram
+        // Semua bahan baku memakai satuan GRAM, kecuali Cup Hot & Cup Iced memakai PCS (1 pcs per sajian)
         $bahanList = [
-            // Kopi & Susu
-            ['Espresso', 5000],
-            ['Kopi Bubuk', 3000],
-            ['Fresh Milk', 10000],
-            ['Oat Milk', 5000],
-            ['Susu Kental Manis', 3000],
-            ['Creamer', 2000],
-            ['Vanilla Creamer', 2000],
-            ['Air Mineral', 20000],
-            ['Air Soda', 10000],
-            ['Es Batu', 15000],
+            // Kemasan Cup (PCS)
+            ['Cup Hot', 'pcs', 400],
+            ['Cup Iced', 'pcs', 600],
 
-            // Sirup & Saus
-            ['Gula Aren Cair', 3000],
-            ['Simple Syrup', 3000],
-            ['Brown Sugar Syrup', 2000],
-            ['Vanilla Syrup', 3000],
-            ['Hazelnut Syrup', 2000],
-            ['Butterscotch Syrup', 2000],
-            ['Caramel Sauce', 2000],
-            ['Apple Syrup', 2000],
-            ['Apple Juice', 3000],
-            ['Lemon Juice', 1500],
-            ['Lemon Syrup', 2000],
-            ['Lychee Syrup', 2000],
-            ['Yellow Squash Syrup', 2000],
-            ['Strawberry Syrup', 2000],
-            ['Blue Syrup', 2000],
+            // Kopi & Susu (GRAM)
+            ['Biji Kopi Arabika (Filter)', 'gram', 3000],
+            ['Espresso', 'gram', 6000],
+            ['Coldbrew Concentrate', 'gram', 4000],
+            ['Fresh Milk', 'gram', 25000],
+            ['Oatside Milk', 'gram', 8000],
+            ['Susu Kental Manis', 'gram', 4000],
+            ['Creamer', 'gram', 3000],
+            ['Cream Cheese Foam', 'gram', 2500],
+            ['Whipped Cream', 'gram', 2500],
+            ['Air Mineral', 'gram', 40000],
+            ['Air Soda', 'gram', 15000],
 
-            // Bubuk, Teh & Topping
-            ['Bubuk Cokelat', 2000],
-            ['Bubuk Dark Chocolate', 2000],
-            ['Red Velvet Powder', 2000],
-            ['Taro Powder', 2000],
-            ['Matcha Powder', 2000],
-            ['Teh Thai Pekat', 5000],
-            ['Teh Seduh', 8000],
-            ['Biskuit Regal', 2000],
-            ['Buah Leci', 3000],
+            // Syrup, Powder & Teh (GRAM)
+            ['Gula Aren Cair', 'gram', 5000],
+            ['Simple Syrup', 'gram', 5000],
+            ['Vanilla Syrup', 'gram', 3000],
+            ['Almond Syrup', 'gram', 2500],
+            ['Hazelnut Syrup', 'gram', 2500],
+            ['Caramel Sauce', 'gram', 3000],
+            ['Strawberry Syrup', 'gram', 3000],
+            ['Berry Syrup', 'gram', 3000],
+            ['Peach Syrup', 'gram', 2500],
+            ['Mango Syrup', 'gram', 2500],
+            ['Lemon Syrup', 'gram', 2500],
+            ['Lemon Juice', 'gram', 2500],
+            ['Lychee Syrup', 'gram', 2500],
+            ['Buah Leci', 'gram', 2000],
+            ['Orange Juice', 'gram', 3000],
+            ['Bubuk Cokelat', 'gram', 4000],
+            ['Red Velvet Powder', 'gram', 3000],
+            ['Taro Powder', 'gram', 3000],
+            ['Matcha Powder', 'gram', 3000],
+            ['Biskuit Crumble', 'gram', 2000],
+            ['Teh Seduh', 'gram', 12000],
 
-            // Bahan Food (semua dalam gram)
-            ['Mi Ramen', 5000],
-            ['Kaldu Ayam', 1000],
-            ['Kecap Asin', 2000],
-            ['Minyak Wijen', 1000],
-            ['Saus Tiram', 1000],
-            ['Nori', 600],
-            ['Telur', 5500],
-            ['Nasi Putih', 10000],
-            ['Ayam', 8000],
-            ['Cumi Bersih', 4000],
-            ['Lengkuas Parut', 2000],
-            ['Bawang Putih', 1500],
-            ['Bawang Merah', 3000],
-            ['Ketumbar', 1000],
-            ['Kunyit', 1000],
-            ['Jahe', 1000],
-            ['Daun Salam', 500],
-            ['Daun Jeruk', 500],
-            ['Serai', 2000],
-            ['Cabai Merah', 3000],
-            ['Cabai Rawit', 1500],
-            ['Cabai Hijau Besar', 3000],
-            ['Cabai Rawit Hijau', 1500],
-            ['Tomat', 3000],
-            ['Tomat Hijau', 3000],
-            ['Jeruk Nipis', 2000],
-            ['Air Kelapa', 5000],
-            ['Gula Merah', 2000],
-            ['Kecap Manis', 3000],
+            // Main Course (GRAM)
+            ['Nasi Putih', 'gram', 15000],
+            ['Nasi Kebuli', 'gram', 10000],
+            ['Daging Sapi Slice', 'gram', 6000],
+            ['Daging Sapi Kebuli', 'gram', 5000],
+            ['Beef Patty', 'gram', 4500],
+            ['Roti Burger', 'gram', 3000],
+            ['Ayam Fillet', 'gram', 10000],
+            ['Ayam Kebuli', 'gram', 5000],
+            ['Telur', 'gram', 5000],
+            ['Tepung Crispy', 'gram', 5000],
+            ['Tepung Panir', 'gram', 3000],
+            ['Sambal Matah', 'gram', 3000],
+            ['Saus Salted Egg', 'gram', 3000],
+            ['Saus Teriyaki', 'gram', 3500],
+            ['Saus Black Pepper', 'gram', 3500],
+            ['Saus Kari Jepang', 'gram', 3500],
+            ['Saus Asam Manis', 'gram', 3000],
+            ['Mi Telur', 'gram', 5000],
+            ['Chili Oil', 'gram', 2500],
+            ['Kecap Asin & Wijen', 'gram', 2000],
+            ['Wortel & Kentang', 'gram', 4000],
+            ['Keju Slice', 'gram', 2000],
 
-            // Bahan Snacks (semua dalam gram)
-            ['Selada', 3000],
-            ['Wortel', 2000],
-            ['Timun', 2000],
-            ['Jagung Manis', 2000],
-            ['Mayonnaise', 3000],
-            ['Saus Sambal', 3000],
-            ['Kentang Frozen', 6000],
-            ['Bubuk Seasoning', 1000],
-            ['Pisang Kepok', 5000],
-            ['Tepung Terigu', 3000],
-            ['Tepung Beras', 2000],
-            ['Gula Pasir', 3000],
-            ['Nugget Ayam Frozen', 6000],
-            ['Sosis', 6000],
-            ['Onion Ring', 4000],
+            // Snacks & Desserts (GRAM)
+            ['Kentang Frozen', 'gram', 10000],
+            ['Potato Wedges Frozen', 'gram', 6000],
+            ['Chicken Wings Frozen', 'gram', 6000],
+            ['Nugget Ayam Frozen', 'gram', 6000],
+            ['Sosis', 'gram', 4000],
+            ['Dimsum Frozen', 'gram', 5000],
+            ['Pangsit Goreng Frozen', 'gram', 5000],
+            ['Saus Sambal', 'gram', 4000],
+            ['Mayonnaise', 'gram', 4000],
+            ['Saus Keju', 'gram', 3000],
+            ['Custard Brulee', 'gram', 4000],
+            ['Gula Pasir', 'gram', 3000],
+            ['Roti Tawar Tebal', 'gram', 4000],
+            ['Mentega', 'gram', 2500],
+            ['Selai Cokelat & Srikaya', 'gram', 2500],
+            ['Keju Parut', 'gram', 3000],
         ];
 
         $bahanMap = [];
-        foreach ($bahanList as [$nama, $stok]) {
-            $bb = BahanBaku::updateOrCreate(
+        foreach ($bahanList as [$nama, $satuan, $stokAwal]) {
+            $bahan = BahanBaku::firstOrCreate(
                 ['nama_bahan' => $nama],
-                ['stok_sekarang' => $stok, 'satuan' => 'gram']
+                ['satuan' => $satuan, 'stok_sekarang' => $stokAwal]
             );
-            $bahanMap[$nama] = $bb->id;
+            $bahanMap[$nama] = $bahan->id;
         }
 
-        // Kecuali Cup: dihitung per sajian (pcs) untuk Cup Kecil (R) dan Cup Besar (L)
-        $cupKecil = BahanBaku::updateOrCreate(
-            ['nama_bahan' => 'Cup Kecil (R)'],
-            ['stok_sekarang' => 200, 'satuan' => 'pcs']
-        );
-        $cupBesar = BahanBaku::updateOrCreate(
-            ['nama_bahan' => 'Cup Besar (L)'],
-            ['stok_sekarang' => 200, 'satuan' => 'pcs']
-        );
-        $bahanMap['Cup Kecil (R)'] = $cupKecil->id;
-        $bahanMap['Cup Besar (L)'] = $cupBesar->id;
-
-        // Pastikan seluruh bahan baku selain Cup seragam ke satuan gram
-        BahanBaku::whereNotIn('nama_bahan', ['Cup Kecil (R)', 'Cup Besar (L)'])
-            ->where('satuan', '!=', 'gram')
-            ->update(['satuan' => 'gram']);
-
-        // Hapus item lama 'Cup' generik jika tidak dipakai resep
-        $oldCup = BahanBaku::where('nama_bahan', 'Cup')->first();
-        if ($oldCup && !Resep::where('bahan_baku_id', $oldCup->id)->exists()) {
-            $oldCup->delete();
-        }
-
-        // 2. Seluruh takaran resep disetarakan ke hitungan gram
-        // Acuan konversi dapur:
-        // - Cairan (espresso, susu, air, teh, sirup, jus, skm): 1 ml = 1 gram
-        // - 1 sdt = 5 gram, 1 sdm = 15 gram
-        // - 1 lembar nori = 3 gram, 1 butir telur = 55 gram
-        // - 1 siung bawang putih = 5 gram, 1 siung bawang merah = 8 gram
-        // - 1 ruas kunyit/jahe = 10 gram, 1 lembar daun salam/jeruk = 1 gram, 1 batang serai = 15 gram
-        // - 1 buah cabai besar = 10 gram, 1 buah cabai rawit = 3 gram
-        // - 1 buah tomat = 60 gram, 1 buah jeruk nipis = 40 gram, 1 buah leci = 15 gram
-        // - 1 buah pisang kepok = 80 gram, 1 buah nugget = 20 gram, 1 buah sosis = 35 gram, 1 buah onion ring = 20 gram
+        // Format: 'Nama Menu' => ['cara' => '...', 'items' => [['Bahan', gram/pcs], ...]]
         $recipes = [
-            // 1. SIGNATURE
-            'MUR Coffee (R)' => [
-                'cara' => '1. Campurkan gula aren 20 gram dan creamer 10 gram. 2. Masukkan es batu ke gelas. 3. Tuangkan fresh milk 120 gram. 4. Tuangkan espresso 30 gram. 5. Aduk atau sajikan berlapis.',
-                'bahan' => [['Espresso', 30], ['Fresh Milk', 120], ['Gula Aren Cair', 20], ['Creamer', 10]],
+            // 1. FILTER
+            'Hand Brew (Hot)' => [
+                'cara' => '1. Giling 15 gram biji kopi Arabika medium-fine. 2. Seduh manual (V60) dengan 225 gram air panas 92C secara bertahap. 3. Sajikan di Cup Hot.',
+                'items' => [['Biji Kopi Arabika (Filter)', 15], ['Air Mineral', 225], ['Cup Hot', 1]],
             ],
-            'MUR Coffee (L)' => [
-                'cara' => '1. Campurkan gula aren 30 gram dan creamer 15 gram. 2. Masukkan es batu ke gelas 22 oz. 3. Tuangkan fresh milk 160 gram. 4. Tuangkan espresso 60 gram. 5. Aduk atau sajikan berlapis.',
-                'bahan' => [['Espresso', 60], ['Fresh Milk', 160], ['Gula Aren Cair', 30], ['Creamer', 15]],
+            'Hand Brew (Iced)' => [
+                'cara' => '1. Giling 18 gram biji kopi Arabika. 2. Seduh metode Japanese Iced Coffee di atas es batu dengan 150 gram air panas. 3. Sajikan di Cup Iced.',
+                'items' => [['Biji Kopi Arabika (Filter)', 18], ['Air Mineral', 150], ['Cup Iced', 1]],
             ],
-            'Apple Fruittea (R)' => [
-                'cara' => '1. Masukkan apple syrup 25 gram, apple juice 80 gram, dan lemon juice 5 gram ke gelas. 2. Tambahkan es batu. 3. Tuangkan air soda 100 gram. 4. Aduk perlahan dan sajikan.',
-                'bahan' => [['Apple Syrup', 25], ['Apple Juice', 80], ['Air Soda', 100], ['Lemon Juice', 5]],
-            ],
-            'Apple Fruittea (L)' => [
-                'cara' => '1. Masukkan apple syrup 35 gram, apple juice 110 gram, dan lemon juice 8 gram ke gelas 22 oz. 2. Tambahkan es batu. 3. Tuangkan air soda 140 gram. 4. Aduk perlahan dan sajikan.',
-                'bahan' => [['Apple Syrup', 35], ['Apple Juice', 110], ['Air Soda', 140], ['Lemon Juice', 8]],
-            ],
-            'Vanilla Milk Signature (R)' => [
-                'cara' => '1. Larutkan vanilla creamer 10 gram dengan sedikit susu. 2. Tambahkan vanilla syrup 25 gram dan simple syrup 10 gram. 3. Tuangkan sisa fresh milk (total 150 gram). 4. Tambahkan es batu dan aduk rata.',
-                'bahan' => [['Fresh Milk', 150], ['Vanilla Syrup', 25], ['Simple Syrup', 10], ['Vanilla Creamer', 10]],
-            ],
-            'Vanilla Milk Signature (L)' => [
-                'cara' => '1. Larutkan vanilla creamer 15 gram dengan sedikit susu. 2. Tambahkan vanilla syrup 35 gram dan simple syrup 15 gram. 3. Tuangkan sisa fresh milk (total 200 gram). 4. Tambahkan es batu dan aduk rata.',
-                'bahan' => [['Fresh Milk', 200], ['Vanilla Syrup', 35], ['Simple Syrup', 15], ['Vanilla Creamer', 15]],
+            'Coldbrew (Iced)' => [
+                'cara' => '1. Tuang 120 gram konsentrat coldbrew ke Cup Iced berisi es batu. 2. Tambahkan 80 gram air dingin, aduk perlahan.',
+                'items' => [['Coldbrew Concentrate', 120], ['Air Mineral', 80], ['Cup Iced', 1]],
             ],
 
-            // 2. COFFEE
-            'Espresso (R)' => [
-                'cara' => 'Ekstrak single shot espresso (30 gram) dan sajikan langsung pada cangkir espresso.',
-                'bahan' => [['Espresso', 30]],
+            // 2. CLASSIC
+            'Black (Hot)' => [
+                'cara' => '1. Ekstrak 30 gram espresso Arabika. 2. Tambahkan 150 gram air panas, sajikan di Cup Hot.',
+                'items' => [['Espresso', 30], ['Air Mineral', 150], ['Cup Hot', 1]],
             ],
-            'Brown Coffee (R)' => [
-                'cara' => 'Campurkan brown sugar syrup 20 gram, es batu, fresh milk 120 gram, lalu tuangkan espresso 30 gram.',
-                'bahan' => [['Espresso', 30], ['Brown Sugar Syrup', 20], ['Fresh Milk', 120]],
+            'Black (Iced)' => [
+                'cara' => '1. Isi Cup Iced dengan es batu dan 150 gram air dingin. 2. Tuang 30 gram espresso di atasnya.',
+                'items' => [['Espresso', 30], ['Air Mineral', 150], ['Cup Iced', 1]],
             ],
-            'Vietnam Drip (R)' => [
-                'cara' => '1. Masukkan susu kental manis 30 gram ke gelas. 2. Seduh kopi bubuk 15 gram menggunakan alat Vietnam drip. 3. Tunggu ekstraksi selesai. 4. Aduk dan tambahkan es jika disajikan dingin.',
-                'bahan' => [['Kopi Bubuk', 15], ['Susu Kental Manis', 30]],
+            'White (Hot)' => [
+                'cara' => '1. Ekstrak 30 gram espresso ke Cup Hot. 2. Steam 150 gram fresh milk hingga 60C lalu tuang membentuk latte art.',
+                'items' => [['Espresso', 30], ['Fresh Milk', 150], ['Cup Hot', 1]],
             ],
-            'Americano (R)' => [
-                'cara' => 'Campurkan air 150 gram dan espresso 30 gram. Untuk iced Americano, gunakan air dingin dan es.',
-                'bahan' => [['Espresso', 30], ['Air Mineral', 150]],
+            'White (Iced)' => [
+                'cara' => '1. Isi Cup Iced dengan es batu. 2. Tuang 150 gram fresh milk lalu tambahkan 30 gram espresso di atasnya.',
+                'items' => [['Espresso', 30], ['Fresh Milk', 150], ['Cup Iced', 1]],
             ],
-            'Americano (L)' => [
-                'cara' => 'Campurkan air 200 gram dan espresso 60 gram. Untuk iced Americano, gunakan air dingin dan es.',
-                'bahan' => [['Espresso', 60], ['Air Mineral', 200]],
+            'Mocha (Hot)' => [
+                'cara' => '1. Larutkan 20 gram bubuk cokelat dengan 30 gram espresso. 2. Tuang 140 gram steamed fresh milk ke Cup Hot.',
+                'items' => [['Espresso', 30], ['Bubuk Cokelat', 20], ['Fresh Milk', 140], ['Cup Hot', 1]],
             ],
-            'Coffee Latte (R)' => [
-                'cara' => 'Tuangkan espresso 30 gram, tambahkan fresh milk 150 gram. Untuk versi panas, steam susu sekitar 55-65 derajat C.',
-                'bahan' => [['Espresso', 30], ['Fresh Milk', 150]],
+            'Mocha (Iced)' => [
+                'cara' => '1. Campur 20 gram bubuk cokelat dengan 30 gram espresso hingga larut. 2. Tuang 140 gram fresh milk dan es batu ke Cup Iced.',
+                'items' => [['Espresso', 30], ['Bubuk Cokelat', 20], ['Fresh Milk', 140], ['Cup Iced', 1]],
             ],
-            'Coffee Latte (L)' => [
-                'cara' => 'Tuangkan espresso 60 gram, tambahkan fresh milk 200 gram. Untuk versi panas, steam susu sekitar 55-65 derajat C.',
-                'bahan' => [['Espresso', 60], ['Fresh Milk', 200]],
+            'Espresso (Hot)' => [
+                'cara' => '1. Ekstrak double shot espresso 36 gram dari biji kopi Arabika pilihan. 2. Sajikan segera di Cup Hot.',
+                'items' => [['Espresso', 36], ['Cup Hot', 1]],
             ],
-            'Vanilla Coffee (R)' => [
-                'cara' => 'Campurkan vanilla syrup 20 gram, fresh milk 130 gram, es batu, lalu tuangkan espresso 30 gram.',
-                'bahan' => [['Espresso', 30], ['Vanilla Syrup', 20], ['Fresh Milk', 130]],
-            ],
-            'Vanilla Coffee (L)' => [
-                'cara' => 'Campurkan vanilla syrup 30 gram, fresh milk 180 gram, es batu, lalu tuangkan espresso 60 gram.',
-                'bahan' => [['Espresso', 60], ['Vanilla Syrup', 30], ['Fresh Milk', 180]],
-            ],
-            'Hazelnut Coffee (R)' => [
-                'cara' => 'Campurkan hazelnut syrup 20 gram, fresh milk 130 gram, es batu, lalu tuangkan espresso 30 gram.',
-                'bahan' => [['Espresso', 30], ['Hazelnut Syrup', 20], ['Fresh Milk', 130]],
-            ],
-            'Hazelnut Coffee (L)' => [
-                'cara' => 'Campurkan hazelnut syrup 30 gram, fresh milk 180 gram, es batu, lalu tuangkan espresso 60 gram.',
-                'bahan' => [['Espresso', 60], ['Hazelnut Syrup', 30], ['Fresh Milk', 180]],
-            ],
-            'Butterscotch Coffee (R)' => [
-                'cara' => 'Campurkan butterscotch syrup 20 gram, fresh milk 130 gram, es batu, lalu tuangkan espresso 30 gram.',
-                'bahan' => [['Espresso', 30], ['Butterscotch Syrup', 20], ['Fresh Milk', 130]],
-            ],
-            'Butterscotch Coffee (L)' => [
-                'cara' => 'Campurkan butterscotch syrup 30 gram, fresh milk 180 gram, es batu, lalu tuangkan espresso 60 gram.',
-                'bahan' => [['Espresso', 60], ['Butterscotch Syrup', 30], ['Fresh Milk', 180]],
-            ],
-            'Oatmilk Coffee (R)' => [
-                'cara' => 'Campurkan espresso 30 gram dengan oat milk 150 gram. Tambahkan es untuk versi dingin.',
-                'bahan' => [['Espresso', 30], ['Oat Milk', 150]],
-            ],
-            'Oatmilk Coffee (L)' => [
-                'cara' => 'Campurkan espresso 60 gram dengan oat milk 200 gram. Tambahkan es untuk versi dingin.',
-                'bahan' => [['Espresso', 60], ['Oat Milk', 200]],
-            ],
-            'Aren Coffee (R)' => [
-                'cara' => 'Campurkan gula aren cair 25 gram, es batu, fresh milk 130 gram, lalu tuangkan espresso 30 gram.',
-                'bahan' => [['Espresso', 30], ['Gula Aren Cair', 25], ['Fresh Milk', 130]],
-            ],
-            'Aren Coffee (L)' => [
-                'cara' => 'Campurkan gula aren cair 35 gram, es batu, fresh milk 180 gram, lalu tuangkan espresso 60 gram.',
-                'bahan' => [['Espresso', 60], ['Gula Aren Cair', 35], ['Fresh Milk', 180]],
-            ],
-            'Caramel Machiato (R)' => [
-                'cara' => 'Campurkan vanilla syrup 20 gram dan fresh milk 130 gram, tambahkan es, tuangkan espresso 30 gram, lalu beri caramel sauce 15 gram.',
-                'bahan' => [['Espresso', 30], ['Vanilla Syrup', 20], ['Fresh Milk', 130], ['Caramel Sauce', 15]],
-            ],
-            'Caramel Machiato (L)' => [
-                'cara' => 'Campurkan vanilla syrup 25 gram dan fresh milk 180 gram, tambahkan es, tuangkan espresso 60 gram, lalu beri caramel sauce 20 gram.',
-                'bahan' => [['Espresso', 60], ['Vanilla Syrup', 25], ['Fresh Milk', 180], ['Caramel Sauce', 20]],
-            ],
-            'Regal Coffee (R)' => [
-                'cara' => 'Campurkan vanilla syrup 15 gram, fresh milk 120 gram, dan espresso 30 gram. Tambahkan es serta biskuit Regal 20 gram yang dihancurkan.',
-                'bahan' => [['Espresso', 30], ['Vanilla Syrup', 15], ['Fresh Milk', 120], ['Biskuit Regal', 20]],
-            ],
-            'Regal Coffee (L)' => [
-                'cara' => 'Campurkan vanilla syrup 20 gram, fresh milk 170 gram, dan espresso 60 gram. Tambahkan es serta biskuit Regal 30 gram yang dihancurkan.',
-                'bahan' => [['Espresso', 60], ['Vanilla Syrup', 20], ['Fresh Milk', 170], ['Biskuit Regal', 30]],
-            ],
-            'Mochaccino (R)' => [
-                'cara' => 'Larutkan bubuk cokelat 20 gram dengan sedikit air hangat, campurkan espresso 30 gram dan fresh milk 130 gram.',
-                'bahan' => [['Espresso', 30], ['Bubuk Cokelat', 20], ['Fresh Milk', 130]],
-            ],
-            'Mochaccino (L)' => [
-                'cara' => 'Larutkan bubuk cokelat 25 gram dengan sedikit air hangat, campurkan espresso 60 gram dan fresh milk 180 gram.',
-                'bahan' => [['Espresso', 60], ['Bubuk Cokelat', 25], ['Fresh Milk', 180]],
+            'Additional Milk : Oatside Milk' => [
+                'cara' => 'Ganti susu fresh milk pada minuman pesanan dengan 150 gram Oatside Milk.',
+                'items' => [['Oatside Milk', 150]],
             ],
 
-            // 3. NON COFFEE
-            'Dark Chocolate (R)' => [
-                'cara' => 'Larutkan bubuk dark chocolate 25 gram dengan 30-40 gram air hangat, lalu campurkan fresh milk 150 gram dan es batu.',
-                'bahan' => [['Bubuk Dark Chocolate', 25], ['Fresh Milk', 150]],
+            // 3. COFFEE MILK
+            'Mr. Brown (Iced)' => [
+                'cara' => '1. Masukkan 25 gram gula aren cair dan 10 gram creamer. 2. Tambahkan es batu, 130 gram fresh milk, dan 30 gram espresso.',
+                'items' => [['Espresso', 30], ['Gula Aren Cair', 25], ['Creamer', 10], ['Fresh Milk', 130], ['Cup Iced', 1]],
             ],
-            'Dark Chocolate (L)' => [
-                'cara' => 'Larutkan bubuk dark chocolate 35 gram dengan 30-40 gram air hangat, lalu campurkan fresh milk 200 gram dan es batu.',
-                'bahan' => [['Bubuk Dark Chocolate', 35], ['Fresh Milk', 200]],
+            'Creamy Lush (Iced)' => [
+                'cara' => '1. Campur 20 gram susu kental manis, 10 gram vanilla syrup, dan 130 gram fresh milk. 2. Tambahkan es batu dan 30 gram espresso.',
+                'items' => [['Espresso', 30], ['Susu Kental Manis', 20], ['Vanilla Syrup', 10], ['Fresh Milk', 130], ['Cup Iced', 1]],
             ],
-            'Red Velvet (R)' => [
-                'cara' => 'Larutkan red velvet powder 25 gram dengan 30-40 gram air hangat, lalu campurkan fresh milk 150 gram dan es batu.',
-                'bahan' => [['Red Velvet Powder', 25], ['Fresh Milk', 150]],
+            'Mt. Alpen (Iced)' => [
+                'cara' => '1. Campur 20 gram caramel sauce, 10 gram creamer, dan 130 gram fresh milk. 2. Tambahkan es batu dan 30 gram espresso.',
+                'items' => [['Espresso', 30], ['Caramel Sauce', 20], ['Creamer', 10], ['Fresh Milk', 130], ['Cup Iced', 1]],
             ],
-            'Red Velvet (L)' => [
-                'cara' => 'Larutkan red velvet powder 35 gram dengan 30-40 gram air hangat, lalu campurkan fresh milk 200 gram dan es batu.',
-                'bahan' => [['Red Velvet Powder', 35], ['Fresh Milk', 200]],
+            'Lovely Almond (Iced)' => [
+                'cara' => '1. Masukkan 20 gram almond syrup dan 130 gram fresh milk ke Cup Iced berisi es batu. 2. Tuang 30 gram espresso.',
+                'items' => [['Espresso', 30], ['Almond Syrup', 20], ['Fresh Milk', 130], ['Cup Iced', 1]],
             ],
-            'Taro (R)' => [
-                'cara' => 'Larutkan taro powder 25 gram dengan 30-40 gram air hangat, lalu campurkan fresh milk 150 gram dan es batu.',
-                'bahan' => [['Taro Powder', 25], ['Fresh Milk', 150]],
+            'Love Haze Love (Iced)' => [
+                'cara' => '1. Masukkan 20 gram hazelnut syrup dan 130 gram fresh milk ke Cup Iced berisi es batu. 2. Tuang 30 gram espresso.',
+                'items' => [['Espresso', 30], ['Hazelnut Syrup', 20], ['Fresh Milk', 130], ['Cup Iced', 1]],
             ],
-            'Taro (L)' => [
-                'cara' => 'Larutkan taro powder 35 gram dengan 30-40 gram air hangat, lalu campurkan fresh milk 200 gram dan es batu.',
-                'bahan' => [['Taro Powder', 35], ['Fresh Milk', 200]],
+            'Cream Cheese Coffee (Iced)' => [
+                'cara' => '1. Campur 15 gram gula aren, 120 gram fresh milk, es batu, dan 30 gram espresso. 2. Beri topping 30 gram cream cheese foam.',
+                'items' => [['Espresso', 30], ['Gula Aren Cair', 15], ['Fresh Milk', 120], ['Cream Cheese Foam', 30], ['Cup Iced', 1]],
             ],
-            'Thai Tea (R)' => [
-                'cara' => 'Campurkan teh Thai pekat 100 gram dengan susu kental manis 30 gram, tambahkan es batu, lalu tuang fresh milk 50 gram.',
-                'bahan' => [['Teh Thai Pekat', 100], ['Susu Kental Manis', 30], ['Fresh Milk', 50]],
-            ],
-            'Thai Tea (L)' => [
-                'cara' => 'Campurkan teh Thai pekat 130 gram dengan susu kental manis 40 gram, tambahkan es batu, lalu tuang fresh milk 70 gram.',
-                'bahan' => [['Teh Thai Pekat', 130], ['Susu Kental Manis', 40], ['Fresh Milk', 70]],
-            ],
-            'Lemon Tea (R)' => [
-                'cara' => 'Campurkan teh 120 gram, lemon syrup 20 gram, dan simple syrup 15 gram. Tambahkan es batu dan aduk rata.',
-                'bahan' => [['Teh Seduh', 120], ['Lemon Syrup', 20], ['Simple Syrup', 15]],
-            ],
-            'Lemon Tea (L)' => [
-                'cara' => 'Campurkan teh 170 gram, lemon syrup 25 gram, dan simple syrup 20 gram. Tambahkan es batu dan aduk rata.',
-                'bahan' => [['Teh Seduh', 170], ['Lemon Syrup', 25], ['Simple Syrup', 20]],
-            ],
-            'Lychee Tea (R)' => [
-                'cara' => 'Campurkan teh 120 gram dan lychee syrup 20 gram, tambahkan es batu dan buah leci 30 gram (2 buah).',
-                'bahan' => [['Teh Seduh', 120], ['Lychee Syrup', 20], ['Buah Leci', 30]],
-            ],
-            'Lychee Tea (L)' => [
-                'cara' => 'Campurkan teh 170 gram dan lychee syrup 30 gram, tambahkan es batu dan buah leci 45 gram (3 buah).',
-                'bahan' => [['Teh Seduh', 170], ['Lychee Syrup', 30], ['Buah Leci', 45]],
-            ],
-            'Matcha Latte (R)' => [
-                'cara' => 'Larutkan matcha powder 20 gram dengan sedikit air hangat sampai tidak menggumpal, kemudian campurkan fresh milk 150 gram.',
-                'bahan' => [['Matcha Powder', 20], ['Fresh Milk', 150]],
-            ],
-            'Matcha Latte (L)' => [
-                'cara' => 'Larutkan matcha powder 25 gram dengan sedikit air hangat sampai tidak menggumpal, kemudian campurkan fresh milk 200 gram.',
-                'bahan' => [['Matcha Powder', 25], ['Fresh Milk', 200]],
-            ],
-            'Milky Regal Signature (R)' => [
-                'cara' => 'Campurkan fresh milk 150 gram dan vanilla syrup 15 gram. Tambahkan biskuit Regal 20 gram yang dihancurkan dan es batu.',
-                'bahan' => [['Biskuit Regal', 20], ['Fresh Milk', 150], ['Vanilla Syrup', 15]],
-            ],
-            'Milky Regal Signature (L)' => [
-                'cara' => 'Campurkan fresh milk 200 gram dan vanilla syrup 20 gram. Tambahkan biskuit Regal 30 gram yang dihancurkan dan es batu.',
-                'bahan' => [['Biskuit Regal', 30], ['Fresh Milk', 200], ['Vanilla Syrup', 20]],
+            'Caramel Macchiato (Iced)' => [
+                'cara' => '1. Tuang 15 gram vanilla syrup, es batu, dan 130 gram fresh milk. 2. Tuang 30 gram espresso lalu drizzle 15 gram caramel sauce.',
+                'items' => [['Espresso', 30], ['Vanilla Syrup', 15], ['Fresh Milk', 130], ['Caramel Sauce', 15], ['Cup Iced', 1]],
             ],
 
-            // 4. MOCKTAIL
-            'Yellow Squash (R)' => [
-                'cara' => '1. Masukkan yellow squash syrup 25 gram, lemon juice 5 gram, dan simple syrup 10 gram. 2. Tambahkan es batu. 3. Tuangkan air soda 150 gram. 4. Aduk ringan dan beri garnish irisan lemon.',
-                'bahan' => [['Yellow Squash Syrup', 25], ['Lemon Juice', 5], ['Simple Syrup', 10], ['Air Soda', 150]],
+            // 4. NON COFFEE
+            'Red Velvet (Hot)' => [
+                'cara' => '1. Larutkan 25 gram red velvet powder dengan sedikit air hangat. 2. Tuang 150 gram steamed fresh milk ke Cup Hot.',
+                'items' => [['Red Velvet Powder', 25], ['Fresh Milk', 150], ['Cup Hot', 1]],
             ],
-            'Yellow Squash (L)' => [
-                'cara' => '1. Masukkan yellow squash syrup 35 gram, lemon juice 8 gram, dan simple syrup 15 gram ke gelas 22 oz. 2. Tambahkan es batu. 3. Tuangkan air soda 200 gram. 4. Aduk ringan dan beri garnish irisan lemon.',
-                'bahan' => [['Yellow Squash Syrup', 35], ['Lemon Juice', 8], ['Simple Syrup', 15], ['Air Soda', 200]],
+            'Red Velvet (Iced)' => [
+                'cara' => '1. Larutkan 25 gram red velvet powder dengan 30 gram air hangat. 2. Tuang ke Cup Iced berisi es batu dan 150 gram fresh milk.',
+                'items' => [['Red Velvet Powder', 25], ['Fresh Milk', 150], ['Cup Iced', 1]],
             ],
-            'Strawberry Squash (R)' => [
-                'cara' => '1. Masukkan strawberry syrup 25 gram, lemon juice 5 gram, dan simple syrup 10 gram. 2. Tambahkan es batu. 3. Tuangkan air soda 150 gram. 4. Aduk ringan dan beri garnish strawberry.',
-                'bahan' => [['Strawberry Syrup', 25], ['Lemon Juice', 5], ['Simple Syrup', 10], ['Air Soda', 150]],
+            'Red Velvet (Blend)' => [
+                'cara' => '1. Blender 30 gram red velvet powder, 140 gram fresh milk, 15 gram simple syrup, dan es batu hingga halus. 2. Sajikan dengan 20 gram whipped cream.',
+                'items' => [['Red Velvet Powder', 30], ['Fresh Milk', 140], ['Simple Syrup', 15], ['Whipped Cream', 20], ['Cup Iced', 1]],
             ],
-            'Strawberry Squash (L)' => [
-                'cara' => '1. Masukkan strawberry syrup 35 gram, lemon juice 8 gram, dan simple syrup 15 gram ke gelas 22 oz. 2. Tambahkan es batu. 3. Tuangkan air soda 200 gram. 4. Aduk ringan dan beri garnish strawberry.',
-                'bahan' => [['Strawberry Syrup', 35], ['Lemon Juice', 8], ['Simple Syrup', 15], ['Air Soda', 200]],
+            'Taro (Hot)' => [
+                'cara' => '1. Larutkan 25 gram taro powder dengan sedikit air hangat. 2. Tuang 150 gram steamed fresh milk ke Cup Hot.',
+                'items' => [['Taro Powder', 25], ['Fresh Milk', 150], ['Cup Hot', 1]],
             ],
-            'Blue Squash (R)' => [
-                'cara' => '1. Masukkan blue syrup 25 gram, lemon juice 5 gram, dan simple syrup 10 gram. 2. Tambahkan es batu. 3. Tuangkan air soda 150 gram. 4. Aduk ringan dan beri garnish irisan lemon.',
-                'bahan' => [['Blue Syrup', 25], ['Lemon Juice', 5], ['Simple Syrup', 10], ['Air Soda', 150]],
+            'Taro (Iced)' => [
+                'cara' => '1. Larutkan 25 gram taro powder dengan 30 gram air hangat. 2. Tuang ke Cup Iced berisi es batu dan 150 gram fresh milk.',
+                'items' => [['Taro Powder', 25], ['Fresh Milk', 150], ['Cup Iced', 1]],
             ],
-            'Blue Squash (L)' => [
-                'cara' => '1. Masukkan blue syrup 35 gram, lemon juice 8 gram, dan simple syrup 15 gram ke gelas 22 oz. 2. Tambahkan es batu. 3. Tuangkan air soda 200 gram. 4. Aduk ringan dan beri garnish irisan lemon.',
-                'bahan' => [['Blue Syrup', 35], ['Lemon Juice', 8], ['Simple Syrup', 15], ['Air Soda', 200]],
-            ],
-            'Lychee Squash (R)' => [
-                'cara' => '1. Masukkan lychee syrup 25 gram, lemon juice 5 gram, dan simple syrup 10 gram. 2. Tambahkan es batu. 3. Tuangkan air soda 150 gram. 4. Aduk ringan dan beri garnish buah leci 15 gram (1 buah).',
-                'bahan' => [['Lychee Syrup', 25], ['Lemon Juice', 5], ['Simple Syrup', 10], ['Air Soda', 150], ['Buah Leci', 15]],
-            ],
-            'Lychee Squash (L)' => [
-                'cara' => '1. Masukkan lychee syrup 35 gram, lemon juice 8 gram, dan simple syrup 15 gram ke gelas 22 oz. 2. Tambahkan es batu. 3. Tuangkan air soda 200 gram. 4. Aduk ringan dan beri garnish buah leci 30 gram (2 buah).',
-                'bahan' => [['Lychee Syrup', 35], ['Lemon Juice', 8], ['Simple Syrup', 15], ['Air Soda', 200], ['Buah Leci', 30]],
+            'Taro (Blend)' => [
+                'cara' => '1. Blender 30 gram taro powder, 140 gram fresh milk, 15 gram simple syrup, dan es batu hingga halus. 2. Beri topping 20 gram whipped cream.',
+                'items' => [['Taro Powder', 30], ['Fresh Milk', 140], ['Simple Syrup', 15], ['Whipped Cream', 20], ['Cup Iced', 1]],
             ],
 
-            // 5. SPECIAL SIZE
-            'Mur Coffee 300ml' => [
-                'cara' => '1. Larutkan creamer 10 gram dengan sedikit susu. 2. Campurkan gula aren 25 gram. 3. Tambahkan sisa fresh milk (180 gram) dan espresso 30 gram. 4. Aduk rata lalu masukkan ke botol 300 ml.',
-                'bahan' => [['Espresso', 30], ['Gula Aren Cair', 25], ['Fresh Milk', 180], ['Creamer', 10]],
+            // 5. CHOCO VARIATIONS
+            'Choco (Hot)' => [
+                'cara' => '1. Larutkan 25 gram bubuk cokelat dengan air hangat. 2. Tuang 150 gram steamed fresh milk ke Cup Hot.',
+                'items' => [['Bubuk Cokelat', 25], ['Fresh Milk', 150], ['Cup Hot', 1]],
             ],
-            'Mur Coffee 1000ml' => [
-                'cara' => '1. Larutkan creamer 35 gram dengan sebagian susu. 2. Campurkan gula aren 85 gram. 3. Tambahkan sisa fresh milk (650 gram) dan espresso 120 gram. 4. Aduk homogen lalu tuangkan ke botol 1 liter.',
-                'bahan' => [['Espresso', 120], ['Gula Aren Cair', 85], ['Fresh Milk', 650], ['Creamer', 35]],
+            'Choco (Iced)' => [
+                'cara' => '1. Larutkan 25 gram bubuk cokelat dengan 30 gram air hangat. 2. Tuang ke Cup Iced berisi es batu dan 150 gram fresh milk.',
+                'items' => [['Bubuk Cokelat', 25], ['Fresh Milk', 150], ['Cup Iced', 1]],
             ],
-
-            // 6. ADD ON
-            'Extrashot Coffee' => [
-                'cara' => 'Tambahkan 1 shot espresso (30 gram) sesuai standar ekstraksi mesin.',
-                'bahan' => [['Espresso', 30]],
+            'Choco (Blend)' => [
+                'cara' => '1. Blender 30 gram bubuk cokelat, 140 gram fresh milk, 15 gram simple syrup, dan es batu. 2. Beri topping 20 gram whipped cream.',
+                'items' => [['Bubuk Cokelat', 30], ['Fresh Milk', 140], ['Simple Syrup', 15], ['Whipped Cream', 20], ['Cup Iced', 1]],
             ],
-            'Freshmilk to Oatmilk' => [
-                'cara' => 'Ganti seluruh takaran fresh milk pada resep minuman dengan oat milk berberat sama (150 gram), lalu aduk rata.',
-                'bahan' => [['Oat Milk', 150]],
+            'Black Pink (Iced)' => [
+                'cara' => '1. Tuang 25 gram strawberry syrup dan es batu ke Cup Iced. 2. Tambahkan 130 gram fresh milk lalu tuang larutan 20 gram bubuk cokelat di atasnya.',
+                'items' => [['Bubuk Cokelat', 20], ['Strawberry Syrup', 25], ['Fresh Milk', 130], ['Cup Iced', 1]],
             ],
-
-            // 7. FOOD (dikonversi ke gram)
-            'Ramen Nori' => [
-                'cara' => '1. Tumis bawang putih 10 gram sampai harum. 2. Tambahkan air 400 gram, kaldu ayam 5 gram, kecap asin 15 gram, minyak wijen 5 gram, dan saus tiram 5 gram. 3. Didihkan kuah. 4. Masak mi ramen 100 gram sampai matang. 5. Sajikan dengan telur 55 gram dan nori 3 gram.',
-                'bahan' => [['Mi Ramen', 100], ['Air Mineral', 400], ['Kaldu Ayam', 5], ['Bawang Putih', 10], ['Kecap Asin', 15], ['Minyak Wijen', 5], ['Saus Tiram', 5], ['Nori', 3], ['Telur', 55]],
+            'Kranky (Iced)' => [
+                'cara' => '1. Larutkan 25 gram bubuk cokelat dan 15 gram hazelnut syrup. 2. Tuang ke Cup Iced bersama 140 gram fresh milk dan taburi 20 gram biskuit crumble.',
+                'items' => [['Bubuk Cokelat', 25], ['Hazelnut Syrup', 15], ['Fresh Milk', 140], ['Biskuit Crumble', 20], ['Cup Iced', 1]],
             ],
-            'Nasi Ayam Bumbu Lengkuas' => [
-                'cara' => '1. Haluskan bawang merah 32 gram, bawang putih 10 gram, ketumbar 2.5 gram, dan kunyit 5 gram. 2. Tumis bersama lengkuas 30 gram, daun salam 1 gram, dan serai 15 gram. 3. Ungkep ayam 120 gram hingga empuk. 4. Goreng kecokelatan dan sajikan dengan nasi putih 150 gram.',
-                'bahan' => [['Nasi Putih', 150], ['Ayam', 120], ['Lengkuas Parut', 30], ['Bawang Putih', 10], ['Bawang Merah', 32], ['Ketumbar', 2.5], ['Kunyit', 5], ['Daun Salam', 1], ['Serai', 15]],
-            ],
-            'Nasi Ayam Rica - Rica' => [
-                'cara' => '1. Goreng ayam 120 gram sampai matang. 2. Haluskan cabai merah 50 gram, cabai rawit 15 gram, bawang merah 40 gram, bawang putih 10 gram, tomat 30 gram, dan jahe 10 gram. 3. Tumis bumbu bersama serai 15 gram dan daun jeruk 2 gram. 4. Aduk ayam hingga meresap, sajikan dengan nasi putih 150 gram.',
-                'bahan' => [['Nasi Putih', 150], ['Ayam', 120], ['Cabai Merah', 50], ['Cabai Rawit', 15], ['Bawang Merah', 40], ['Bawang Putih', 10], ['Tomat', 30], ['Jahe', 10], ['Serai', 15], ['Daun Jeruk', 2]],
-            ],
-            'Nasi Ayam Bacem' => [
-                'cara' => '1. Haluskan bawang merah 32 gram, bawang putih 10 gram, dan ketumbar 2.5 gram. 2. Ungkep ayam 120 gram bersama bumbu, air kelapa 200 gram, gula merah 25 gram, kecap manis 30 gram, lengkuas 10 gram, dan daun salam 2 gram hingga menyusut. 3. Goreng sebentar dan sajikan dengan nasi putih 150 gram.',
-                'bahan' => [['Nasi Putih', 150], ['Ayam', 120], ['Air Kelapa', 200], ['Gula Merah', 25], ['Kecap Manis', 30], ['Bawang Merah', 32], ['Bawang Putih', 10], ['Ketumbar', 2.5], ['Lengkuas Parut', 10], ['Daun Salam', 2]],
-            ],
-            'Nasi Cumi Sambal Ijo' => [
-                'cara' => '1. Lumuri cumi 120 gram dengan jeruk nipis 20 gram selama 5 menit lalu bilas. 2. Rebus/tumis cabai hijau besar 80 gram, cabai rawit hijau 15 gram, bawang merah 40 gram, bawang putih 10 gram, dan tomat hijau 30 gram lalu ulek kasar. 3. Tumis sambal, masukkan cumi, masak singkat, sajikan dengan nasi putih 150 gram.',
-                'bahan' => [['Nasi Putih', 150], ['Cumi Bersih', 120], ['Cabai Hijau Besar', 80], ['Cabai Rawit Hijau', 15], ['Bawang Merah', 40], ['Bawang Putih', 10], ['Tomat Hijau', 30], ['Jeruk Nipis', 20]],
+            'Secret Love (Iced)' => [
+                'cara' => '1. Larutkan 25 gram bubuk cokelat dengan 15 gram berry syrup. 2. Tuang 130 gram fresh milk, es batu, dan topping 25 gram cream cheese foam.',
+                'items' => [['Bubuk Cokelat', 25], ['Berry Syrup', 15], ['Fresh Milk', 130], ['Cream Cheese Foam', 25], ['Cup Iced', 1]],
             ],
 
-            // 8. SNACKS (dikonversi ke gram)
-            'Salad MUR' => [
-                'cara' => '1. Cuci dan potong selada 40 gram, wortel 20 gram, timun 30 gram, tomat 30 gram, jagung manis 20 gram. 2. Campurkan mayonnaise 30 gram, susu kental manis 10 gram, dan lemon juice 5 gram. 3. Tata sayuran, tuang dressing, dan taburkan keju.',
-                'bahan' => [['Selada', 40], ['Wortel', 20], ['Timun', 30], ['Tomat', 30], ['Jagung Manis', 20], ['Mayonnaise', 30], ['Susu Kental Manis', 10], ['Lemon Juice', 5]],
+            // 6. MATCHA VARIATIONS
+            'Matcha (Hot)' => [
+                'cara' => '1. Kocok 20 gram matcha powder dengan 30 gram air hangat hingga halus. 2. Tuang 150 gram steamed fresh milk ke Cup Hot.',
+                'items' => [['Matcha Powder', 20], ['Fresh Milk', 150], ['Cup Hot', 1]],
             ],
-            'Kentang Goreng' => [
-                'cara' => '1. Panaskan minyak. 2. Goreng kentang frozen 150 gram sampai keemasan. 3. Tiriskan lalu tambahkan garam dan bubuk seasoning 2.5 gram.',
-                'bahan' => [['Kentang Frozen', 150], ['Bubuk Seasoning', 2.5]],
+            'Matcha (Iced)' => [
+                'cara' => '1. Larutkan 20 gram matcha powder dengan 30 gram air hangat. 2. Tuang ke Cup Iced berisi es batu dan 150 gram fresh milk.',
+                'items' => [['Matcha Powder', 20], ['Fresh Milk', 150], ['Cup Iced', 1]],
             ],
-            'Pisang Kuantan' => [
-                'cara' => '1. Campurkan tepung terigu 50 gram, tepung beras 25 gram, gula pasir 10 gram, garam, vanili, dan air 70 gram hingga kental. 2. Potong pisang kepok 160 gram (2 buah) dan celupkan ke adonan. 3. Goreng sampai renyah dan kecokelatan.',
-                'bahan' => [['Pisang Kepok', 160], ['Tepung Terigu', 50], ['Tepung Beras', 25], ['Gula Pasir', 10], ['Air Mineral', 70]],
+            'Matcha (Blend)' => [
+                'cara' => '1. Blender 25 gram matcha powder, 140 gram fresh milk, 15 gram simple syrup, dan es batu. 2. Beri topping 20 gram whipped cream.',
+                'items' => [['Matcha Powder', 25], ['Fresh Milk', 140], ['Simple Syrup', 15], ['Whipped Cream', 20], ['Cup Iced', 1]],
             ],
-            'Nugget' => [
-                'cara' => '1. Panaskan minyak. 2. Goreng nugget ayam frozen 100 gram (5 buah) hingga matang sempurna. 3. Tiriskan dan sajikan dengan saus sambal 20 gram dan mayonnaise 15 gram.',
-                'bahan' => [['Nugget Ayam Frozen', 100], ['Saus Sambal', 20], ['Mayonnaise', 15]],
+            'Matcha Summer (Iced)' => [
+                'cara' => '1. Tuang 25 gram mango syrup dan 120 gram air mineral ke Cup Iced berisi es batu. 2. Tuang larutan 15 gram matcha powder di atasnya.',
+                'items' => [['Matcha Powder', 15], ['Mango Syrup', 25], ['Air Mineral', 120], ['Cup Iced', 1]],
             ],
-            'Sosis' => [
-                'cara' => '1. Kerat permukaan sosis 105 gram (3 buah). 2. Goreng sampai matang merata. 3. Tiriskan dan sajikan bersama saus sambal 15 gram dan mayonnaise 15 gram.',
-                'bahan' => [['Sosis', 105], ['Saus Sambal', 15], ['Mayonnaise', 15]],
+            'Matcha Bloom (Iced)' => [
+                'cara' => '1. Tuang 25 gram strawberry syrup dan 130 gram fresh milk ke Cup Iced berisi es batu. 2. Tuang larutan 18 gram matcha powder berlapis di atasnya.',
+                'items' => [['Matcha Powder', 18], ['Strawberry Syrup', 25], ['Fresh Milk', 130], ['Cup Iced', 1]],
+            ],
+            'Matcha Espresso (Iced)' => [
+                'cara' => '1. Larutkan 18 gram matcha powder dengan 130 gram fresh milk dan es batu di Cup Iced. 2. Tuang 30 gram espresso di lapisan atas.',
+                'items' => [['Matcha Powder', 18], ['Espresso', 30], ['Fresh Milk', 130], ['Cup Iced', 1]],
+            ],
+
+            // 7. REFRESHMENT DRINKS
+            'Lemon Tea (Hot)' => [
+                'cara' => '1. Seduh 150 gram teh panas. 2. Campur 20 gram lemon syrup dan 10 gram simple syrup, sajikan di Cup Hot.',
+                'items' => [['Teh Seduh', 150], ['Lemon Syrup', 20], ['Simple Syrup', 10], ['Cup Hot', 1]],
+            ],
+            'Lemon Tea (Iced)' => [
+                'cara' => '1. Tuang 140 gram teh seduh dingin, 20 gram lemon syrup, dan 15 gram simple syrup ke Cup Iced berisi es batu.',
+                'items' => [['Teh Seduh', 140], ['Lemon Syrup', 20], ['Simple Syrup', 15], ['Cup Iced', 1]],
+            ],
+            'Lychee Tea (Iced)' => [
+                'cara' => '1. Tuang 140 gram teh seduh dingin dan 25 gram lychee syrup ke Cup Iced berisi es batu. 2. Tambahkan 20 gram buah leci.',
+                'items' => [['Teh Seduh', 140], ['Lychee Syrup', 25], ['Buah Leci', 20], ['Cup Iced', 1]],
+            ],
+            'Happy Berry (Iced)' => [
+                'cara' => '1. Masukkan 25 gram berry syrup, 10 gram lemon juice, dan es batu. 2. Tuang 150 gram air soda perlahan, aduk ringan.',
+                'items' => [['Berry Syrup', 25], ['Lemon Juice', 10], ['Air Soda', 150], ['Cup Iced', 1]],
+            ],
+            'Peach Mango Soda (Iced)' => [
+                'cara' => '1. Masukkan 15 gram peach syrup, 15 gram mango syrup, 5 gram lemon juice, dan es batu. 2. Tuang 150 gram air soda perlahan.',
+                'items' => [['Peach Syrup', 15], ['Mango Syrup', 15], ['Lemon Juice', 5], ['Air Soda', 150], ['Cup Iced', 1]],
+            ],
+            'Americano On Fire (Iced)' => [
+                'cara' => '1. Tuang 80 gram orange juice dan 80 gram air soda ke Cup Iced berisi es batu. 2. Tuang 30 gram espresso di lapisan atas.',
+                'items' => [['Espresso', 30], ['Orange Juice', 80], ['Air Soda', 80], ['Cup Iced', 1]],
+            ],
+            'Summer Boost (Iced)' => [
+                'cara' => '1. Campur 80 gram orange juice, 15 gram peach syrup, 5 gram lemon juice, dan es batu. 2. Tuang 90 gram air soda.',
+                'items' => [['Orange Juice', 80], ['Peach Syrup', 15], ['Lemon Juice', 5], ['Air Soda', 90], ['Cup Iced', 1]],
+            ],
+            'Bitter Love (Iced)' => [
+                'cara' => '1. Tuang 20 gram berry syrup, 10 gram lemon juice, dan 120 gram air soda ke Cup Iced berisi es batu. 2. Tuang 30 gram espresso di atasnya.',
+                'items' => [['Espresso', 30], ['Berry Syrup', 20], ['Lemon Juice', 10], ['Air Soda', 120], ['Cup Iced', 1]],
+            ],
+
+            // 8. MAIN COURSE
+            'Nasi Kebuli Daging' => [
+                'cara' => '1. Panaskan 180 gram nasi kebuli rempah. 2. Sajikan bersama 120 gram daging sapi kebuli empuk dan acar/sambal.',
+                'items' => [['Nasi Kebuli', 180], ['Daging Sapi Kebuli', 120]],
+            ],
+            'Nasi Kebuli Ayam' => [
+                'cara' => '1. Panaskan 180 gram nasi kebuli rempah. 2. Sajikan bersama 130 gram ayam kebuli bumbu kapulaga dan kayu manis.',
+                'items' => [['Nasi Kebuli', 180], ['Ayam Kebuli', 130]],
+            ],
+            'Chicken Sambal Matah' => [
+                'cara' => '1. Balur 120 gram ayam fillet dengan 30 gram tepung crispy lalu goreng renyah. 2. Sajikan di atas 160 gram nasi putih dengan 50 gram telur dan 40 gram sambal matah.',
+                'items' => [['Nasi Putih', 160], ['Ayam Fillet', 120], ['Tepung Crispy', 30], ['Telur', 50], ['Sambal Matah', 40]],
+            ],
+            'Chicken Salted Egg' => [
+                'cara' => '1. Goreng crispy 120 gram ayam fillet dengan 30 gram tepung crispy. 2. Siram 45 gram saus salted egg creamy, sajikan bersama 160 gram nasi putih dan 50 gram telur.',
+                'items' => [['Nasi Putih', 160], ['Ayam Fillet', 120], ['Tepung Crispy', 30], ['Telur', 50], ['Saus Salted Egg', 45]],
+            ],
+            'Chicken Teriyaki' => [
+                'cara' => '1. Goreng 120 gram ayam fillet crispy, tumis sebentar dengan 40 gram saus teriyaki. 2. Sajikan dengan 160 gram nasi putih dan 50 gram telur.',
+                'items' => [['Nasi Putih', 160], ['Ayam Fillet', 120], ['Tepung Crispy', 25], ['Telur', 50], ['Saus Teriyaki', 40]],
+            ],
+            'Beef Teriyaki' => [
+                'cara' => '1. Tumis 120 gram daging sapi slice dengan 45 gram saus teriyaki hingga meresap. 2. Sajikan bersama 160 gram nasi putih dan 50 gram telur.',
+                'items' => [['Nasi Putih', 160], ['Daging Sapi Slice', 120], ['Telur', 50], ['Saus Teriyaki', 45]],
+            ],
+            'Chicken Black Pepper' => [
+                'cara' => '1. Tumis 120 gram ayam fillet dengan 45 gram saus black pepper hingga harum. 2. Sajikan hangat bersama 160 gram nasi putih.',
+                'items' => [['Nasi Putih', 160], ['Ayam Fillet', 120], ['Saus Black Pepper', 45]],
+            ],
+            'Beef Black Pepper' => [
+                'cara' => '1. Tumis 120 gram daging sapi slice dengan 45 gram saus black pepper hingga matang. 2. Sajikan hangat bersama 160 gram nasi putih.',
+                'items' => [['Nasi Putih', 160], ['Daging Sapi Slice', 120], ['Saus Black Pepper', 45]],
+            ],
+            'Chicken Katsu' => [
+                'cara' => '1. Balur 120 gram ayam fillet dengan 30 gram tepung panir lalu goreng keemasan. 2. Sajikan dengan 160 gram nasi putih, 100 gram saus kari Jepang, 50 gram wortel & kentang, dan 50 gram scrambled egg.',
+                'items' => [['Nasi Putih', 160], ['Ayam Fillet', 120], ['Tepung Panir', 30], ['Saus Kari Jepang', 100], ['Wortel & Kentang', 50], ['Telur', 50]],
+            ],
+            'Sweet and Sour Chicken' => [
+                'cara' => '1. Goreng crispy 120 gram ayam fillet dengan 25 gram tepung crispy. 2. Aduk cepat bersama 45 gram saus asam manis, sajikan dengan 160 gram nasi putih.',
+                'items' => [['Nasi Putih', 160], ['Ayam Fillet', 120], ['Tepung Crispy', 25], ['Saus Asam Manis', 45]],
+            ],
+            'Chili Oil Noodles' => [
+                'cara' => '1. Rebus 120 gram mi telur hingga kenyal. 2. Aduk rata dengan 25 gram chili oil homemade dan 15 gram kecap asin & wijen.',
+                'items' => [['Mi Telur', 120], ['Chili Oil', 25], ['Kecap Asin & Wijen', 15]],
+            ],
+            'Beef Burger' => [
+                'cara' => '1. Panggang 120 gram beef patty, 80 gram roti burger, dan 50 gram telur mata sapi. 2. Susun bersama 20 gram keju slice dan 30 gram saus black pepper, sajikan dengan 80 gram kentang goreng.',
+                'items' => [['Beef Patty', 120], ['Roti Burger', 80], ['Telur', 50], ['Keju Slice', 20], ['Saus Black Pepper', 30], ['Kentang Frozen', 80]],
+            ],
+
+            // 9. SNACKS
+            'Premium Mix Platters' => [
+                'cara' => '1. Goreng 100 gram kentang, 100 gram chicken wings, 60 gram nugget, dan 60 gram sosis hingga matang keemasan. 2. Sajikan dengan 25 gram saus sambal dan 25 gram mayonnaise.',
+                'items' => [['Kentang Frozen', 100], ['Chicken Wings Frozen', 100], ['Nugget Ayam Frozen', 60], ['Sosis', 60], ['Saus Sambal', 25], ['Mayonnaise', 25]],
+            ],
+            'Chicken Wings' => [
+                'cara' => '1. Goreng 180 gram chicken wings hingga matang renyah. 2. Sajikan hangat dengan 25 gram saus sambal.',
+                'items' => [['Chicken Wings Frozen', 180], ['Saus Sambal', 25]],
+            ],
+            'French Fries' => [
+                'cara' => '1. Goreng 150 gram kentang frozen hingga keemasan. 2. Tiriskan dan sajikan bersama 20 gram saus sambal dan 15 gram mayonnaise.',
+                'items' => [['Kentang Frozen', 150], ['Saus Sambal', 20], ['Mayonnaise', 15]],
             ],
             'Mix Platter' => [
-                'cara' => '1. Goreng kentang 75 gram, nugget 60 gram (3 buah), sosis 70 gram (2 buah), dan onion ring 60 gram (3 buah) secara terpisah. 2. Tiriskan dan tata dalam satu piring. 3. Sajikan bersama saus sambal 20 gram dan mayonnaise 20 gram.',
-                'bahan' => [['Kentang Frozen', 75], ['Nugget Ayam Frozen', 60], ['Sosis', 70], ['Onion Ring', 60], ['Saus Sambal', 20], ['Mayonnaise', 20]],
+                'cara' => '1. Goreng 80 gram kentang, 60 gram nugget, dan 50 gram sosis hingga matang. 2. Tata di piring saji bersama 20 gram saus sambal dan 20 gram mayonnaise.',
+                'items' => [['Kentang Frozen', 80], ['Nugget Ayam Frozen', 60], ['Sosis', 50], ['Saus Sambal', 20], ['Mayonnaise', 20]],
+            ],
+            'Potato Wedges' => [
+                'cara' => '1. Goreng 160 gram potato wedges frozen hingga renyah di luar. 2. Sajikan hangat dengan 25 gram saus keju.',
+                'items' => [['Potato Wedges Frozen', 160], ['Saus Keju', 25]],
+            ],
+            'Chicken Nugget' => [
+                'cara' => '1. Goreng 120 gram nugget ayam frozen hingga keemasan. 2. Sajikan dengan 20 gram saus sambal dan 15 gram mayonnaise.',
+                'items' => [['Nugget Ayam Frozen', 120], ['Saus Sambal', 20], ['Mayonnaise', 15]],
+            ],
+            'Dimsum' => [
+                'cara' => '1. Kukus 120 gram dimsum selama 10 menit hingga panas merata. 2. Sajikan bersama 20 gram chili oil.',
+                'items' => [['Dimsum Frozen', 120], ['Chili Oil', 20]],
+            ],
+            'Fried Dumplings' => [
+                'cara' => '1. Goreng 100 gram pangsit hingga renyah keemasan. 2. Sajikan hangat dengan 20 gram saus sambal.',
+                'items' => [['Pangsit Goreng Frozen', 100], ['Saus Sambal', 20]],
+            ],
+
+            // 10. DESSERTS
+            'Creamy Brulee' => [
+                'cara' => '1. Siapkan 120 gram custard brulee dingin. 2. Taburi 15 gram gula pasir di permukaan lalu torch hingga menjadi karamel renyah.',
+                'items' => [['Custard Brulee', 120], ['Gula Pasir', 15]],
+            ],
+            'Cheezy Bites' => [
+                'cara' => '1. Goreng 120 gram kentang / bite keju hingga renyah. 2. Siram 35 gram saus keju dan taburi 15 gram keju parut.',
+                'items' => [['Potato Wedges Frozen', 120], ['Saus Keju', 35], ['Keju Parut', 15]],
+            ],
+            'Classic Toast (Choco, Cheese, Srikaya)' => [
+                'cara' => '1. Oles 90 gram roti tawar tebal dengan 15 gram mentega lalu panggang hingga kecokelatan. 2. Beri topping 25 gram selai cokelat/srikaya dan 20 gram keju parut.',
+                'items' => [['Roti Tawar Tebal', 90], ['Mentega', 15], ['Selai Cokelat & Srikaya', 25], ['Keju Parut', 20]],
             ],
         ];
 
-        foreach ($recipes as $menuName => $spec) {
+        foreach ($recipes as $menuName => $cfg) {
             $menu = Menu::where('nama_menu', $menuName)->first();
             if (!$menu) {
                 continue;
             }
 
-            $menu->update(['cara_membuat' => $spec['cara']]);
-
+            $menu->update(['cara_membuat' => $cfg['cara']]);
             $menu->reseps()->delete();
-            foreach ($spec['bahan'] as [$bahanName, $qty]) {
-                if (!isset($bahanMap[$bahanName])) {
+
+            foreach ($cfg['items'] as [$bahanNama, $jumlah]) {
+                if (!isset($bahanMap[$bahanNama])) {
                     continue;
                 }
                 Resep::create([
                     'menu_id' => $menu->id,
-                    'bahan_baku_id' => $bahanMap[$bahanName],
-                    'jumlah_dibutuhkan' => $qty,
-                ]);
-            }
-
-            // Otomatis potong 1 pcs Cup Kecil (R) atau Cup Besar (L) untuk semua sajian minuman ukuran R / L
-            if ($menu->ukuran === 'R' && isset($bahanMap['Cup Kecil (R)'])) {
-                Resep::create([
-                    'menu_id' => $menu->id,
-                    'bahan_baku_id' => $bahanMap['Cup Kecil (R)'],
-                    'jumlah_dibutuhkan' => 1,
-                ]);
-            } elseif ($menu->ukuran === 'L' && isset($bahanMap['Cup Besar (L)'])) {
-                Resep::create([
-                    'menu_id' => $menu->id,
-                    'bahan_baku_id' => $bahanMap['Cup Besar (L)'],
-                    'jumlah_dibutuhkan' => 1,
+                    'bahan_baku_id' => $bahanMap[$bahanNama],
+                    'jumlah_dibutuhkan' => $jumlah,
                 ]);
             }
         }

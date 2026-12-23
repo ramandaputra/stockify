@@ -4,21 +4,27 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Menu;
+use App\Models\PengajuanPerubahan;
 use App\Models\Resep;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ResepController extends Controller
 {
-    private function authorizeOwner()
+    private function authorizeOwnerOrHeadbar()
     {
-        if (Auth::user()?->role !== 'Owner') {
+        if (!in_array(Auth::user()?->role, ['Owner', 'Headbar'], true)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Akses ditolak. Hanya akun Owner yang dapat mengelola resep dan menu.',
+                'message' => 'Akses ditolak. Hanya akun Owner atau Headbar yang dapat mengelola resep dan menu.',
             ], 403);
         }
         return null;
+    }
+
+    private function isHeadbarOnly(): bool
+    {
+        return Auth::user()?->role === 'Headbar';
     }
 
     private function normalizeBahanBaku(Request $request): void
@@ -54,7 +60,7 @@ class ResepController extends Controller
 
     public function simpanResep(Request $request)
     {
-        if ($denied = $this->authorizeOwner()) {
+        if ($denied = $this->authorizeOwnerOrHeadbar()) {
             return $denied;
         }
 
@@ -63,7 +69,7 @@ class ResepController extends Controller
         $request->validate([
             'nama_menu' => 'required|string|max:100',
             'kategori' => 'nullable|string|max:50',
-            'ukuran' => 'nullable|in:R,L',
+            'ukuran' => 'nullable|in:Hot,Iced,Blend,R,L',
             'harga_jual' => 'required|integer|min:0',
             'gambar' => 'nullable|string|max:500',
             'gambar_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -73,14 +79,40 @@ class ResepController extends Controller
             'bahan_baku.*.jumlah' => 'required|numeric|min:0.01',
         ]);
 
+        $gambarPath = $this->resolveGambar($request, null);
+
+        if ($this->isHeadbarOnly()) {
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'menu_resep',
+                'aksi' => 'tambah',
+                'target_nama' => $request->nama_menu,
+                'ringkasan' => "Tambah menu {$request->nama_menu} (Rp " . number_format((int) $request->harga_jual, 0, ',', '.') . ")",
+                'payload' => [
+                    'nama_menu' => $request->nama_menu,
+                    'kategori' => $request->kategori ?: 'Classic',
+                    'ukuran' => $request->ukuran ?: null,
+                    'harga_jual' => (int) $request->harga_jual,
+                    'gambar' => $gambarPath,
+                    'cara_membuat' => $request->cara_membuat ?: null,
+                    'bahan_baku' => $request->bahan_baku,
+                ],
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan menu baru \"{$request->nama_menu}\" telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
+        }
+
         DB::beginTransaction();
 
         try {
-            $gambarPath = $this->resolveGambar($request, null);
-
             $menu = Menu::create([
                 'nama_menu' => $request->nama_menu,
-                'kategori' => $request->kategori ?: 'Coffee',
+                'kategori' => $request->kategori ?: 'Classic',
                 'ukuran' => $request->ukuran ?: null,
                 'harga_jual' => $request->harga_jual,
                 'gambar' => $gambarPath,
@@ -112,7 +144,7 @@ class ResepController extends Controller
 
     public function updateResep(Request $request, Menu $menu)
     {
-        if ($denied = $this->authorizeOwner()) {
+        if ($denied = $this->authorizeOwnerOrHeadbar()) {
             return $denied;
         }
 
@@ -121,7 +153,7 @@ class ResepController extends Controller
         $request->validate([
             'nama_menu' => 'required|string|max:100',
             'kategori' => 'nullable|string|max:50',
-            'ukuran' => 'nullable|in:R,L',
+            'ukuran' => 'nullable|in:Hot,Iced,Blend,R,L',
             'harga_jual' => 'required|integer|min:0',
             'gambar' => 'nullable|string|max:500',
             'gambar_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -131,14 +163,41 @@ class ResepController extends Controller
             'bahan_baku.*.jumlah' => 'required_with:bahan_baku|numeric|min:0.01',
         ]);
 
+        $gambarPath = $this->resolveGambar($request, $menu->gambar);
+
+        if ($this->isHeadbarOnly()) {
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'menu_resep',
+                'aksi' => 'ubah',
+                'target_id' => $menu->id,
+                'target_nama' => $menu->nama_menu,
+                'ringkasan' => "Ubah menu {$menu->nama_menu} -> {$request->nama_menu} (Rp " . number_format((int) $request->harga_jual, 0, ',', '.') . ")",
+                'payload' => [
+                    'nama_menu' => $request->nama_menu,
+                    'kategori' => $request->kategori ?: $menu->kategori,
+                    'ukuran' => $request->ukuran ?: null,
+                    'harga_jual' => (int) $request->harga_jual,
+                    'gambar' => $gambarPath,
+                    'cara_membuat' => $request->cara_membuat,
+                    'bahan_baku' => $request->bahan_baku,
+                ],
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan perubahan menu \"{$menu->nama_menu}\" telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
+        }
+
         DB::beginTransaction();
 
         try {
-            $gambarPath = $this->resolveGambar($request, $menu->gambar);
-
             $menu->update([
                 'nama_menu' => $request->nama_menu,
-                'kategori' => $request->kategori ?: 'Coffee',
+                'kategori' => $request->kategori ?: $menu->kategori,
                 'ukuran' => $request->ukuran ?: null,
                 'harga_jual' => $request->harga_jual,
                 'gambar' => $gambarPath,
@@ -173,21 +232,40 @@ class ResepController extends Controller
 
     public function hapusResep(Menu $menu)
     {
-        if ($denied = $this->authorizeOwner()) {
+        if ($denied = $this->authorizeOwnerOrHeadbar()) {
             return $denied;
         }
 
-        if ($menu->details()->exists()) {
+        if ($this->isHeadbarOnly()) {
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'menu_resep',
+                'aksi' => 'hapus',
+                'target_id' => $menu->id,
+                'target_nama' => $menu->nama_menu,
+                'ringkasan' => "Hapus menu {$menu->nama_menu} (Rp " . number_format((int) $menu->harga_jual, 0, ',', '.') . ")",
+                'payload' => [
+                    'nama_menu' => $menu->nama_menu,
+                    'harga_jual' => (int) $menu->harga_jual,
+                ],
+            ]);
+
             return response()->json([
-                'status' => 'error',
-                'message' => 'Menu sudah tercatat pada riwayat transaksi sehingga tidak dapat dihapus.',
-            ], 400);
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan hapus menu \"{$menu->nama_menu}\" telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
         }
 
         DB::beginTransaction();
         try {
             $menu->reseps()->delete();
-            $menu->delete();
+            if ($menu->details()->exists()) {
+                $menu->delete();
+            } else {
+                $menu->forceDelete();
+            }
             DB::commit();
 
             return response()->json([

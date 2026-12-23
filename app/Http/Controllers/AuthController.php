@@ -12,8 +12,8 @@ use Carbon\Carbon;
 class AuthController extends Controller
 {
     private const DEFAULT_ACCOUNTS = [
-        'Owner' => 'Owner MUR Coffee',
-        'Manager' => 'Manager MUR Coffee',
+        'Owner' => 'Owner Satu.rasi',
+        'Headbar' => 'Headbar Satu.rasi',
         'Shift Pagi' => 'Shift Pagi (08.00 - 16.00 WIB)',
         'Shift Malam' => 'Shift Malam (16.00 - 23.00 WIB)',
     ];
@@ -29,7 +29,7 @@ class AuthController extends Controller
         ]);
 
         $request->validate([
-            'account' => 'required|string|in:Owner,Manager,Shift Pagi,Shift Malam',
+            'account' => 'required|string|in:Owner,Headbar,Shift Pagi,Shift Malam',
             'pin' => 'required|string|size:6',
             'kas_awal' => 'nullable|integer|min:0',
             'catatan' => 'nullable|string|max:500',
@@ -87,7 +87,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        $redirectTo = in_array($user->role, ['Owner', 'Manager'], true)
+        $redirectTo = in_array($user->role, ['Owner', 'Headbar'], true)
             ? route('owner.dashboard')
             : route('kasir.index');
 

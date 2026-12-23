@@ -1,6 +1,6 @@
 @extends('layouts.mor')
 
-@section('title', 'History Pembayaran | MUR Coffee')
+@section('title', 'History Pembayaran | Satu.rasi')
 
 @php
     $activeNav = 'history.index';
@@ -23,7 +23,7 @@
     $grandCount = $pagiAktif->count() + $malamAktif->count();
 
     $currentRole = Auth::user()?->role ?? 'Owner';
-    $isManagerOrOwner = $isManagerOrOwner ?? in_array($currentRole, ['Owner', 'Manager'], true);
+    $isHeadbarOrOwner = $isHeadbarOrOwner ?? in_array($currentRole, ['Owner', 'Headbar'], true);
     $today = $today ?? \Carbon\Carbon::today()->toDateString();
     $urutan = $urutan ?? 'desc';
     $tanggalCarbon = \Carbon\Carbon::parse($tanggal);
@@ -32,8 +32,8 @@
     $yesterday = \Carbon\Carbon::parse($today)->subDay()->toDateString();
     $isToday = ($tanggal === $today);
 
-    $canClosePagi = !$tutupPagi && in_array($currentRole, ['Owner', 'Manager', 'Shift Pagi'], true);
-    $canCloseMalam = !$tutupMalam && in_array($currentRole, ['Owner', 'Manager', 'Shift Malam'], true);
+    $canClosePagi = !$tutupPagi && in_array($currentRole, ['Owner', 'Headbar', 'Shift Pagi'], true);
+    $canCloseMalam = !$tutupMalam && in_array($currentRole, ['Owner', 'Headbar', 'Shift Malam'], true);
     $bisaTutupKasir = $canClosePagi || $canCloseMalam;
     $semuaSudahTutup = !$bisaTutupKasir;
 
@@ -55,7 +55,7 @@
         <div class="min-w-0 flex-1">
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mor-ink">History Pembayaran &amp; Tutup Kasir</h1>
             <p class="text-sm text-mor-muted mt-1">
-                @if($isManagerOrOwner)
+                @if($isHeadbarOrOwner)
                     Pilih atau sortir tanggal untuk melihat riwayat transaksi Shift Pagi (08.00 - 16.00 WIB) dan Shift Malam (16.00 - 23.00 WIB).
                 @else
                     Riwayat pembayaran hari ini ({{ $tanggalCarbon->format('d M Y') }}). Tampilan kasir otomatis dimulai baru setiap hari.
@@ -64,7 +64,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-            @if($isManagerOrOwner)
+            @if($isHeadbarOrOwner)
                 <!-- Quick Preset Hari Ini / Kemarin -->
                 <div class="inline-flex items-center bg-mor-mist border border-mor-border rounded-xl p-1 gap-1">
                     <a href="{{ route('history.index', ['tanggal' => $today, 'urutan' => $urutan]) }}"
@@ -122,7 +122,7 @@
                 </span>
             @endif
 
-            @if($isManagerOrOwner && $tutupMalam)
+            @if($isHeadbarOrOwner && $tutupMalam)
                 <button type="button"
                         id="print-daily-receipt-btn"
                         onclick="window.openDailyReceiptModal('{{ $tanggal }}')"
@@ -150,7 +150,7 @@
         </div>
     </div>
 
-    @if($isManagerOrOwner && isset($riwayatHarian) && $riwayatHarian->isNotEmpty())
+    @if($isHeadbarOrOwner && isset($riwayatHarian) && $riwayatHarian->isNotEmpty())
         <!-- Daftar Tanggal Tersedia (Klik langsung untuk berpindah hari) -->
         <section aria-label="Pilih tanggal riwayat kasir" class="bg-white border border-mor-border rounded-2xl p-3.5">
             <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
@@ -280,6 +280,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-mor-border/70">
                                 <div class="flex items-center gap-2">
                                     <span class="px-2 py-0.5 rounded bg-mor-tint text-mor-blue text-[11px] font-bold">Shift Pagi</span>
+                                    <span class="px-2 py-0.5 rounded bg-mor-mist border border-mor-border text-mor-ink text-[11px] font-semibold">{{ $tx->tipe_pesanan ?? 'Dine In' }}</span>
                                     <span class="font-mono text-xs font-bold text-mor-ink">#TX-{{ str_pad($tx->id, 5, '0', STR_PAD_LEFT) }}</span>
                                     <span class="text-xs text-mor-muted">&middot; {{ $tx->kasir->name ?? 'Kasir' }}</span>
                                     @if($isBatal)
@@ -306,7 +307,7 @@
                                 <div class="mt-2 pt-2 border-t border-dashed border-red-200 flex flex-wrap justify-between items-center gap-2 text-xs text-red-800">
                                     <span>
                                         <i class="bi bi-x-circle-fill me-1" aria-hidden="true"></i>
-                                        Dibatalkan oleh <strong>{{ $tx->dibatalkanOleh->name ?? 'Manager' }}</strong>
+                                        Dibatalkan oleh <strong>{{ $tx->dibatalkanOleh->name ?? 'Headbar' }}</strong>
                                         @if($tx->alasan_batal) &middot; {{ $tx->alasan_batal }} @endif
                                     </span>
                                     <span class="font-mono line-through text-red-700/70 tabular-nums">Rp {{ number_format($tx->total_bayar, 0, ',', '.') }}</span>
@@ -318,7 +319,7 @@
                                         <span class="font-mono text-mor-blue tabular-nums">Rp {{ number_format($tx->total_bayar, 0, ',', '.') }}</span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        @if($isManagerOrOwner && !$tutupPagi)
+                                        @if($isHeadbarOrOwner && !$tutupPagi)
                                             <button type="button"
                                                     class="open-cancel-tx-btn mor-btn mor-btn-danger text-xs px-3 h-10 min-h-0"
                                                     data-tx-id="{{ $tx->id }}"
@@ -411,6 +412,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-mor-border/70">
                                 <div class="flex items-center gap-2">
                                     <span class="px-2 py-0.5 rounded bg-mor-deep text-white text-[11px] font-bold">Shift Malam</span>
+                                    <span class="px-2 py-0.5 rounded bg-mor-mist border border-mor-border text-mor-ink text-[11px] font-semibold">{{ $tx->tipe_pesanan ?? 'Dine In' }}</span>
                                     <span class="font-mono text-xs font-bold text-mor-ink">#TX-{{ str_pad($tx->id, 5, '0', STR_PAD_LEFT) }}</span>
                                     <span class="text-xs text-mor-muted">&middot; {{ $tx->kasir->name ?? 'Kasir' }}</span>
                                     @if($isBatal)
@@ -437,7 +439,7 @@
                                 <div class="mt-2 pt-2 border-t border-dashed border-red-200 flex flex-wrap justify-between items-center gap-2 text-xs text-red-800">
                                     <span>
                                         <i class="bi bi-x-circle-fill me-1" aria-hidden="true"></i>
-                                        Dibatalkan oleh <strong>{{ $tx->dibatalkanOleh->name ?? 'Manager' }}</strong>
+                                        Dibatalkan oleh <strong>{{ $tx->dibatalkanOleh->name ?? 'Headbar' }}</strong>
                                         @if($tx->alasan_batal) &middot; {{ $tx->alasan_batal }} @endif
                                     </span>
                                     <span class="font-mono line-through text-red-700/70 tabular-nums">Rp {{ number_format($tx->total_bayar, 0, ',', '.') }}</span>
@@ -449,7 +451,7 @@
                                         <span class="font-mono text-mor-blue tabular-nums">Rp {{ number_format($tx->total_bayar, 0, ',', '.') }}</span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        @if($isManagerOrOwner && !$tutupMalam)
+                                        @if($isHeadbarOrOwner && !$tutupMalam)
                                             <button type="button"
                                                     class="open-cancel-tx-btn mor-btn mor-btn-danger text-xs px-3 h-10 min-h-0"
                                                     data-tx-id="{{ $tx->id }}"
@@ -494,8 +496,8 @@
     <!-- RIWAYAT TUTUP KASIR -->
     <section class="bg-white border border-mor-border rounded-2xl overflow-hidden" aria-label="Riwayat tutup kasir">
         <div class="px-5 py-4 border-b border-mor-border bg-mor-mist flex items-center justify-between gap-2">
-            <h2 class="text-base font-bold text-mor-ink">{{ $isManagerOrOwner ? 'Riwayat Tutup Kasir' : 'Tutup Kasir Hari Ini' }}</h2>
-            @if($isManagerOrOwner)
+            <h2 class="text-base font-bold text-mor-ink">{{ $isHeadbarOrOwner ? 'Riwayat Tutup Kasir' : 'Tutup Kasir Hari Ini' }}</h2>
+            @if($isHeadbarOrOwner)
                 <span class="text-xs text-mor-muted">Klik tanggal untuk membuka detail hari tersebut</span>
             @endif
         </div>
@@ -524,7 +526,7 @@
                         @foreach($riwayatTutup as $tk)
                             <tr>
                                 <td class="px-4 py-3 font-mono text-xs tabular-nums text-mor-ink">
-                                    @if($isManagerOrOwner)
+                                    @if($isHeadbarOrOwner)
                                         <a href="{{ route('history.index', ['tanggal' => $tk->tanggal->toDateString(), 'urutan' => $urutan]) }}"
                                            class="text-mor-blue hover:underline font-bold">
                                             {{ $tk->tanggal->format('d M Y') }}
@@ -704,8 +706,8 @@
         </div>
     </div>
 </div>
-@if($isManagerOrOwner)
-<!-- Modal Konfirmasi Batalkan Transaksi (Khusus Manager & Owner) -->
+@if($isHeadbarOrOwner)
+<!-- Modal Konfirmasi Batalkan Transaksi (Khusus Headbar & Owner) -->
 <div id="cancel-tx-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cancel-tx-title">
     <div id="cancel-tx-backdrop" class="fixed inset-0 bg-mor-ink/55"></div>
     <div class="relative bg-white border border-mor-border rounded-2xl p-6 w-full max-w-md shadow-xl space-y-4">
@@ -962,7 +964,7 @@
             if (e.key === 'Enter') executeTutupKasir();
         });
 
-        // Batalkan Transaksi Modal Logic (Manager & Owner)
+        // Batalkan Transaksi Modal Logic (Headbar & Owner)
         const cancelModal = document.getElementById('cancel-tx-modal');
         const cancelSummary = document.getElementById('cancel-tx-summary');
         const cancelReason = document.getElementById('cancel-tx-reason');

@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Masuk Staf | MUR Coffee</title>
+    <title>Masuk Staf | Satu.rasi</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/app-icon.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,9 +17,9 @@
                 extend: {
                     colors: {
                         mor: {
-                            blue: '#001AB5',
-                            dark: '#00138A',
-                            deep: '#000D5E',
+                            blue: '#0220F4',
+                            dark: '#0118C7',
+                            deep: '#011194',
                             tint: '#E8EDFF',
                             mist: '#F4F6FB',
                             border: '#D8E0F0',
@@ -44,7 +45,7 @@
         button:not(:disabled), a[href], select:not(:disabled), label[for] { cursor: pointer; }
         button:disabled, select:disabled { cursor: not-allowed; }
         :focus-visible {
-            outline: 2px solid #001AB5;
+            outline: 2px solid #0220F4;
             outline-offset: 2px;
         }
         .pin-dot {
@@ -56,8 +57,8 @@
             transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
         }
         .pin-dot.filled {
-            background-color: #001AB5;
-            border-color: #001AB5;
+            background-color: #0220F4;
+            border-color: #0220F4;
             transform: scale(1.1);
         }
         @keyframes shake {
@@ -80,22 +81,22 @@
         <!-- Brand Column -->
         <section class="md:col-span-5 bg-mor-blue text-white p-8 sm:p-10 flex flex-col justify-between">
             <div>
-                <img src="{{ asset('images/mor-coffee-logo.jpg') }}"
-                     alt="Logo MUR Coffee"
-                     width="180"
-                     height="180"
+                <img src="{{ asset('images/app-icon-transparent.png') }}"
+                     alt="Logo Satu.rasi"
+                     width="128"
+                     height="128"
                      fetchpriority="high"
-                     class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover mx-auto md:mx-0 border border-white/20">
+                     class="w-28 h-28 sm:w-32 sm:h-32 object-contain mx-auto md:mx-0">
             </div>
             <div class="mt-8 text-center md:text-left">
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">MUR Coffee</h1>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Satu.rasi</h1>
                 <p class="text-sm text-white/85 mt-2 leading-relaxed">
                     Pilih akun terlebih dahulu, lalu masukkan PIN 6 digit untuk membuka terminal kasir atau panel operasional.
                 </p>
             </div>
             <footer class="mt-8 pt-4 border-t border-white/15 text-xs text-white/80 text-center md:text-left">
                 <p>Terminal Kasir &amp; Operasional</p>
-                <p class="mt-1">&copy; {{ date('Y') }} MUR Coffee</p>
+                <p class="mt-1">&copy; {{ date('Y') }} Satu.rasi</p>
             </footer>
         </section>
 
@@ -116,7 +117,7 @@
                     <select id="account-select"
                             class="w-full min-h-[48px] px-3.5 bg-mor-mist border border-mor-border rounded-xl text-sm font-semibold text-mor-ink focus:border-mor-blue focus:ring-1 focus:ring-mor-blue">
                         <option value="Owner">Owner</option>
-                        <option value="Manager">Manager</option>
+                        <option value="Headbar">Headbar</option>
                         <option value="Shift Pagi">Shift Pagi (08.00 - 16.00 WIB)</option>
                         <option value="Shift Malam">Shift Malam (16.00 - 23.00 WIB)</option>
                     </select>
@@ -177,7 +178,7 @@
                 </div>
 
                 <p class="mt-5 text-xs text-mor-muted text-center">
-                    Lupa PIN akses? Hubungi Owner MUR Coffee untuk bantuan reset.
+                    Lupa PIN akses? Hubungi Owner Satu.rasi untuk bantuan reset.
                 </p>
             </div>
 
@@ -367,7 +368,7 @@
                         <i class="bi bi-check-circle-fill text-3xl" aria-hidden="true"></i>
                     </div>
                     <h2 class="text-xl font-bold text-mor-ink">Selamat datang, ${nama}</h2>
-                    <p class="text-sm text-mor-muted mt-2">Membuka halaman operasional MUR Coffee...</p>
+                    <p class="text-sm text-mor-muted mt-2">Membuka halaman operasional Satu.rasi...</p>
                 </div>
             `;
             setTimeout(() => {

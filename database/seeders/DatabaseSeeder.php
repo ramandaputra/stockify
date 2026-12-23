@@ -12,14 +12,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Akun Default MUR Coffee (Semua PIN default: 112233)
+        // 1. Akun Default Satu.rasi (Semua PIN default: 112233)
         User::updateOrCreate(
             ['role' => 'Owner'],
-            ['name' => 'Owner MUR Coffee', 'pin' => '112233']
+            ['name' => 'Owner Satu.rasi', 'pin' => '112233']
         );
         User::updateOrCreate(
-            ['role' => 'Manager'],
-            ['name' => 'Manager MUR Coffee', 'pin' => '112233']
+            ['role' => 'Headbar'],
+            ['name' => 'Headbar Satu.rasi', 'pin' => '112233']
         );
         User::updateOrCreate(
             ['role' => 'Shift Pagi'],
@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
         $krimer    = BahanBaku::firstOrCreate(['nama_bahan' => 'Krimer'], ['stok_sekarang' => 1000.00, 'satuan' => 'gram']);
         $cup       = BahanBaku::firstOrCreate(['nama_bahan' => 'Cup'], ['stok_sekarang' => 100.00, 'satuan' => 'pcs']);
 
-        // 3. Seed Daftar Menu & Resep Resmi MUR Coffee
+        // 3. Seed Daftar Menu & Resep Resmi Satu.rasi
         $this->call([
             MenuSeeder::class,
             ResepSeeder::class,

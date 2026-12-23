@@ -98,12 +98,16 @@ class KasirController extends Controller
         }
 
         $request->validate([
+            'tipe_pesanan' => 'nullable|in:Dine In,Take Away',
             'metode_pembayaran' => 'required|in:Tunai,Debit,Transfer,Gofood,Grab,Shopee Food',
             'items' => 'required|array',
             'items.*.menu_id' => 'required|exists:menus,id',
             'items.*.qty' => 'required|integer|min:1',
             'total_bayar' => 'required|integer',
         ]);
+
+        $tipePesanan = $request->input('tipe_pesanan')
+            ?: (in_array($request->metode_pembayaran, ['Gofood', 'Grab', 'Shopee Food'], true) ? 'Take Away' : 'Dine In');
 
         $kasirId = Auth::id() ?? 2;
         $shift = self::resolveActiveShift();
@@ -138,6 +142,7 @@ class KasirController extends Controller
             $transaksi = Transaksi::create([
                 'kasir_id' => $kasirId,
                 'shift' => $shift,
+                'tipe_pesanan' => $tipePesanan,
                 'metode_pembayaran' => $request->metode_pembayaran,
                 'total_bayar' => $request->total_bayar,
             ]);
@@ -153,6 +158,17 @@ class KasirController extends Controller
 
                 foreach ($menu->reseps as $resep) {
                     $bahan = $resep->bahanBaku;
+                    if (!$bahan) {
+                        continue;
+                    }
+
+                    // Integrasi Dine In vs Take Away:
+                    // Dine In memakai gelas kedai sehingga stok cup kemasan (satuan pcs) tidak dipotong.
+                    // Take Away memotong stok cup kemasan (Cup Hot / Cup Iced) beserta seluruh bahan baku gram.
+                    if ($tipePesanan === 'Dine In' && strtolower((string) $bahan->satuan) === 'pcs') {
+                        continue;
+                    }
+
                     $totalDibutuhkan = $item['qty'] * $resep->jumlah_dibutuhkan;
 
                     if ($bahan->stok_sekarang < $totalDibutuhkan) {
@@ -172,7 +188,7 @@ class KasirController extends Controller
                         'jumlah' => $totalDibutuhkan,
                         'stok_sebelum' => $stokSebelum,
                         'stok_sesudah' => $stokSesudah,
-                        'keterangan' => "Penjualan {$menu->nama_menu} ({$item['qty']}x) {$invCode}",
+                        'keterangan' => "Penjualan {$menu->nama_menu} ({$item['qty']}x, {$tipePesanan}) {$invCode}",
                     ]);
                 }
             }
@@ -214,7 +230,7 @@ class KasirController extends Controller
 
         $user = Auth::user() ?? User::where('role', $request->shift)->first() ?? User::first();
 
-        // Kasir Shift Pagi / Shift Malam hanya boleh menutup shift miliknya sendiri (Owner & Manager bebas semua shift)
+        // Kasir Shift Pagi / Shift Malam hanya boleh menutup shift miliknya sendiri (Owner & Headbar bebas semua shift)
         if ($user && in_array($user->role, ['Shift Pagi', 'Shift Malam'], true) && $user->role !== $request->shift) {
             return response()->json([
                 'status' => 'error',
@@ -235,8 +251,8 @@ class KasirController extends Controller
             ], 401);
         }
 
-        $isManagerOrOwner = $user && in_array($user->role, ['Owner', 'Manager'], true);
-        $tanggal = ($isManagerOrOwner && $request->tanggal)
+        $isHeadbarOrOwner = $user && in_array($user->role, ['Owner', 'Headbar'], true);
+        $tanggal = ($isHeadbarOrOwner && $request->tanggal)
             ? Carbon::parse($request->tanggal)->toDateString()
             : Carbon::today()->toDateString();
         $shift = $request->shift;
@@ -304,7 +320,7 @@ class KasirController extends Controller
             ->sortByDesc('qty')
             ->values();
 
-        $petugasNama = Auth::user()->name ?? ($user->name ?? 'Kasir MUR Coffee');
+        $petugasNama = Auth::user()->name ?? ($user->name ?? 'Kasir Satu.rasi');
 
         // Otomatis logout setelah Tutup Kasir berhasil
         Auth::logout();
@@ -341,15 +357,15 @@ class KasirController extends Controller
     }
 
     /**
-     * Membatalkan transaksi (Khusus Manager & Owner) dan mengembalikan stok bahan baku
+     * Membatalkan transaksi (Khusus Headbar & Owner) dan mengembalikan stok bahan baku
      */
     public function batalkanTransaksi(Request $request, Transaksi $transaksi)
     {
         $user = Auth::user();
-        if (!$user || !in_array($user->role, ['Owner', 'Manager'], true)) {
+        if (!$user || !in_array($user->role, ['Owner', 'Headbar'], true)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Hanya akun Manager atau Owner yang dapat membatalkan transaksi.',
+                'message' => 'Hanya akun Headbar atau Owner yang dapat membatalkan transaksi.',
             ], 403);
         }
 
@@ -421,6 +437,9 @@ class KasirController extends Controller
                     foreach ($dt->menu->reseps as $resep) {
                         $bahan = $resep->bahanBaku;
                         if (!$bahan) continue;
+                        if (($transaksi->tipe_pesanan ?? 'Dine In') === 'Dine In' && strtolower((string) $bahan->satuan) === 'pcs') {
+                            continue;
+                        }
 
                         $jumlahKembali = (float) ($dt->qty * $resep->jumlah_dibutuhkan);
                         $stokSebelum = (float) $bahan->stok_sekarang;

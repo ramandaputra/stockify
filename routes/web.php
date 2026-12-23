@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\KasirController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\ResepController;
 use App\Http\Controllers\BahanBakuController;
+use App\Http\Controllers\PersetujuanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,7 +27,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 */
 Route::middleware(['auth'])->group(function () {
 
-    // A. AKSES KASIR (Manager, Shift Pagi, Shift Malam — Owner tidak menggunakan fitur kasir)
+    // A. AKSES KASIR (Headbar, Shift Pagi, Shift Malam — Owner tidak menggunakan fitur kasir)
     Route::get('/kasir', function () {
         if (\Illuminate\Support\Facades\Auth::user()?->role === 'Owner') {
             return redirect()->route('owner.dashboard');
@@ -88,12 +88,12 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/history-pembayaran', function (\Illuminate\Http\Request $request) {
         $role = \Illuminate\Support\Facades\Auth::user()?->role ?? 'Shift Pagi';
-        $isManagerOrOwner = in_array($role, ['Owner', 'Manager'], true);
+        $isHeadbarOrOwner = in_array($role, ['Owner', 'Headbar'], true);
         $today = \Carbon\Carbon::today()->toDateString();
 
         // Kasir (Shift Pagi / Shift Malam) selalu reset ke hari ini.
-        // Owner & Manager dapat melihat dan menyortir riwayat kasir per tanggal.
-        if ($isManagerOrOwner && $request->filled('tanggal')) {
+        // Owner & Headbar dapat melihat dan menyortir riwayat kasir per tanggal.
+        if ($isHeadbarOrOwner && $request->filled('tanggal')) {
             try {
                 $tanggal = \Carbon\Carbon::parse($request->query('tanggal'))->toDateString();
             } catch (\Exception $e) {
@@ -103,7 +103,7 @@ Route::middleware(['auth'])->group(function () {
             $tanggal = $today;
         }
 
-        $urutan = ($isManagerOrOwner && $request->query('urutan') === 'asc') ? 'asc' : 'desc';
+        $urutan = ($isHeadbarOrOwner && $request->query('urutan') === 'asc') ? 'asc' : 'desc';
 
         $transaksiPagi = \App\Models\Transaksi::with(['kasir', 'dibatalkanOleh', 'details.menu'])
             ->whereDate('created_at', $tanggal)
@@ -137,7 +137,7 @@ Route::middleware(['auth'])->group(function () {
             ->where('shift', 'Shift Malam')
             ->first();
 
-        if ($isManagerOrOwner) {
+        if ($isHeadbarOrOwner) {
             $riwayatTutup = \App\Models\TutupKasir::with('user')
                 ->orderBy('tanggal', $urutan)
                 ->orderBy('waktu_tutup', $urutan)
@@ -216,7 +216,7 @@ Route::middleware(['auth'])->group(function () {
             'tanggal',
             'today',
             'urutan',
-            'isManagerOrOwner',
+            'isHeadbarOrOwner',
             'riwayatHarian',
             'transaksiPagi',
             'transaksiMalam',
@@ -239,7 +239,8 @@ Route::middleware(['auth'])->group(function () {
             'nomor' => '#INV-' . str_pad($transaksi->id, 5, '0', STR_PAD_LEFT),
             'tanggal' => $transaksi->created_at->format('d M Y, H:i') . ' WIB',
             'shift' => $transaksi->shift ?? 'Shift Pagi',
-            'kasir' => $transaksi->kasir->name ?? 'Kasir MUR Coffee',
+            'tipe_pesanan' => $transaksi->tipe_pesanan ?? 'Dine In',
+            'kasir' => $transaksi->kasir->name ?? 'Kasir Satu.rasi',
             'metode_pembayaran' => $transaksi->metode_pembayaran,
             'total_bayar' => (int) $transaksi->total_bayar,
             'total_item' => (int) $transaksi->details->sum('qty'),
@@ -269,7 +270,7 @@ Route::middleware(['auth'])->group(function () {
             'tanggal' => $bukaKasir->tanggal->format('d M Y'),
             'waktu' => $bukaKasir->waktu_buka->format('H:i') . ' WIB',
             'shift' => $bukaKasir->shift,
-            'petugas' => $bukaKasir->user->name ?? 'Kasir MUR Coffee',
+            'petugas' => $bukaKasir->user->name ?? 'Kasir Satu.rasi',
             'kas_awal' => (int) $bukaKasir->kas_awal,
             'catatan' => $bukaKasir->catatan,
         ]);
@@ -311,7 +312,7 @@ Route::middleware(['auth'])->group(function () {
             'tanggal' => $tutupKasir->tanggal->format('d M Y'),
             'waktu' => $tutupKasir->waktu_tutup->format('H:i') . ' WIB',
             'shift' => $tutupKasir->shift,
-            'petugas' => $tutupKasir->user->name ?? 'Kasir MUR Coffee',
+            'petugas' => $tutupKasir->user->name ?? 'Kasir Satu.rasi',
             'jumlah_transaksi' => (int) $tutupKasir->jumlah_transaksi,
             'kas_awal' => (int) ($tutupKasir->kas_awal ?? 0),
             'total_tunai' => (int) $tutupKasir->total_tunai,
@@ -329,30 +330,24 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/kasir/buka', [KasirController::class, 'bukaKasir'])->name('kasir.buka');
     Route::post('/kasir/checkout', [KasirController::class, 'checkout'])->name('kasir.checkout');
     Route::post('/kasir/tutup', [KasirController::class, 'tutupKasir'])->name('kasir.tutup');
-    Route::post('/absensi/masuk', [AbsensiController::class, 'absenMasuk'])->name('absensi.masuk');
-    Route::post('/absensi/pulang', [AbsensiController::class, 'absenPulang'])->name('absensi.pulang');
 
     // B. AKSES OWNER (SUPERADMIN) & MANAGER
-    Route::middleware(['role:Manager'])->group(function () {
+    Route::middleware(['role:Headbar'])->group(function () {
         Route::get('/owner/dashboard', function () {
             $bahanBakus = \App\Models\BahanBaku::all();
-            $absensis = \App\Models\Absensi::with('user')->whereDate('waktu_masuk', \Carbon\Carbon::today())->get();
             $totalPendapatan = \App\Models\Transaksi::aktif()->whereDate('created_at', \Carbon\Carbon::today())->sum('total_bayar');
             $totalCup = \App\Models\DetailTransaksi::whereHas('transaksi', function ($query) {
                 $query->aktif()->whereDate('created_at', \Carbon\Carbon::today());
             })->sum('qty');
 
             $bahanMenipisCount = \App\Models\BahanBaku::where('stok_sekarang', '<', 200)->count();
-            $karyawanAktifCount = \App\Models\Absensi::whereDate('waktu_masuk', \Carbon\Carbon::today())->whereNull('waktu_keluar')->count();
             $bahanKritis = \App\Models\BahanBaku::where('stok_sekarang', '<', 500)->get();
 
             return view('owner.dashboard', compact(
                 'bahanBakus',
-                'absensis',
                 'totalPendapatan',
                 'totalCup',
                 'bahanMenipisCount',
-                'karyawanAktifCount',
                 'bahanKritis'
             ));
         })->name('owner.dashboard');
@@ -392,16 +387,24 @@ Route::middleware(['auth'])->group(function () {
             return view('owner.resep', compact('bahanBakus', 'menus'));
         })->name('resep.index');
 
-        // CRUD & Restock Bahan Baku (Owner Superadmin & Manager)
+        // Bahan Baku & Restock (Owner langsung, Headbar menunggu persetujuan Owner)
         Route::post('/stok/bahan', [BahanBakuController::class, 'store'])->name('bahan.store');
         Route::put('/stok/bahan/{bahanBaku}', [BahanBakuController::class, 'update'])->name('bahan.update');
         Route::post('/stok/bahan/{bahanBaku}/restock', [BahanBakuController::class, 'restock'])->name('bahan.restock');
         Route::delete('/stok/bahan/{bahanBaku}', [BahanBakuController::class, 'destroy'])->name('bahan.destroy');
 
-        // Batalkan Transaksi (Khusus Manager & Owner)
+        // Menu & Resep (Owner langsung, Headbar menunggu persetujuan Owner)
+        Route::post('/owner/resep/simpan', [ResepController::class, 'simpanResep'])->name('resep.simpan');
+        Route::put('/owner/resep/{menu}', [ResepController::class, 'updateResep'])->name('resep.update');
+        Route::delete('/owner/resep/{menu}', [ResepController::class, 'hapusResep'])->name('resep.destroy');
+
+        // Daftar Pengajuan & Persetujuan (Owner & Headbar)
+        Route::get('/persetujuan', [PersetujuanController::class, 'index'])->name('persetujuan.index');
+
+        // Batalkan Transaksi (Khusus Headbar & Owner)
         Route::post('/transaksi/{transaksi}/batal', [KasirController::class, 'batalkanTransaksi'])->name('transaksi.batal');
 
-        // Nota Harian (Hanya Owner & Manager, tersedia setelah Tutup Kasir Shift Malam)
+        // Nota Harian (Hanya Owner & Headbar, tersedia setelah Tutup Kasir Shift Malam)
         Route::get('/history-pembayaran/nota-harian/{tanggal}/json', function (string $tanggal) {
             try {
                 $tgl = \Carbon\Carbon::parse($tanggal)->toDateString();
@@ -476,7 +479,7 @@ Route::middleware(['auth'])->group(function () {
                 'nomor' => '#DAY-' . str_replace('-', '', $tgl),
                 'tanggal' => \Carbon\Carbon::parse($tgl)->format('d M Y'),
                 'jam_tutup_malam' => $tutupMalam->waktu_tutup->format('H:i') . ' WIB',
-                'dicetak_oleh' => \Illuminate\Support\Facades\Auth::user()->name ?? 'Owner / Manager',
+                'dicetak_oleh' => \Illuminate\Support\Facades\Auth::user()->name ?? 'Owner / Headbar',
                 'shift_pagi' => [
                     'jumlah' => $txPagi->count(),
                     'tunai' => $pagiTunai,
@@ -510,10 +513,9 @@ Route::middleware(['auth'])->group(function () {
         })->name('history.nota_harian.json');
     });
 
-    // C. AKSES KHUSUS OWNER (SUPERADMIN)
+    // C. AKSES KHUSUS OWNER (Persetujuan Pengajuan Headbar)
     Route::middleware(['role:Owner'])->group(function () {
-        Route::post('/owner/resep/simpan', [ResepController::class, 'simpanResep'])->name('resep.simpan');
-        Route::put('/owner/resep/{menu}', [ResepController::class, 'updateResep'])->name('resep.update');
-        Route::delete('/owner/resep/{menu}', [ResepController::class, 'hapusResep'])->name('resep.destroy');
+        Route::post('/persetujuan/{pengajuan}/setujui', [PersetujuanController::class, 'approve'])->name('persetujuan.approve');
+        Route::post('/persetujuan/{pengajuan}/tolak', [PersetujuanController::class, 'reject'])->name('persetujuan.reject');
     });
 });

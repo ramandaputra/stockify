@@ -1,6 +1,6 @@
 @extends('layouts.mor')
 
-@section('title', 'Kasir POS | MUR Coffee')
+@section('title', 'Kasir POS | Satu.rasi')
 @section('main_class', 'w-full px-4 sm:px-6 lg:px-8 py-6')
 
 @php $activeNav = 'kasir.index'; @endphp
@@ -110,7 +110,7 @@
                 </div>
             @else
                 @php
-                    $categoryOrder = ['Signature', 'Coffee', 'Non Coffee', 'Mocktail', 'Special Size', 'Add On', 'Food', 'Snacks'];
+                    $categoryOrder = ['Filter', 'Classic', 'Coffee Milk', 'Non Coffee', 'Choco Variations', 'Matcha Variations', 'Refreshment Drinks', 'Main Course', 'Snacks', 'Desserts'];
                     $existingCategories = $menus->pluck('kategori')->filter()->unique()->values()->all();
                     $categories = array_values(array_unique(array_merge(
                         array_intersect($categoryOrder, $existingCategories),
@@ -209,7 +209,7 @@
             <div class="shrink-0 px-4 py-3.5 bg-mor-blue text-white flex items-center justify-between">
                 <div>
                     <h2 class="text-base font-bold leading-tight">Pesanan Saat Ini</h2>
-                    <p class="text-xs text-white/80 mt-0.5">Kasir: {{ Auth::user()->name ?? 'Tim MUR Coffee' }}</p>
+                    <p class="text-xs text-white/80 mt-0.5">Kasir: {{ Auth::user()->name ?? 'Tim Satu.rasi' }}</p>
                 </div>
                 <button type="button"
                         id="clear-cart-btn"
@@ -231,6 +231,29 @@
 
                 <!-- Payment Methods & Cash Calculator -->
                 <div class="p-4 bg-mor-mist/70 border-t border-mor-border space-y-3.5">
+                    <!-- Tipe Pesanan (Dine In / Take Away) -->
+                    <div>
+                        <p class="text-xs font-bold text-mor-muted mb-2">Tipe Pesanan</p>
+                        <div class="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Tipe pesanan">
+                            <button type="button"
+                                    role="radio"
+                                    aria-checked="true"
+                                    data-order-type="Dine In"
+                                    class="order-type-btn min-h-[42px] px-3 rounded-xl text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] bg-mor-blue text-white border-mor-blue shadow-sm">
+                                <i class="bi bi-cup-straw text-sm" aria-hidden="true"></i>
+                                <span>Dine In</span>
+                            </button>
+                            <button type="button"
+                                    role="radio"
+                                    aria-checked="false"
+                                    data-order-type="Take Away"
+                                    class="order-type-btn min-h-[42px] px-3 rounded-xl text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] bg-white text-mor-ink border-mor-border hover:border-mor-blue hover:text-mor-blue">
+                                <i class="bi bi-bag-fill text-sm" aria-hidden="true"></i>
+                                <span>Take Away</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Payment Methods -->
                     <div>
                         <p class="text-xs font-bold text-mor-muted mb-2">Metode Pembayaran</p>
@@ -753,9 +776,32 @@
             renderCart();
         });
 
+        let selectedOrderType = 'Dine In';
+        function setOrderType(type) {
+            selectedOrderType = type;
+            document.querySelectorAll('.order-type-btn').forEach(b => {
+                const active = b.getAttribute('data-order-type') === type;
+                b.setAttribute('aria-checked', active ? 'true' : 'false');
+                b.classList.toggle('bg-mor-blue', active);
+                b.classList.toggle('text-white', active);
+                b.classList.toggle('border-mor-blue', active);
+                b.classList.toggle('shadow-sm', active);
+                b.classList.toggle('bg-white', !active);
+                b.classList.toggle('text-mor-ink', !active);
+                b.classList.toggle('border-mor-border', !active);
+            });
+        }
+
+        document.querySelectorAll('.order-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => setOrderType(btn.getAttribute('data-order-type')));
+        });
+
         document.querySelectorAll('.payment-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 selectedPayment = btn.getAttribute('data-payment');
+                if (['Gofood', 'Grab', 'Shopee Food'].includes(selectedPayment)) {
+                    setOrderType('Take Away');
+                }
                 document.querySelectorAll('.payment-btn').forEach(b => {
                     const active = b === btn;
                     b.setAttribute('aria-checked', active ? 'true' : 'false');
@@ -873,6 +919,7 @@
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                 },
                 body: JSON.stringify({
+                    tipe_pesanan: selectedOrderType,
                     metode_pembayaran: selectedPayment,
                     items: items,
                     total_bayar: totalBayar
@@ -909,7 +956,7 @@
         checkoutBtn.addEventListener('click', () => {
             if (cart.size === 0) return;
             const totalBayar = getCartTotal();
-            confirmMethodEl.textContent = selectedPayment;
+            confirmMethodEl.textContent = `${selectedPayment} · ${selectedOrderType}`;
             confirmTotalEl.textContent = formatRp(totalBayar);
 
             const cashVal = Number(cashInput.value || 0);

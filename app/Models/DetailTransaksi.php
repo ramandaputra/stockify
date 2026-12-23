@@ -17,9 +17,9 @@ class DetailTransaksi extends Model
         return $this->belongsTo(Transaksi::class, 'transaksi_id');
     }
 
-    // Relasi ke Menu
+    // Relasi ke Menu (tetap tampilkan nama menu lama pada riwayat transaksi)
     public function menu()
     {
-        return $this->belongsTo(Menu::class, 'menu_id');
+        return $this->belongsTo(Menu::class, 'menu_id')->withTrashed();
     }
 }

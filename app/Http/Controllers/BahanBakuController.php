@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BahanBaku;
+use App\Models\PengajuanPerubahan;
 use App\Models\Resep;
 use App\Models\StokLog;
 use Illuminate\Http\Request;
@@ -10,20 +11,25 @@ use Illuminate\Support\Facades\Auth;
 
 class BahanBakuController extends Controller
 {
-    private function authorizeManager()
+    private function authorizeHeadbar()
     {
-        if (!in_array(Auth::user()?->role, ['Owner', 'Manager'], true)) {
+        if (!in_array(Auth::user()?->role, ['Owner', 'Headbar'], true)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Akses ditolak. Hanya akun Owner atau Manager yang dapat mengelola bahan baku.',
+                'message' => 'Akses ditolak. Hanya akun Owner atau Headbar yang dapat mengelola bahan baku.',
             ], 403);
         }
         return null;
     }
 
+    private function isHeadbarOnly(): bool
+    {
+        return Auth::user()?->role === 'Headbar';
+    }
+
     public function store(Request $request)
     {
-        if ($denied = $this->authorizeManager()) {
+        if ($denied = $this->authorizeHeadbar()) {
             return $denied;
         }
 
@@ -32,6 +38,24 @@ class BahanBakuController extends Controller
             'stok_sekarang' => 'required|numeric|min:0',
             'satuan' => 'required|string|max:30',
         ]);
+
+        if ($this->isHeadbarOnly()) {
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'bahan_baku',
+                'aksi' => 'tambah',
+                'target_nama' => $validated['nama_bahan'],
+                'ringkasan' => "Tambah bahan baku {$validated['nama_bahan']} ({$validated['stok_sekarang']} {$validated['satuan']})",
+                'payload' => $validated,
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan tambah bahan baku \"{$validated['nama_bahan']}\" telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
+        }
 
         $bahan = BahanBaku::create($validated);
 
@@ -44,7 +68,7 @@ class BahanBakuController extends Controller
 
     public function update(Request $request, BahanBaku $bahanBaku)
     {
-        if ($denied = $this->authorizeManager()) {
+        if ($denied = $this->authorizeHeadbar()) {
             return $denied;
         }
 
@@ -53,6 +77,25 @@ class BahanBakuController extends Controller
             'stok_sekarang' => 'required|numeric|min:0',
             'satuan' => 'required|string|max:30',
         ]);
+
+        if ($this->isHeadbarOnly()) {
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'bahan_baku',
+                'aksi' => 'ubah',
+                'target_id' => $bahanBaku->id,
+                'target_nama' => $bahanBaku->nama_bahan,
+                'ringkasan' => "Ubah {$bahanBaku->nama_bahan} menjadi {$validated['nama_bahan']} ({$validated['stok_sekarang']} {$validated['satuan']})",
+                'payload' => $validated,
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan perubahan \"{$bahanBaku->nama_bahan}\" telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
+        }
 
         $stokSebelum = (float) $bahanBaku->stok_sekarang;
         $bahanBaku->update($validated);
@@ -66,7 +109,7 @@ class BahanBakuController extends Controller
                 'jumlah' => abs($stokSesudah - $stokSebelum),
                 'stok_sebelum' => $stokSebelum,
                 'stok_sesudah' => $stokSesudah,
-                'keterangan' => 'Penyesuaian stok oleh ' . (Auth::user()->name ?? 'Manager'),
+                'keterangan' => 'Penyesuaian stok oleh ' . (Auth::user()->name ?? 'Owner'),
             ]);
         }
 
@@ -79,7 +122,7 @@ class BahanBakuController extends Controller
 
     public function restock(Request $request, BahanBaku $bahanBaku)
     {
-        if ($denied = $this->authorizeManager()) {
+        if ($denied = $this->authorizeHeadbar()) {
             return $denied;
         }
 
@@ -87,6 +130,26 @@ class BahanBakuController extends Controller
             'jumlah_tambah' => 'required|numeric|min:0.01',
             'catatan' => 'nullable|string|max:200',
         ]);
+
+        if ($this->isHeadbarOnly()) {
+            $tambah = (float) $validated['jumlah_tambah'];
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'bahan_baku',
+                'aksi' => 'restock',
+                'target_id' => $bahanBaku->id,
+                'target_nama' => $bahanBaku->nama_bahan,
+                'ringkasan' => "Restock {$bahanBaku->nama_bahan} (+{$tambah} {$bahanBaku->satuan})" . (!empty($validated['catatan']) ? " - {$validated['catatan']}" : ''),
+                'payload' => $validated,
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan restock {$bahanBaku->nama_bahan} (+{$tambah} {$bahanBaku->satuan}) telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
+        }
 
         $stokSebelum = (float) $bahanBaku->stok_sekarang;
         $tambah = (float) $validated['jumlah_tambah'];
@@ -100,7 +163,7 @@ class BahanBakuController extends Controller
             'jumlah' => $tambah,
             'stok_sebelum' => $stokSebelum,
             'stok_sesudah' => (float) $bahanBaku->stok_sekarang,
-            'keterangan' => $validated['catatan'] ?: ('Restock oleh ' . (Auth::user()->name ?? 'Manager')),
+            'keterangan' => $validated['catatan'] ?: ('Restock oleh ' . (Auth::user()->name ?? 'Owner')),
         ]);
 
         return response()->json([
@@ -112,7 +175,7 @@ class BahanBakuController extends Controller
 
     public function destroy(BahanBaku $bahanBaku)
     {
-        if ($denied = $this->authorizeManager()) {
+        if ($denied = $this->authorizeHeadbar()) {
             return $denied;
         }
 
@@ -121,6 +184,28 @@ class BahanBakuController extends Controller
                 'status' => 'error',
                 'message' => 'Bahan baku masih digunakan di resep menu. Hapus dari resep terlebih dahulu.',
             ], 400);
+        }
+
+        if ($this->isHeadbarOnly()) {
+            $pengajuan = PengajuanPerubahan::create([
+                'pengaju_id' => Auth::id(),
+                'modul' => 'bahan_baku',
+                'aksi' => 'hapus',
+                'target_id' => $bahanBaku->id,
+                'target_nama' => $bahanBaku->nama_bahan,
+                'ringkasan' => "Hapus bahan baku {$bahanBaku->nama_bahan} (sisa {$bahanBaku->stok_sekarang} {$bahanBaku->satuan})",
+                'payload' => [
+                    'nama_bahan' => $bahanBaku->nama_bahan,
+                    'satuan' => $bahanBaku->satuan,
+                ],
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'pending_approval' => true,
+                'message' => "Pengajuan hapus bahan baku \"{$bahanBaku->nama_bahan}\" telah dikirim dan menunggu persetujuan Owner.",
+                'data' => $pengajuan,
+            ], 202);
         }
 
         $bahanBaku->delete();

@@ -1,10 +1,10 @@
 @extends('layouts.mor')
 
-@section('title', 'Monitoring Bahan Baku & Restock | MUR Coffee')
+@section('title', 'Monitoring Bahan Baku & Restock | Satu.rasi')
 
 @php
     $activeNav = 'stok.index';
-    $isManager = in_array(Auth::user()?->role, ['Owner', 'Manager'], true);
+    $isHeadbar = in_array(Auth::user()?->role, ['Owner', 'Headbar'], true);
 
     $kritisCount = $bahanBakus->filter(fn($b) => strtolower($b->satuan) === 'pcs' ? $b->stok_sekarang < 30 : $b->stok_sekarang < 200)->count();
     $tipisCount = $bahanBakus->filter(fn($b) => strtolower($b->satuan) === 'pcs' ? ($b->stok_sekarang >= 30 && $b->stok_sekarang < 75) : ($b->stok_sekarang >= 200 && $b->stok_sekarang < 500))->count();
@@ -20,7 +20,7 @@
             <p class="text-sm text-mor-muted mt-1">Pantau sisa stok, pemakaian harian, dan tambah stok bahan baku.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            @if($isManager)
+            @if($isHeadbar)
                 <button type="button"
                         id="open-add-bahan-btn"
                         class="mor-btn mor-btn-primary">
@@ -34,6 +34,13 @@
             </div>
         </div>
     </div>
+
+    @if(Auth::user()?->role === 'Headbar')
+        <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-sm flex items-center gap-2.5">
+            <i class="bi bi-hourglass-split text-amber-700 text-base shrink-0" aria-hidden="true"></i>
+            <span>Penambahan, perubahan, restock, atau penghapusan bahan baku dari akun <strong>Headbar</strong> akan dikirim untuk persetujuan <strong>Owner</strong> terlebih dahulu.</span>
+        </div>
+    @endif
 
     <!-- Monitoring KPI Cards -->
     <section aria-label="Ringkasan status stok" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -147,7 +154,7 @@
                                 </div>
                             </div>
 
-                            @if($isManager)
+                            @if($isHeadbar)
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button"
                                             class="restock-bahan-btn mor-btn mor-btn-soft text-xs px-3 min-h-[40px]"
@@ -238,7 +245,7 @@
                 @empty
                     <div class="py-12 px-4 text-center border border-dashed border-mor-border rounded-xl bg-mor-mist">
                         <p class="text-sm font-semibold text-mor-ink">Belum ada mutasi stok tercatat</p>
-                        <p class="text-xs text-mor-muted mt-1">Setiap penjualan di Kasir POS atau Restock oleh Manager akan tercatat otomatis di sini.</p>
+                        <p class="text-xs text-mor-muted mt-1">Setiap penjualan di Kasir POS atau Restock oleh Headbar akan tercatat otomatis di sini.</p>
                     </div>
                 @endforelse
             </div>
@@ -284,7 +291,7 @@
     </div>
 </div>
 
-@if($isManager)
+@if($isHeadbar)
 <!-- Modal Restock Cepat -->
 <div id="restock-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="restock-modal-title">
     <div id="restock-modal-backdrop" class="fixed inset-0 bg-mor-ink/50"></div>

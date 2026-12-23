@@ -1,58 +1,64 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="public/images/app-icon.jpg" width="140" alt="Satu.rasi Logo">
 </p>
 
-## About Laravel
+<h1 align="center">Satu.rasi POS &amp; Inventory</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat&logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=flat&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/TailwindCSS-UI-0220F4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat" alt="MIT License">
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## About Satu.rasi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Satu.rasi** (Stockify) adalah aplikasi web Point of Sale (POS), manajemen stok bahan baku, dan manajemen resep berbasis Laravel untuk operasional kedai kopi dan restoran. Aplikasi ini menghubungkan setiap transaksi penjualan secara otomatis dengan pemotongan stok bahan baku berdasarkan resep dan tipe pesanan.
 
-## Learning Laravel
+- **Kasir POS Cepat**: pencarian menu, filter 10 kategori resmi Satu.rasi (67 menu dengan foto preview unik), pilihan **Dine In / Take Away**, kalkulator tunai dengan tombol cepat & keyboard numerik, konfirmasi pembayaran, serta cetak invoice pop-up.
+- **Integrasi Penjualan & Stok Otomatis**: setiap transaksi memotong stok bahan baku (`gram`) sesuai takaran resep. Pesanan **Take Away** memotong `1 pcs` `Cup Hot` / `Cup Iced`, sedangkan **Dine In** tidak memotong cup kemasan.
+- **Buka & Tutup Kasir per Shift**: wajib input kas awal saat kasir login, pemisah Shift Pagi (`08.00 - 16.00 WIB`) dan Shift Malam (`16.00 - 23.00 WIB`), verifikasi PIN 6 digit saat tutup kasir dengan auto-logout, serta cetak laporan buka/tutup shift.
+- **History Pembayaran & Nota Harian**: tampilan kasir reset otomatis setiap hari, sedangkan **Owner** & **Headbar** dapat menelusuri dan menyortir riwayat harian per tanggal, membatalkan transaksi salah input (stok otomatis kembali), serta mencetak **Nota Harian** gabungan setelah Tutup Kasir Shift Malam.
+- **Alur Persetujuan Owner & Headbar**: **Owner** dapat mengelola menu (nama, harga, gambar, resep) dan bahan baku secara langsung, sedangkan setiap penambahan, perubahan, restock, atau penghapusan dari **Headbar** masuk ke halaman **Persetujuan** untuk disetujui atau ditolak oleh **Owner**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Hak Akses Akun
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Semua akun bawaan menggunakan PIN default `112233` (dapat dipilih melalui dropdown di halaman login):
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Akun | Akses Utama |
+| :--- | :--- |
+| **Owner** | Dashboard, History Pembayaran & Sortir Tanggal, Cetak Nota Harian, Batal Transaksi, Monitoring Stok, Kelola Menu/Harga/Gambar/Resep langsung, serta Persetujuan pengajuan Headbar (tanpa halaman Kasir). |
+| **Headbar** | Dashboard, Kasir POS, History Pembayaran & Sortir Tanggal, Cetak Nota Harian, Batal Transaksi, Monitoring Stok, serta pengajuan perubahan Bahan Baku dan Menu/Resep (menunggu persetujuan Owner). |
+| **Shift Pagi (`08.00 - 16.00 WIB`)** | Kasir POS & History Pembayaran hari ini (wajib input Kas Awal, reset otomatis setiap hari, tutup kasir shift sendiri). |
+| **Shift Malam (`16.00 - 23.00 WIB`)** | Kasir POS & History Pembayaran hari ini (wajib input Kas Awal, reset otomatis setiap hari, tutup kasir shift sendiri). |
 
-## Agentic Development
+## Instalasi & Menjalankan Lokal
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan **PHP 8.2+**, **Composer**, dan **MySQL** (misalnya melalui Laragon) sudah aktif, lalu jalankan perintah berikut:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/ramandaputra/stockify.git
+cd stockify
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Sesuaikan koneksi database MySQL pada file `.env` (`DB_DATABASE=stockify`, `APP_TIMEZONE=Asia/Jakarta`), kemudian jalankan migrasi dan seeder:
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Kategori Menu Satu.rasi
 
-## Code of Conduct
+Database sudah mencakup 67 menu resmi Satu.rasi lengkap dengan resep bahan baku (`gram` dan `pcs` cup) pada 10 kategori:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Beverages**: `Filter`, `Classic`, `Coffee Milk`, `Non Coffee`, `Choco Variations`, `Matcha Variations`, `Refreshment Drinks`
+- **Food**: `Main Course`, `Snacks`, `Desserts`
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Aplikasi ini dirilis di bawah lisensi [MIT license](https://opensource.org/licenses/MIT).
